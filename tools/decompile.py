@@ -710,7 +710,7 @@ def write_progress_index(recomp_root: Path = DEFAULT_RECOMP_ROOT, use_cache: boo
         "| Disc | Serial & Title | Component | Status | Progress |",
         "|------|----------------|-----------|--------|----------|",
         f"| **Disc 1** | `SLES_820.42` (Subsistence) | `main_00100000.elf` (Resident Engine) | Complete | **{main_clean:,} / {main_total:,}** clean `src/` (100.00%, 0 unresolved) |",
-        f"| **Disc 1** | `SLES_820.42` (Subsistence) | `MGS/STAGE.DAT` (150 overlays + 1 `net` stub) | In progress | **{st_clean:,} / {st_total:,}** clean `src/` ({st_pct:.2f}%, {st_unres:,} unresolved) |",
+        f"| **Disc 1** | `SLES_820.42` (Subsistence) | `MGS/STAGE.DAT` (150 overlays + 1 `net` stub) | {'Complete' if st_unres == 0 else 'In progress'} | **{st_clean:,} / {st_total:,}** clean `src/` ({st_pct:.2f}%, {st_unres:,} unresolved) |",
         "| **Disc 1** | `SLES_820.42` (Subsistence) | `ABC/STAGE.DAT` (1 stage: `init`) | Pending | Not yet extracted |",
         "| **Disc 2** | `SLES_820.43` (Persistence) | `SLES_820.43` (Launcher ELF) | Complete | Byte-identical to Disc 1 `SLES_820.42` (100.00%) |",
         f"| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/STAGE_2.DAT` ({d2_stage2_cnt} overlays) | Extracted | Queued for decompilation |",

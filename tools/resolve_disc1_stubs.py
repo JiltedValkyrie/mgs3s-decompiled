@@ -1,21 +1,24 @@
 #!/usr/bin/env python3
-"""Targeted Disc 1 stub-resolution pass:
+"""Targeted Disc 1 stub-resolution pass using PS2Recomp's ghidra_output CSV:
 For each stage with unresolved entries in symbols/stages/<stage>_r5900_unresolved.json:
-  1. Optionally re-lift existing vu0_lifted_*.c (--reclean-existing) to pick up updated rewrites.
-  2. Run ps2_analyzer.exe into recomp_tmp/<stage>/, inject all unresolved addresses into
-     the generated TOML's entry_points list, and run ps2_recomp.exe.
-  3. Lift every newly emitted .cpp matching an unresolved address (avoiding any duplicate
-     @addr already in src/stages/<stage>/) into r5900/vu0_lifted_extra_<bucket>.c.
-  4. Rewrite symbols/stages/<stage>_r5900_unresolved.json with any still-missing entries.
-  5. Always remove recomp_tmp/<stage>/ in finally:.
+  1. Optionally re-clean existing vu0_lifted_*.c (--reclean-existing) for 16-bit _mm_ shifts.
+  2. Write a temporary ghidra_output CSV (Name,Start,End,Size) containing the unresolved
+     addresses with upper bounds derived from sorted known function starts and .text end.
+  3. Run ps2_recomp.exe with a minimal TOML pointing ghidra_output at that CSV.
+  4. Lift every emitted .cpp matching an unresolved address (avoiding any duplicate @addr
+     already in src/stages/<stage>/) into r5900/vu0_lifted_extra_<bucket>.c.
+  5. Rewrite symbols/stages/<stage>_r5900_unresolved.json with any still-missing entries.
+  6. Always remove recomp_tmp/<stage>/ in finally:.
 """
 
 from __future__ import annotations
 
 import argparse
+import bisect
 import json
 import re
 import shutil
+import struct
 import subprocess
 import sys
 from collections import defaultdict
@@ -32,11 +35,23 @@ OUT_STAGES_DIR = ROOT / "src" / "stages"
 SYMS_STAGES_DIR = ROOT / "symbols" / "stages"
 RECOMP_TMP_ROOT = ROOT / "recomp_tmp"
 
-PS2_ANALYZER = Path(r"D:\workspace\ps2-decomp\PS2Recomp\out\build\ps2xAnalyzer\Release\ps2_analyzer.exe")
 PS2_RECOMP = Path(r"D:\workspace\ps2-decomp\PS2Recomp\out\build\ps2xRecomp\Release\ps2_recomp.exe")
 
 ADDR_TAG_RE = re.compile(r"//\s*@addr\s+0x([0-9a-fA-F]+)")
 CPP_ADDR_RE = re.compile(r"_0x([0-9a-fA-F]+)\.cpp$")
+
+
+def get_text_end(elf_path: Path) -> int:
+    data = elf_path.read_bytes()
+    e_shoff = struct.unpack_from("<I", data, 32)[0]
+    e_shentsize, e_shnum = struct.unpack_from("<HH", data, 46)
+    best_end = 0
+    for i in range(e_shnum):
+        sh = e_shoff + i * e_shentsize
+        _type, sh_flags, sh_addr, _sh_off, sh_size = struct.unpack_from("<IIIII", data, sh + 4)
+        if sh_flags & 0x4:  # SHF_EXECINSTR
+            best_end = max(best_end, sh_addr + sh_size)
+    return best_end
 
 
 def collect_existing_addrs(stage_dir: Path) -> set[int]:
@@ -50,68 +65,73 @@ def collect_existing_addrs(stage_dir: Path) -> set[int]:
     return addrs
 
 
-def inject_entry_points(toml_txt: str, addrs: list[int]) -> str:
-    existing = {int(m, 16) for m in re.findall(r"@0x([0-9a-fA-F]+)", toml_txt)}
-    to_add = [a for a in addrs if a not in existing]
-    if not to_add:
-        return toml_txt
-    new_lines = "".join(f'  "sub_{a:08X}@0x{a:08X}",\n' for a in to_add)
-    m = re.search(r"(?m)^entry_points\s*=\s*\[", toml_txt)
-    if m:
-        end_idx = toml_txt.find("]", m.end())
-        if end_idx != -1:
-            prefix = toml_txt[:end_idx]
-            if not prefix.endswith("\n"):
-                prefix += "\n"
-            return prefix + new_lines + toml_txt[end_idx:]
-    return toml_txt + "\nentry_points = [\n" + new_lines + "]\n"
+def collect_known_starts(stage: str, existing_src_addrs: set[int], extra_addrs: list[int]) -> list[int]:
+    starts = set(existing_src_addrs) | set(extra_addrs)
+    fn_json = SYMS_STAGES_DIR / f"{stage}_functions.json"
+    if fn_json.exists():
+        for e in json.loads(fn_json.read_text(encoding="utf-8")):
+            if "addr_int" in e:
+                starts.add(int(e["addr_int"]))
+    cat_json = SYMS_STAGES_DIR / f"{stage}_r5900_catalog.json"
+    if cat_json.exists():
+        for e in json.loads(cat_json.read_text(encoding="utf-8")):
+            if "addr_int" in e:
+                starts.add(int(e["addr_int"]))
+    return sorted(starts)
 
 
-def run_recomp_with_forced_entries(stage: str, tmp_dir: Path, addrs: list[int]) -> dict[int, Path]:
+def run_recomp_with_csv(
+    stage: str,
+    tmp_dir: Path,
+    addrs: list[int],
+    sorted_starts: list[int],
+) -> dict[int, Path]:
     elf_path = ORIG_STAGES_DIR / f"{stage}.elf"
-    if not elf_path.exists() or not PS2_ANALYZER.exists() or not PS2_RECOMP.exists():
+    if not elf_path.exists() or not PS2_RECOMP.exists():
         return {}
+    text_end = get_text_end(elf_path)
+    if text_end <= 0:
+        return {}
+
     tmp_dir.mkdir(parents=True, exist_ok=True)
+    csv_path = tmp_dir / f"{stage}_extra.csv"
     toml_path = tmp_dir / f"{stage}.toml"
     out_dir = tmp_dir / "out"
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    r1 = subprocess.run(
-        [str(PS2_ANALYZER), str(elf_path), str(toml_path)],
+    rows = ["Name,Start,End,Size"]
+    for addr in sorted(addrs):
+        idx = bisect.bisect_right(sorted_starts, addr)
+        next_addr = sorted_starts[idx] if idx < len(sorted_starts) else text_end
+        end = min(next_addr, addr + 0x8000, text_end) & ~3
+        if end <= addr:
+            end = min(addr + 4, text_end)
+        if end > addr:
+            rows.append(f"sub_{addr:08X},0x{addr:08x},0x{end:08x},{end - addr}")
+    csv_path.write_text("\n".join(rows) + "\n", encoding="utf-8")
+
+    toml_txt = (
+        "[general]\n"
+        f'input = "{elf_path.as_posix()}"\n'
+        f'ghidra_output = "{csv_path.as_posix()}"\n'
+        f'output = "{out_dir.as_posix()}/"\n'
+        "single_file_output = false\n"
+        "patch_syscalls = false\n"
+        "patch_cop0 = true\n"
+        "patch_cache = true\n"
+    )
+    toml_path.write_text(toml_txt, encoding="utf-8")
+
+    r = subprocess.run(
+        [str(PS2_RECOMP), str(toml_path)],
         capture_output=True,
         text=True,
         encoding="utf-8",
         errors="replace",
         timeout=300,
     )
-    if r1.returncode != 0 or not toml_path.exists():
-        print(f"[{stage}] ps2_analyzer failed (rc={r1.returncode})", file=sys.stderr)
-        return {}
-
-    toml_txt = toml_path.read_text(encoding="utf-8", errors="replace")
-    toml_txt = re.sub(
-        r'(?m)^output\s*=\s*".*"$',
-        lambda _: f'output = "{out_dir.as_posix()}/"',
-        toml_txt,
-    )
-    toml_txt = re.sub(
-        r'(?m)^input\s*=\s*".*"$',
-        lambda _: f'input = "{elf_path.as_posix()}"',
-        toml_txt,
-    )
-    toml_txt = inject_entry_points(toml_txt, addrs)
-    toml_path.write_text(toml_txt, encoding="utf-8")
-
-    r2 = subprocess.run(
-        [str(PS2_RECOMP), str(toml_path)],
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-        timeout=600,
-    )
-    if r2.returncode != 0:
-        print(f"[{stage}] ps2_recomp failed (rc={r2.returncode})", file=sys.stderr)
+    if r.returncode != 0:
+        print(f"[{stage}] ps2_recomp failed (rc={r.returncode}): {r.stderr[:240]}", file=sys.stderr)
         return {}
 
     found: dict[int, Path] = {}
@@ -123,7 +143,6 @@ def run_recomp_with_forced_entries(stage: str, tmp_dir: Path, addrs: list[int]) 
 
 
 def reclean_existing_mm(stage_dir: Path) -> int:
-    """Fix any pre-existing _mm_srli_epi16/_mm_srai_epi16/_mm_slli_epi16 in older lifted files."""
     r5900_dir = stage_dir / "r5900"
     if not r5900_dir.is_dir():
         return 0
@@ -167,9 +186,10 @@ def resolve_stage(stage: str, reclean_existing: bool = False) -> tuple[int, int]
         print(f"[{stage}] all {len(unresolved)} already present in src/.")
         return (len(unresolved), 0)
 
+    sorted_starts = collect_known_starts(stage, existing, [e["addr_int"] for e in needed])
     tmp_dir = RECOMP_TMP_ROOT / stage
     try:
-        cpp_map = run_recomp_with_forced_entries(stage, tmp_dir, [e["addr_int"] for e in needed])
+        cpp_map = run_recomp_with_csv(stage, tmp_dir, [e["addr_int"] for e in needed], sorted_starts)
         buckets: dict[str, list[str]] = defaultdict(list)
         still_unres: list[dict] = []
         lifted = 0
@@ -187,7 +207,7 @@ def resolve_stage(stage: str, reclean_existing: bool = False) -> tuple[int, int]
         r5900_dir.mkdir(parents=True, exist_ok=True)
         for bname, funcs in sorted(buckets.items()):
             hdr = (
-                f"/* Extra forced-entry lifted R5900/VU0/MMI C functions ({stage}/{bname}) */\n"
+                f"/* Extra ghidra_output-forced lifted R5900/VU0/MMI C functions ({stage}/{bname}) */\n"
                 f'#include "mgs3_types.h"\n'
                 f'#include "mgs3_vu0.h"\n\n'
             )
@@ -202,7 +222,7 @@ def resolve_stage(stage: str, reclean_existing: bool = False) -> tuple[int, int]
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Resolve remaining Disc 1 unresolved stage stubs.")
+    ap = argparse.ArgumentParser(description="Resolve remaining Disc 1 unresolved stage stubs via ghidra_output CSV.")
     grp = ap.add_mutually_exclusive_group(required=True)
     grp.add_argument("--stages", help="Comma-separated stage names")
     grp.add_argument("--all-unresolved", action="store_true", help="Process all stages with unresolved stubs")

@@ -9,7 +9,7 @@ See [PROGRESS.md](PROGRESS.md) for the live per-binary breakdown and [SUBSYSTEMS
 | Disc | Serial & Edition | Component | Status |
 |------|------------------|-----------|--------|
 | **Disc 1** | `SLES_820.42` (Subsistence) | `main_00100000.elf` (Resident Engine) | **100.00%** (`2,039 / 2,039` clean C in `src/main/`, `0` unresolved) |
-| **Disc 1** | `SLES_820.42` (Subsistence) | `MGS/STAGE.DAT` (150 overlays + 1 `net` stub) | **98.22%** (`992,136 / 1,010,194` clean C, `18,058` unresolved — cleanup active) |
+| **Disc 1** | `SLES_820.42` (Subsistence) | `MGS/STAGE.DAT` (150 overlays + 1 `net` stub) | **100.00%** (`1,010,194 / 1,010,194` clean C, `0` unresolved) |
 | **Disc 1** | `SLES_820.42` (Subsistence) | `ABC/STAGE.DAT` (`init`) | Pending |
 | **Disc 2** | `SLES_820.43` (Persistence) | `SLES_820.43` | **100.00%** (byte-identical to Disc 1 `SLES_820.42`) |
 | **Disc 2** | `SLES_820.43` (Persistence) | `MGS/STAGE_2.DAT` (32 overlays) | Extracted (`orig/disc2/stages/`, queued) |
