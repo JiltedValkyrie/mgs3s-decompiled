@@ -1,0 +1,493 @@
+{
+  "disc2_iso": "D:\\workspace\\images\\ps2\\metal-gear-solid-3-subsistence_202210\\DiscImageCreator\\MGS3Subsistance2.iso",
+  "sles_820_43": {
+    "size": 356556,
+    "sha256_16": "bc42dbfcff77cb97",
+    "matches_disc1_sles_820_42": true
+  },
+  "mgs3_n_elf": {
+    "size": 567588,
+    "sha256_16": "f27a49855d05fff9",
+    "is_elf": true,
+    "elf_path": "orig/disc2/net/MGS3_N.ELF"
+  },
+  "stage_2": {
+    "extracted": [
+      {
+        "name": "mk_menu",
+        "bin_bytes": 2242560,
+        "elf_bytes": 2246796,
+        "sha256_16": "74e67f48c7a0a133",
+        "elf_path": "orig/disc2/stages/mk_menu.elf"
+      },
+      {
+        "name": "secret",
+        "bin_bytes": 2289664,
+        "elf_bytes": 2293900,
+        "sha256_16": "c03255d476316899",
+        "elf_path": "orig/disc2/stages/secret.elf"
+      },
+      {
+        "name": "init",
+        "bin_bytes": 2121728,
+        "elf_bytes": 2125964,
+        "sha256_16": "9aea1ab2ec3b872c",
+        "elf_path": "orig/disc2/stages/init.elf"
+      },
+      {
+        "name": "secret_0",
+        "bin_bytes": 83968,
+        "elf_bytes": 88204,
+        "sha256_16": "abc5bf6ea5858531",
+        "elf_path": "orig/disc2/stages/secret_0.elf"
+      },
+      {
+        "name": "r_sna01_d2",
+        "bin_bytes": 4096,
+        "elf_bytes": 8332,
+        "sha256_16": "82564aac0c3af59b",
+        "elf_path": "orig/disc2/stages/r_sna01_d2.elf"
+      },
+      {
+        "name": "m001a",
+        "bin_bytes": 2576384,
+        "elf_bytes": 2580620,
+        "sha256_16": "d8334e97527ee9f6",
+        "elf_path": "orig/disc2/stages/m001a.elf"
+      },
+      {
+        "name": "mg1",
+        "bin_bytes": 2537472,
+        "elf_bytes": 2541708,
+        "sha256_16": "bc55dc93330e0b9e",
+        "elf_path": "orig/disc2/stages/mg1.elf"
+      },
+      {
+        "name": "mg2",
+        "bin_bytes": 2537472,
+        "elf_bytes": 2541708,
+        "sha256_16": "834b2f060dc32b80",
+        "elf_path": "orig/disc2/stages/mg2.elf"
+      },
+      {
+        "name": "r_menu_2",
+        "bin_bytes": 4096,
+        "elf_bytes": 8332,
+        "sha256_16": "82564aac0c3af59b",
+        "elf_path": "orig/disc2/stages/r_menu_2.elf"
+      },
+      {
+        "name": "title_disc2",
+        "bin_bytes": 2658304,
+        "elf_bytes": 2662540,
+        "sha256_16": "c00e087173b2f59d",
+        "elf_path": "orig/disc2/stages/title_disc2.elf"
+      },
+      {
+        "name": "select2",
+        "bin_bytes": 2117632,
+        "elf_bytes": 2121868,
+        "sha256_16": "88b05194a090e437",
+        "elf_path": "orig/disc2/stages/select2.elf"
+      },
+      {
+        "name": "r_sna02_d2",
+        "bin_bytes": 4096,
+        "elf_bytes": 8332,
+        "sha256_16": "82564aac0c3af59b",
+        "elf_path": "orig/disc2/stages/r_sna02_d2.elf"
+      },
+      {
+        "name": "r_sna03",
+        "bin_bytes": 4096,
+        "elf_bytes": 8332,
+        "sha256_16": "82564aac0c3af59b",
+        "elf_path": "orig/disc2/stages/r_sna03.elf"
+      },
+      {
+        "name": "m004a",
+        "bin_bytes": 2572288,
+        "elf_bytes": 2576524,
+        "sha256_16": "60c8453bef79db20",
+        "elf_path": "orig/disc2/stages/m004a.elf"
+      },
+      {
+        "name": "m006a",
+        "bin_bytes": 2625536,
+        "elf_bytes": 2629772,
+        "sha256_16": "6818adb4abad609f",
+        "elf_path": "orig/disc2/stages/m006a.elf"
+      },
+      {
+        "name": "s006b_d",
+        "bin_bytes": 3358720,
+        "elf_bytes": 3362956,
+        "sha256_16": "a744a308cebffe90",
+        "elf_path": "orig/disc2/stages/s006b_d.elf"
+      },
+      {
+        "name": "m022a",
+        "bin_bytes": 2588672,
+        "elf_bytes": 2592908,
+        "sha256_16": "dfe64488666a1a02",
+        "elf_path": "orig/disc2/stages/m022a.elf"
+      },
+      {
+        "name": "s023a_d",
+        "bin_bytes": 2697216,
+        "elf_bytes": 2701452,
+        "sha256_16": "b4b514ebe8b9f452",
+        "elf_path": "orig/disc2/stages/s023a_d.elf"
+      },
+      {
+        "name": "s032b_d",
+        "bin_bytes": 2738176,
+        "elf_bytes": 2742412,
+        "sha256_16": "1e15318a58ddccbd",
+        "elf_path": "orig/disc2/stages/s032b_d.elf"
+      },
+      {
+        "name": "s051b_d",
+        "bin_bytes": 2758656,
+        "elf_bytes": 2762892,
+        "sha256_16": "72fd00b2fb77a16c",
+        "elf_path": "orig/disc2/stages/s051b_d.elf"
+      },
+      {
+        "name": "m053a",
+        "bin_bytes": 3364864,
+        "elf_bytes": 3369100,
+        "sha256_16": "d590e2203e98ddcc",
+        "elf_path": "orig/disc2/stages/m053a.elf"
+      },
+      {
+        "name": "s063a_d",
+        "bin_bytes": 2783232,
+        "elf_bytes": 2787468,
+        "sha256_16": "c73f44201462925a",
+        "elf_path": "orig/disc2/stages/s063a_d.elf"
+      },
+      {
+        "name": "s064a_d",
+        "bin_bytes": 2766848,
+        "elf_bytes": 2771084,
+        "sha256_16": "232c1ecaf71e2bee",
+        "elf_path": "orig/disc2/stages/s064a_d.elf"
+      },
+      {
+        "name": "s065a_d",
+        "bin_bytes": 2721792,
+        "elf_bytes": 2726028,
+        "sha256_16": "41a400daef9fdd50",
+        "elf_path": "orig/disc2/stages/s065a_d.elf"
+      },
+      {
+        "name": "s081a_d",
+        "bin_bytes": 2529280,
+        "elf_bytes": 2533516,
+        "sha256_16": "914a7215cb6727dc",
+        "elf_path": "orig/disc2/stages/s081a_d.elf"
+      },
+      {
+        "name": "m121a",
+        "bin_bytes": 2494464,
+        "elf_bytes": 2498700,
+        "sha256_16": "dcddf4e9aaa6fd41",
+        "elf_path": "orig/disc2/stages/m121a.elf"
+      },
+      {
+        "name": "s122a_d",
+        "bin_bytes": 2664448,
+        "elf_bytes": 2668684,
+        "sha256_16": "a375dada46ff8ed5",
+        "elf_path": "orig/disc2/stages/s122a_d.elf"
+      },
+      {
+        "name": "s161a_d",
+        "bin_bytes": 3160064,
+        "elf_bytes": 3164300,
+        "sha256_16": "203981d8a3160063",
+        "elf_path": "orig/disc2/stages/s161a_d.elf"
+      },
+      {
+        "name": "s162a_d",
+        "bin_bytes": 3139584,
+        "elf_bytes": 3143820,
+        "sha256_16": "c6035bb9f13d331d",
+        "elf_path": "orig/disc2/stages/s162a_d.elf"
+      },
+      {
+        "name": "s171b_d",
+        "bin_bytes": 2779136,
+        "elf_bytes": 2783372,
+        "sha256_16": "56faf651376270b4",
+        "elf_path": "orig/disc2/stages/s171b_d.elf"
+      },
+      {
+        "name": "s201a_d",
+        "bin_bytes": 2627584,
+        "elf_bytes": 2631820,
+        "sha256_16": "ec86d51684e91bb5",
+        "elf_path": "orig/disc2/stages/s201a_d.elf"
+      },
+      {
+        "name": "m201a",
+        "bin_bytes": 2543616,
+        "elf_bytes": 2547852,
+        "sha256_16": "aeb0971dde4dcc05",
+        "elf_path": "orig/disc2/stages/m201a.elf"
+      }
+    ],
+    "skipped": []
+  },
+  "stage_n": {
+    "extracted": [
+      {
+        "name": "r_menu_n",
+        "bin_bytes": 2048,
+        "elf_bytes": 6284,
+        "sha256_16": "d50e068e32a3b2ad",
+        "elf_path": "orig/disc2/net_stages/r_menu_n.elf"
+      },
+      {
+        "name": "init_n",
+        "bin_bytes": 2523136,
+        "elf_bytes": 2527372,
+        "sha256_16": "7219bc130ae34c6e",
+        "elf_path": "orig/disc2/net_stages/init_n.elf"
+      },
+      {
+        "name": "ntmenu",
+        "bin_bytes": 6144,
+        "elf_bytes": 10380,
+        "sha256_16": "111202b0631723aa",
+        "elf_path": "orig/disc2/net_stages/ntmenu.elf"
+      },
+      {
+        "name": "r_death_n",
+        "bin_bytes": 4096,
+        "elf_bytes": 8332,
+        "sha256_16": "547379ba89a404de",
+        "elf_path": "orig/disc2/net_stages/r_death_n.elf"
+      },
+      {
+        "name": "r_sna01_n",
+        "bin_bytes": 4096,
+        "elf_bytes": 8332,
+        "sha256_16": "547379ba89a404de",
+        "elf_path": "orig/disc2/net_stages/r_sna01_n.elf"
+      },
+      {
+        "name": "r_team_kl1_n",
+        "bin_bytes": 4096,
+        "elf_bytes": 8332,
+        "sha256_16": "547379ba89a404de",
+        "elf_path": "orig/disc2/net_stages/r_team_kl1_n.elf"
+      },
+      {
+        "name": "r_team_kg1_n",
+        "bin_bytes": 4096,
+        "elf_bytes": 8332,
+        "sha256_16": "547379ba89a404de",
+        "elf_path": "orig/disc2/net_stages/r_team_kg1_n.elf"
+      },
+      {
+        "name": "n001a",
+        "bin_bytes": 2682880,
+        "elf_bytes": 2687116,
+        "sha256_16": "61b124ab2053232e",
+        "elf_path": "orig/disc2/net_stages/n001a.elf"
+      },
+      {
+        "name": "r_sneak_k1_n",
+        "bin_bytes": 4096,
+        "elf_bytes": 8332,
+        "sha256_16": "547379ba89a404de",
+        "elf_path": "orig/disc2/net_stages/r_sneak_k1_n.elf"
+      },
+      {
+        "name": "r_sneak_l1_n",
+        "bin_bytes": 4096,
+        "elf_bytes": 8332,
+        "sha256_16": "547379ba89a404de",
+        "elf_path": "orig/disc2/net_stages/r_sneak_l1_n.elf"
+      },
+      {
+        "name": "r_sneak_g1_n",
+        "bin_bytes": 4096,
+        "elf_bytes": 8332,
+        "sha256_16": "547379ba89a404de",
+        "elf_path": "orig/disc2/net_stages/r_sneak_g1_n.elf"
+      },
+      {
+        "name": "r_team_gl1_n",
+        "bin_bytes": 4096,
+        "elf_bytes": 8332,
+        "sha256_16": "547379ba89a404de",
+        "elf_path": "orig/disc2/net_stages/r_team_gl1_n.elf"
+      },
+      {
+        "name": "r_sneak_l2_n",
+        "bin_bytes": 4096,
+        "elf_bytes": 8332,
+        "sha256_16": "547379ba89a404de",
+        "elf_path": "orig/disc2/net_stages/r_sneak_l2_n.elf"
+      },
+      {
+        "name": "r_sneak_k2_n",
+        "bin_bytes": 4096,
+        "elf_bytes": 8332,
+        "sha256_16": "547379ba89a404de",
+        "elf_path": "orig/disc2/net_stages/r_sneak_k2_n.elf"
+      },
+      {
+        "name": "n002a",
+        "bin_bytes": 2652160,
+        "elf_bytes": 2656396,
+        "sha256_16": "deeb269396573317",
+        "elf_path": "orig/disc2/net_stages/n002a.elf"
+      },
+      {
+        "name": "r_sna02_n",
+        "bin_bytes": 4096,
+        "elf_bytes": 8332,
+        "sha256_16": "547379ba89a404de",
+        "elf_path": "orig/disc2/net_stages/r_sna02_n.elf"
+      },
+      {
+        "name": "r_team_kg2_n",
+        "bin_bytes": 4096,
+        "elf_bytes": 8332,
+        "sha256_16": "547379ba89a404de",
+        "elf_path": "orig/disc2/net_stages/r_team_kg2_n.elf"
+      },
+      {
+        "name": "r_team_kl2_n",
+        "bin_bytes": 4096,
+        "elf_bytes": 8332,
+        "sha256_16": "547379ba89a404de",
+        "elf_path": "orig/disc2/net_stages/r_team_kl2_n.elf"
+      },
+      {
+        "name": "r_team_gl2_n",
+        "bin_bytes": 4096,
+        "elf_bytes": 8332,
+        "sha256_16": "547379ba89a404de",
+        "elf_path": "orig/disc2/net_stages/r_team_gl2_n.elf"
+      },
+      {
+        "name": "r_sneak_g2_n",
+        "bin_bytes": 4096,
+        "elf_bytes": 8332,
+        "sha256_16": "547379ba89a404de",
+        "elf_path": "orig/disc2/net_stages/r_sneak_g2_n.elf"
+      },
+      {
+        "name": "ntmenu2",
+        "bin_bytes": 3569664,
+        "elf_bytes": 3573900,
+        "sha256_16": "7c9fe1596df1c97e",
+        "elf_path": "orig/disc2/net_stages/ntmenu2.elf"
+      },
+      {
+        "name": "r_sneak_l3_n",
+        "bin_bytes": 4096,
+        "elf_bytes": 8332,
+        "sha256_16": "547379ba89a404de",
+        "elf_path": "orig/disc2/net_stages/r_sneak_l3_n.elf"
+      },
+      {
+        "name": "r_sna03_n",
+        "bin_bytes": 4096,
+        "elf_bytes": 8332,
+        "sha256_16": "547379ba89a404de",
+        "elf_path": "orig/disc2/net_stages/r_sna03_n.elf"
+      },
+      {
+        "name": "r_sneak_g3_n",
+        "bin_bytes": 4096,
+        "elf_bytes": 8332,
+        "sha256_16": "547379ba89a404de",
+        "elf_path": "orig/disc2/net_stages/r_sneak_g3_n.elf"
+      },
+      {
+        "name": "r_sneak_k3_n",
+        "bin_bytes": 4096,
+        "elf_bytes": 8332,
+        "sha256_16": "547379ba89a404de",
+        "elf_path": "orig/disc2/net_stages/r_sneak_k3_n.elf"
+      },
+      {
+        "name": "n003a",
+        "bin_bytes": 2643968,
+        "elf_bytes": 2648204,
+        "sha256_16": "beff62b14ab2e937",
+        "elf_path": "orig/disc2/net_stages/n003a.elf"
+      },
+      {
+        "name": "n011a",
+        "bin_bytes": 2627584,
+        "elf_bytes": 2631820,
+        "sha256_16": "771dc9b9180678c2",
+        "elf_path": "orig/disc2/net_stages/n011a.elf"
+      },
+      {
+        "name": "n012a",
+        "bin_bytes": 2594816,
+        "elf_bytes": 2599052,
+        "sha256_16": "72198d4383aaedb9",
+        "elf_path": "orig/disc2/net_stages/n012a.elf"
+      },
+      {
+        "name": "n013a",
+        "bin_bytes": 2574336,
+        "elf_bytes": 2578572,
+        "sha256_16": "2c1d6648ee071448",
+        "elf_path": "orig/disc2/net_stages/n013a.elf"
+      },
+      {
+        "name": "n021a",
+        "bin_bytes": 2666496,
+        "elf_bytes": 2670732,
+        "sha256_16": "2f46e208cc44e041",
+        "elf_path": "orig/disc2/net_stages/n021a.elf"
+      },
+      {
+        "name": "n022a",
+        "bin_bytes": 2605056,
+        "elf_bytes": 2609292,
+        "sha256_16": "b57f6e3509087ebd",
+        "elf_path": "orig/disc2/net_stages/n022a.elf"
+      },
+      {
+        "name": "n024a",
+        "bin_bytes": 2670592,
+        "elf_bytes": 2674828,
+        "sha256_16": "5c11a286d41a0eea",
+        "elf_path": "orig/disc2/net_stages/n024a.elf"
+      },
+      {
+        "name": "n031a",
+        "bin_bytes": 2639872,
+        "elf_bytes": 2644108,
+        "sha256_16": "513e99604ad66bac",
+        "elf_path": "orig/disc2/net_stages/n031a.elf"
+      },
+      {
+        "name": "n032a",
+        "bin_bytes": 2656256,
+        "elf_bytes": 2660492,
+        "sha256_16": "50d21456dbf5f34a",
+        "elf_path": "orig/disc2/net_stages/n032a.elf"
+      },
+      {
+        "name": "n033a",
+        "bin_bytes": 2617344,
+        "elf_bytes": 2621580,
+        "sha256_16": "277bf5551098ac8f",
+        "elf_path": "orig/disc2/net_stages/n033a.elf"
+      }
+    ],
+    "skipped": []
+  }
+}

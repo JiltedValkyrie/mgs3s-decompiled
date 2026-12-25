@@ -1,0 +1,3712 @@
+[
+  {
+    "address": "0x00100090",
+    "addr_int": 1048720,
+    "size": 4,
+    "name": "fcn.00100090",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00100094",
+    "addr_int": 1048724,
+    "size": 4,
+    "name": "fcn.00100094",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00100098",
+    "addr_int": 1048728,
+    "size": 16,
+    "name": "fcn.00100098",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00104ad0",
+    "addr_int": 1067728,
+    "size": 60,
+    "name": "fcn.00104ad0",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0011a808",
+    "addr_int": 1157128,
+    "size": 220,
+    "name": "sym.cmd_load_37c884",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0011a8e8",
+    "addr_int": 1157352,
+    "size": 108,
+    "name": "sym.cmd_chara_6592a7",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0011a958",
+    "addr_int": 1157464,
+    "size": 172,
+    "name": "sym.cmd_082bc9",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0011aa08",
+    "addr_int": 1157640,
+    "size": 76,
+    "name": "sym.cmd_6bb005",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0011aa58",
+    "addr_int": 1157720,
+    "size": 120,
+    "name": "sym.cmd_3822c7",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0011aad0",
+    "addr_int": 1157840,
+    "size": 120,
+    "name": "sym.cmd_ccbde3",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0011e558",
+    "addr_int": 1172824,
+    "size": 1184,
+    "name": "sym.cmd_trap_3bd490",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00123a08",
+    "addr_int": 1194504,
+    "size": 24,
+    "name": "fcn.00123a08",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00123b48",
+    "addr_int": 1194824,
+    "size": 72,
+    "name": "fcn.00123b48",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00123ed0",
+    "addr_int": 1195728,
+    "size": 140,
+    "name": "fcn.00123ed0",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00123fa0",
+    "addr_int": 1195936,
+    "size": 712,
+    "name": "fcn.00123fa0",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00124280",
+    "addr_int": 1196672,
+    "size": 52,
+    "name": "fcn.00124280",
+    "is_sdk": false
+  },
+  {
+    "address": "0x001242b8",
+    "addr_int": 1196728,
+    "size": 20,
+    "name": "fcn.001242b8",
+    "is_sdk": false
+  },
+  {
+    "address": "0x001242d0",
+    "addr_int": 1196752,
+    "size": 48,
+    "name": "fcn.001242d0",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00124300",
+    "addr_int": 1196800,
+    "size": 24,
+    "name": "fcn.00124300",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00124390",
+    "addr_int": 1196944,
+    "size": 144,
+    "name": "fcn.00124390",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00124680",
+    "addr_int": 1197696,
+    "size": 52,
+    "name": "fcn.00124680",
+    "is_sdk": false
+  },
+  {
+    "address": "0x001246b8",
+    "addr_int": 1197752,
+    "size": 568,
+    "name": "fcn.001246b8",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00124b28",
+    "addr_int": 1198888,
+    "size": 92,
+    "name": "fcn.00124b28",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00125040",
+    "addr_int": 1200192,
+    "size": 284,
+    "name": "fcn.00125040",
+    "is_sdk": false
+  },
+  {
+    "address": "0x001253d0",
+    "addr_int": 1201104,
+    "size": 256,
+    "name": "fcn.001253d0",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00125c40",
+    "addr_int": 1203264,
+    "size": 316,
+    "name": "fcn.00125c40",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00125d80",
+    "addr_int": 1203584,
+    "size": 144,
+    "name": "fcn.00125d80",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00125e10",
+    "addr_int": 1203728,
+    "size": 3872,
+    "name": "sym.cmd_if_000d86",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00125e48",
+    "addr_int": 1203784,
+    "size": 176,
+    "name": "sym.cmd_switch_a65db5",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00125ef8",
+    "addr_int": 1203960,
+    "size": 48,
+    "name": "sym.cmd_eval_34648c",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00125f28",
+    "addr_int": 1204008,
+    "size": 68,
+    "name": "sym.cmd_return_8be398",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00125f70",
+    "addr_int": 1204080,
+    "size": 156,
+    "name": "sym.cmd_3ab23b",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00126010",
+    "addr_int": 1204240,
+    "size": 132,
+    "name": "sym.cmd_call_3311ec",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00174e88",
+    "addr_int": 1527432,
+    "size": 112040,
+    "name": "sym.sceGsResetGraph",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00175028",
+    "addr_int": 1527848,
+    "size": 44,
+    "name": "sym.sceGsResetPath",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00175090",
+    "addr_int": 1527952,
+    "size": 260,
+    "name": "sym.sceGsSetDefClear",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00175198",
+    "addr_int": 1528216,
+    "size": 788,
+    "name": "sym.sceGsSyncPath",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001754b0",
+    "addr_int": 1529008,
+    "size": 8,
+    "name": "sym.sceGsSetDefStoreImage",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001755f0",
+    "addr_int": 1529328,
+    "size": 1676,
+    "name": "sym.sceGsExecStoreImage",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00175cc0",
+    "addr_int": 1531072,
+    "size": 112,
+    "name": "sym.WaitDma",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00175d30",
+    "addr_int": 1531184,
+    "size": 132,
+    "name": "sym.WatchDma",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00175db8",
+    "addr_int": 1531320,
+    "size": 40,
+    "name": "sym.CheckAddress",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00175de0",
+    "addr_int": 1531360,
+    "size": 52,
+    "name": "sym.memclr",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00175e18",
+    "addr_int": 1531416,
+    "size": 40,
+    "name": "sym.sceDmaGetChan",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00175e40",
+    "addr_int": 1531456,
+    "size": 220,
+    "name": "sym.sceDmaReset",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00175f20",
+    "addr_int": 1531680,
+    "size": 472,
+    "name": "sym.sceDmaPutEnv",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001760f8",
+    "addr_int": 1532152,
+    "size": 56,
+    "name": "sym.sceDmaGetEnv",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00176148",
+    "addr_int": 1532232,
+    "size": 104,
+    "name": "sym.sceDmaSend",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001761b0",
+    "addr_int": 1532336,
+    "size": 116,
+    "name": "sym.sceDmaSendN",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00176228",
+    "addr_int": 1532456,
+    "size": 116,
+    "name": "sym.sceDmaSendI",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001762a0",
+    "addr_int": 1532576,
+    "size": 72,
+    "name": "sym.sceDmaRecv",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001762e8",
+    "addr_int": 1532648,
+    "size": 124,
+    "name": "sym.sceDmaRecvN",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00176368",
+    "addr_int": 1532776,
+    "size": 128,
+    "name": "sym.sceDmaRecvI",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001763e8",
+    "addr_int": 1532904,
+    "size": 56,
+    "name": "sym.sceDmaSync",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00176420",
+    "addr_int": 1532960,
+    "size": 52,
+    "name": "sym.sceDmaWatch",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00176458",
+    "addr_int": 1533016,
+    "size": 152,
+    "name": "sym.sceDmaPause",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00176508",
+    "addr_int": 1533192,
+    "size": 104,
+    "name": "sym.sceCdCallback",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001766e0",
+    "addr_int": 1533664,
+    "size": 156,
+    "name": "sym.sceCdInitEeCB",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00176780",
+    "addr_int": 1533824,
+    "size": 712,
+    "name": "sym._sceCd_cd_read_intr",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00176838",
+    "addr_int": 1534008,
+    "size": 228,
+    "name": "sym.cmd_sem_init",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00176920",
+    "addr_int": 1534240,
+    "size": 160,
+    "name": "sym.cdvd_exit",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001769c0",
+    "addr_int": 1534400,
+    "size": 128,
+    "name": "sym.sceCdPOffCallback",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00176a40",
+    "addr_int": 1534528,
+    "size": 84,
+    "name": "sym._sceCd_Poff_Intr",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00176a98",
+    "addr_int": 1534616,
+    "size": 120,
+    "name": "sym.PowerOffCB",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00176b10",
+    "addr_int": 1534736,
+    "size": 764,
+    "name": "sym.sceCdLayerSearchFile",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00176e30",
+    "addr_int": 1535536,
+    "size": 344,
+    "name": "sym._sceCd_ncmd_prechk",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00176f88",
+    "addr_int": 1535880,
+    "size": 152,
+    "name": "sym.sceCdNcmdDiskReady",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00177020",
+    "addr_int": 1536032,
+    "size": 160,
+    "name": "sym.sceCdSync",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001770c0",
+    "addr_int": 1536192,
+    "size": 108,
+    "name": "sym.sceCdSyncS",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00177130",
+    "addr_int": 1536304,
+    "size": 344,
+    "name": "sym._sceCd_scmd_prechk",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00177288",
+    "addr_int": 1536648,
+    "size": 176,
+    "name": "sym._sceCdSC",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00177338",
+    "addr_int": 1536824,
+    "size": 744,
+    "name": "sym.sceCdInit",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00177620",
+    "addr_int": 1537568,
+    "size": 536,
+    "name": "sym.sceCdDiskReady_old",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00177838",
+    "addr_int": 1538104,
+    "size": 544,
+    "name": "sym.sceCdDiskReady",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00177a58",
+    "addr_int": 1538648,
+    "size": 208,
+    "name": "sym.sceCdMmode",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00177b50",
+    "addr_int": 1538896,
+    "size": 64,
+    "name": "sym.scePad2Init",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00177b90",
+    "addr_int": 1538960,
+    "size": 104,
+    "name": "sym.scePad2End",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00177bf8",
+    "addr_int": 1539064,
+    "size": 264,
+    "name": "sym.scePad2CreateSocket",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00177d00",
+    "addr_int": 1539328,
+    "size": 84,
+    "name": "sym.scePad2DeleteSocket",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00177d58",
+    "addr_int": 1539416,
+    "size": 28,
+    "name": "sym.scePad2Read",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00177e30",
+    "addr_int": 1539632,
+    "size": 204,
+    "name": "sym.scePad2GetButtonProfile",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00177f00",
+    "addr_int": 1539840,
+    "size": 320,
+    "name": "sym.scePad2GetState",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00178040",
+    "addr_int": 1540160,
+    "size": 12,
+    "name": "sym.scePad2GetButtonInfo",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00178120",
+    "addr_int": 1540384,
+    "size": 12,
+    "name": "sym.scePad2InitDmaDBuff",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00178198",
+    "addr_int": 1540504,
+    "size": 84,
+    "name": "sym.scePad2LinkDriver",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001781f0",
+    "addr_int": 1540592,
+    "size": 12,
+    "name": "sym.scePad2GetSide",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001782c0",
+    "addr_int": 1540800,
+    "size": 92,
+    "name": "sym.scePad2CheckDma",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00178320",
+    "addr_int": 1540896,
+    "size": 176,
+    "name": "sym.scePad2SetButtonOrder",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00178408",
+    "addr_int": 1541128,
+    "size": 128,
+    "name": "sym.sceVibGetProfile",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00178488",
+    "addr_int": 1541256,
+    "size": 236,
+    "name": "sym.sceVibSetActParam",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00178578",
+    "addr_int": 1541496,
+    "size": 84,
+    "name": "sym.sceDbcGetModVersion",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00178870",
+    "addr_int": 1542256,
+    "size": 72,
+    "name": "sym.sceDbcEnd",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001788b8",
+    "addr_int": 1542328,
+    "size": 96,
+    "name": "sym.sceDbcGetIopDmabuff",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00178918",
+    "addr_int": 1542424,
+    "size": 108,
+    "name": "sym.sceDbcSetWorkAddr",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00178ab8",
+    "addr_int": 1542840,
+    "size": 188,
+    "name": "fcn.00178ab8",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00178b78",
+    "addr_int": 1543032,
+    "size": 364,
+    "name": "fcn.00178b78",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00178ce8",
+    "addr_int": 1543400,
+    "size": 244,
+    "name": "sym.sceDbcGetConnection",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00179370",
+    "addr_int": 1545072,
+    "size": 432,
+    "name": "sym.sceDbcSendData2",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001797a0",
+    "addr_int": 1546144,
+    "size": 40,
+    "name": "fcn.001797a0",
+    "is_sdk": false
+  },
+  {
+    "address": "0x001797c8",
+    "addr_int": 1546184,
+    "size": 24,
+    "name": "sym.sceVu0ApplyMatrix",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001797f8",
+    "addr_int": 1546232,
+    "size": 28,
+    "name": "sym.sceVu0MulMatrix",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00179840",
+    "addr_int": 1546304,
+    "size": 12,
+    "name": "fcn.00179840",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00179860",
+    "addr_int": 1546336,
+    "size": 12,
+    "name": "sym.sceVu0InnerProduct",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00179888",
+    "addr_int": 1546376,
+    "size": 8,
+    "name": "sym.sceVu0Normalize",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001798c8",
+    "addr_int": 1546440,
+    "size": 16,
+    "name": "sym.sceVu0TransposeMatrix",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00179910",
+    "addr_int": 1546512,
+    "size": 20,
+    "name": "sym.sceVu0InversMatrix",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00179980",
+    "addr_int": 1546624,
+    "size": 16,
+    "name": "sym.sceVu0DivVector",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001799a0",
+    "addr_int": 1546656,
+    "size": 16,
+    "name": "sym.sceVu0DivVectorXYZ",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001799c0",
+    "addr_int": 1546688,
+    "size": 20,
+    "name": "sym.sceVu0InterVector",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00179a30",
+    "addr_int": 1546800,
+    "size": 16,
+    "name": "fcn.00179a30",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00179a48",
+    "addr_int": 1546824,
+    "size": 24,
+    "name": "sym.sceVu0TransMatrix",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00179a88",
+    "addr_int": 1546888,
+    "size": 16,
+    "name": "sym.sceVu0CopyMatrix",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00179af8",
+    "addr_int": 1547000,
+    "size": 4,
+    "name": "fcn.00179af8",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00179afc",
+    "addr_int": 1547004,
+    "size": 4,
+    "name": "fcn.00179afc",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00179b00",
+    "addr_int": 1547008,
+    "size": 4,
+    "name": "fcn.00179b00",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00179b04",
+    "addr_int": 1547012,
+    "size": 20,
+    "name": "fcn.00179b04",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00179b18",
+    "addr_int": 1547032,
+    "size": 16,
+    "name": "sym._sceVu0ecossin",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00179b90",
+    "addr_int": 1547152,
+    "size": 76,
+    "name": "sym.sceVu0RotMatrixZ",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00179c38",
+    "addr_int": 1547320,
+    "size": 76,
+    "name": "sym.sceVu0RotMatrixX",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00179ce0",
+    "addr_int": 1547488,
+    "size": 76,
+    "name": "sym.sceVu0RotMatrixY",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00179d88",
+    "addr_int": 1547656,
+    "size": 80,
+    "name": "sym.sceVu0RotMatrix",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00179dd8",
+    "addr_int": 1547736,
+    "size": 24,
+    "name": "sym.sceVu0ClampVector",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00179e00",
+    "addr_int": 1547776,
+    "size": 176,
+    "name": "sym.sceVu0CameraMatrix",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00179eb0",
+    "addr_int": 1547952,
+    "size": 192,
+    "name": "sym.sceVu0NormalLightMatrix",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00179f70",
+    "addr_int": 1548144,
+    "size": 1376,
+    "name": "sym.sceVu0LightColorMatrix",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00179fd8",
+    "addr_int": 1548248,
+    "size": 260,
+    "name": "sym.sceVu0ViewScreenMatrix",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0017a0e0",
+    "addr_int": 1548512,
+    "size": 400,
+    "name": "sym.sceVu0DropShadowMatrix",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0017a270",
+    "addr_int": 1548912,
+    "size": 24,
+    "name": "sym.sceVu0RotTransPersN",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0017a2c8",
+    "addr_int": 1549000,
+    "size": 24,
+    "name": "sym.sceVu0RotTransPers",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0017a330",
+    "addr_int": 1549104,
+    "size": 20,
+    "name": "sym.sceVu0InterVectorXYZ",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0017a37c",
+    "addr_int": 1549180,
+    "size": 28,
+    "name": "fcn.0017a37c",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0017a3c4",
+    "addr_int": 1549252,
+    "size": 36,
+    "name": "fcn.0017a3c4",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0017a420",
+    "addr_int": 1549344,
+    "size": 40,
+    "name": "sym.sceVu0ClipAll",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0017a4b0",
+    "addr_int": 1549488,
+    "size": 44,
+    "name": "sym.sceVpu0Reset",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0017b718",
+    "addr_int": 1554200,
+    "size": 256,
+    "name": "fcn.0017b718",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0017bc80",
+    "addr_int": 1555584,
+    "size": 164,
+    "name": "sym.sceMc2Sync2",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0017bd28",
+    "addr_int": 1555752,
+    "size": 36,
+    "name": "sym.sceMc2CheckAsync",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0017bd50",
+    "addr_int": 1555792,
+    "size": 36,
+    "name": "sym.sceMc2Sync",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0017c0b8",
+    "addr_int": 1556664,
+    "size": 60,
+    "name": "sym.sceMc2Chmod",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0017c178",
+    "addr_int": 1556856,
+    "size": 92,
+    "name": "sym.instr",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0017c1d8",
+    "addr_int": 1556952,
+    "size": 108,
+    "name": "sym.isCorrNameSize",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0017c248",
+    "addr_int": 1557064,
+    "size": 84,
+    "name": "sym.isCorrFname",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0017c2a0",
+    "addr_int": 1557152,
+    "size": 180,
+    "name": "sym.isPathCurParent",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0017c358",
+    "addr_int": 1557336,
+    "size": 384,
+    "name": "sym.isWildFit",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0017c4d8",
+    "addr_int": 1557720,
+    "size": 288,
+    "name": "sym._strtok",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0017c5f8",
+    "addr_int": 1558008,
+    "size": 68,
+    "name": "sym._get_dir_nest",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0017c640",
+    "addr_int": 1558080,
+    "size": 388,
+    "name": "sym._make_path",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0017c7c8",
+    "addr_int": 1558472,
+    "size": 96,
+    "name": "sym._sceMcFatInit",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0017c890",
+    "addr_int": 1558672,
+    "size": 88,
+    "name": "sym._sceMcFatGetFatClustNum",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0017c9b0",
+    "addr_int": 1558960,
+    "size": 24,
+    "name": "sym._sceMcFatFlushFatCache",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0017ca40",
+    "addr_int": 1559104,
+    "size": 280,
+    "name": "fcn.0017ca40",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0017cb58",
+    "addr_int": 1559384,
+    "size": 68,
+    "name": "sym._sceMcFatGetNextClust",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0017cc08",
+    "addr_int": 1559560,
+    "size": 304,
+    "name": "sym._sceMcFatWriteFatData",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0017cd38",
+    "addr_int": 1559864,
+    "size": 28,
+    "name": "sym._sceMcFatGetFreeClust",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0017ce68",
+    "addr_int": 1560168,
+    "size": 32,
+    "name": "sym._sceMcFatGetFreeClustSize",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0017d0c0",
+    "addr_int": 1560768,
+    "size": 144,
+    "name": "sym._fat_chain_trace",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0017d150",
+    "addr_int": 1560912,
+    "size": 60,
+    "name": "sym._reset_problem_patch",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0017de70",
+    "addr_int": 1564272,
+    "size": 256,
+    "name": "sym._sceMcFatUnFormat",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0017e070",
+    "addr_int": 1564784,
+    "size": 628,
+    "name": "sym._SearchEntry",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0017e738",
+    "addr_int": 1566520,
+    "size": 420,
+    "name": "sym._SetEntryByPos",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0017e8e0",
+    "addr_int": 1566944,
+    "size": 300,
+    "name": "sym._GetFreeEntrySize",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00181608",
+    "addr_int": 1578504,
+    "size": 276,
+    "name": "sym._sceMcpReadSysInfo",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00181720",
+    "addr_int": 1578784,
+    "size": 60,
+    "name": "sym._sceMcpWriteSysInfo",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00181f30",
+    "addr_int": 1580848,
+    "size": 12,
+    "name": "sym._sceMcpIsSpeckOutBlock",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00182278",
+    "addr_int": 1581688,
+    "size": 32,
+    "name": "sym.sceMc2SifCallback",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00182b48",
+    "addr_int": 1583944,
+    "size": 20,
+    "name": "fcn.00182b48",
+    "is_sdk": false
+  },
+  {
+    "address": "0x001837a0",
+    "addr_int": 1587104,
+    "size": 4,
+    "name": "fcn.001837a0",
+    "is_sdk": false
+  },
+  {
+    "address": "0x001837a4",
+    "addr_int": 1587108,
+    "size": 16,
+    "name": "fcn.001837a4",
+    "is_sdk": false
+  },
+  {
+    "address": "0x001837d0",
+    "addr_int": 1587152,
+    "size": 96,
+    "name": "sym.sceDevVu0Pause",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00183884",
+    "addr_int": 1587332,
+    "size": 36,
+    "name": "sym.sceDevVu0PutDBit",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001838b4",
+    "addr_int": 1587380,
+    "size": 36,
+    "name": "sym.sceDevVu0PutTBit",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00183904",
+    "addr_int": 1587460,
+    "size": 60,
+    "name": "fcn.00183904",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00183960",
+    "addr_int": 1587552,
+    "size": 364,
+    "name": "sym.sceDevVu0GetCnd",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00183ad0",
+    "addr_int": 1587920,
+    "size": 356,
+    "name": "sym.sceDevVu0PutCnd",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00183c38",
+    "addr_int": 1588280,
+    "size": 4,
+    "name": "sym.sceVuCheckBusy",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00183c3c",
+    "addr_int": 1588284,
+    "size": 40,
+    "name": "fcn.00183c3c",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00183c68",
+    "addr_int": 1588328,
+    "size": 32,
+    "name": "sym.sceVu0MemWriteQ",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00183ca8",
+    "addr_int": 1588392,
+    "size": 12,
+    "name": "sym.sceVu0MemReadQ",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00183d08",
+    "addr_int": 1588488,
+    "size": 96,
+    "name": "sym.sceDevVu1Pause",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00183dbc",
+    "addr_int": 1588668,
+    "size": 36,
+    "name": "sym.sceDevVu1PutDBit",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00183dec",
+    "addr_int": 1588716,
+    "size": 36,
+    "name": "sym.sceDevVu1PutTBit",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00183e3c",
+    "addr_int": 1588796,
+    "size": 68,
+    "name": "sym.sceDevVu1Sync",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00183e90",
+    "addr_int": 1588880,
+    "size": 36,
+    "name": "sym.sceDevVu1GetTpc",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00183eb8",
+    "addr_int": 1588920,
+    "size": 396,
+    "name": "sym.sceDevVu1GetCnd",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00184048",
+    "addr_int": 1589320,
+    "size": 328,
+    "name": "sym.sceDevVu1PutCnd",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001841c0",
+    "addr_int": 1589696,
+    "size": 56,
+    "name": "sym.sceDevGifContinue",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001841f8",
+    "addr_int": 1589752,
+    "size": 100,
+    "name": "sym.sceDevGifPutImtMode",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00184278",
+    "addr_int": 1589880,
+    "size": 104,
+    "name": "sym.sceDevGifPutP3msk",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00184300",
+    "addr_int": 1590016,
+    "size": 44,
+    "name": "sym.sceDevGifSync",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00184330",
+    "addr_int": 1590064,
+    "size": 184,
+    "name": "sym.sceDevGifGetCnd",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001843e8",
+    "addr_int": 1590248,
+    "size": 92,
+    "name": "sym.sceDevGifPutFifo",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00184448",
+    "addr_int": 1590344,
+    "size": 36,
+    "name": "sym.sceDevVif0Reset",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00184470",
+    "addr_int": 1590384,
+    "size": 104,
+    "name": "sym.sceDevVif0Pause",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001844d8",
+    "addr_int": 1590488,
+    "size": 60,
+    "name": "sym.sceDevVif0Continue",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00184518",
+    "addr_int": 1590552,
+    "size": 32,
+    "name": "sym.sceDevVif0PutErr",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00184548",
+    "addr_int": 1590600,
+    "size": 80,
+    "name": "sym.sceDevVif0Sync",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00184598",
+    "addr_int": 1590680,
+    "size": 384,
+    "name": "sym.sceDevVif0GetCnd",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00184718",
+    "addr_int": 1591064,
+    "size": 92,
+    "name": "sym.sceDevVif0PutFifo",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00184778",
+    "addr_int": 1591160,
+    "size": 36,
+    "name": "sym.sceDevVif1Reset",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001847a0",
+    "addr_int": 1591200,
+    "size": 104,
+    "name": "sym.sceDevVif1Pause",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00184808",
+    "addr_int": 1591304,
+    "size": 60,
+    "name": "sym.sceDevVif1Continue",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00184848",
+    "addr_int": 1591368,
+    "size": 32,
+    "name": "sym.sceDevVif1PutErr",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00184878",
+    "addr_int": 1591416,
+    "size": 80,
+    "name": "sym.sceDevVif1Sync",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001848c8",
+    "addr_int": 1591496,
+    "size": 472,
+    "name": "sym.sceDevVif1GetCnd",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00184aa0",
+    "addr_int": 1591968,
+    "size": 92,
+    "name": "sym.sceDevVif1PutFifo",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00184b00",
+    "addr_int": 1592064,
+    "size": 96,
+    "name": "sym.sceDevVif1GetFifo",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00184b60",
+    "addr_int": 1592160,
+    "size": 200,
+    "name": "sym.__floatdisf",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00184c28",
+    "addr_int": 1592360,
+    "size": 296,
+    "name": "sym.__divdi3",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00185b58",
+    "addr_int": 1596248,
+    "size": 548,
+    "name": "sym._fpadd_parts",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00185d80",
+    "addr_int": 1596800,
+    "size": 88,
+    "name": "fcn.00185d80",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00185dd8",
+    "addr_int": 1596888,
+    "size": 100,
+    "name": "sym.dpsub",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00185e40",
+    "addr_int": 1596992,
+    "size": 88,
+    "name": "fcn.00185e40",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00185e98",
+    "addr_int": 1597080,
+    "size": 232,
+    "name": "sym._fpmul_parts",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00186090",
+    "addr_int": 1597584,
+    "size": 176,
+    "name": "sym.litodp",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00186140",
+    "addr_int": 1597760,
+    "size": 84,
+    "name": "sym.dptofp",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00187ab0",
+    "addr_int": 1604272,
+    "size": 84,
+    "name": "sym.__unpack_f",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00187b08",
+    "addr_int": 1604360,
+    "size": 44,
+    "name": "sym.__make_fp",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00187b38",
+    "addr_int": 1604408,
+    "size": 212,
+    "name": "fcn.00187b38",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00187c10",
+    "addr_int": 1604624,
+    "size": 144,
+    "name": "sym.__unpack_d",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00187ca0",
+    "addr_int": 1604768,
+    "size": 180,
+    "name": "sym.__pack_f",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00187dc8",
+    "addr_int": 1605064,
+    "size": 720,
+    "name": "sym.atanf",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00188098",
+    "addr_int": 1605784,
+    "size": 176,
+    "name": "sym.cosf",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00188148",
+    "addr_int": 1605960,
+    "size": 24,
+    "name": "fcn.00188148",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00188160",
+    "addr_int": 1605984,
+    "size": 184,
+    "name": "sym.sinf",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00188230",
+    "addr_int": 1606192,
+    "size": 456,
+    "name": "sym.__ieee754_atan2f",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001883f8",
+    "addr_int": 1606648,
+    "size": 920,
+    "name": "sym.__ieee754_rem_pio2f",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00188790",
+    "addr_int": 1607568,
+    "size": 332,
+    "name": "sym.__kernel_cosf",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001888e0",
+    "addr_int": 1607904,
+    "size": 2080,
+    "name": "sym.__kernel_rem_pio2f",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00189100",
+    "addr_int": 1609984,
+    "size": 244,
+    "name": "sym.__kernel_sinf",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001891f8",
+    "addr_int": 1610232,
+    "size": 212,
+    "name": "sym.floorf",
+    "is_sdk": false
+  },
+  {
+    "address": "0x001892d0",
+    "addr_int": 1610448,
+    "size": 172,
+    "name": "sym.scalbnf",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00189380",
+    "addr_int": 1610624,
+    "size": 40,
+    "name": "sym.copysignf",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00189458",
+    "addr_int": 1610840,
+    "size": 168,
+    "name": "sym.exit",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00189520",
+    "addr_int": 1611040,
+    "size": 596,
+    "name": "sym.malloc_extend_top",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00189778",
+    "addr_int": 1611640,
+    "size": 1768,
+    "name": "sym._malloc_r",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00189e60",
+    "addr_int": 1613408,
+    "size": 176,
+    "name": "sym.memcpy",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00189f10",
+    "addr_int": 1613584,
+    "size": 192,
+    "name": "sym.memset",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00189fd0",
+    "addr_int": 1613776,
+    "size": 88,
+    "name": "sym.__malloc_lock",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0018a028",
+    "addr_int": 1613864,
+    "size": 84,
+    "name": "sym.__malloc_unlock",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0018a098",
+    "addr_int": 1613976,
+    "size": 88,
+    "name": "sym.rand",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0018a0f0",
+    "addr_int": 1614064,
+    "size": 80,
+    "name": "fcn.0018a0f0",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018a140",
+    "addr_int": 1614144,
+    "size": 100,
+    "name": "fcn.0018a140",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018a3b0",
+    "addr_int": 1614768,
+    "size": 560,
+    "name": "sym.setlocale",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018a418",
+    "addr_int": 1614872,
+    "size": 84,
+    "name": "sym._fstat_r",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018a488",
+    "addr_int": 1614984,
+    "size": 108,
+    "name": "sym._sprintf_r",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018a4f8",
+    "addr_int": 1615096,
+    "size": 112,
+    "name": "sym.sprintf",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0018a568",
+    "addr_int": 1615208,
+    "size": 300,
+    "name": "sym.strcat",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0018a694",
+    "addr_int": 1615508,
+    "size": 400,
+    "name": "sym.strchr",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0018a824",
+    "addr_int": 1615908,
+    "size": 324,
+    "name": "sym.strcmp",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0018a968",
+    "addr_int": 1616232,
+    "size": 276,
+    "name": "sym.strcpy",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0018aa7c",
+    "addr_int": 1616508,
+    "size": 312,
+    "name": "sym.strlen",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0018abb8",
+    "addr_int": 1616824,
+    "size": 440,
+    "name": "sym.strncmp",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0018ae30",
+    "addr_int": 1617456,
+    "size": 68,
+    "name": "sym.__sprint",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018ae78",
+    "addr_int": 1617528,
+    "size": 176,
+    "name": "sym.__sbprintf",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018af28",
+    "addr_int": 1617704,
+    "size": 5588,
+    "name": "sym.vfprintf",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0018c500",
+    "addr_int": 1623296,
+    "size": 424,
+    "name": "sym.cvt",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018c820",
+    "addr_int": 1624096,
+    "size": 272,
+    "name": "sym.__swsetup",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018dd40",
+    "addr_int": 1629504,
+    "size": 268,
+    "name": "sym.fflush",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0018de50",
+    "addr_int": 1629776,
+    "size": 92,
+    "name": "sym.std",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018deb0",
+    "addr_int": 1629872,
+    "size": 24,
+    "name": "sym.__sfmoreglue",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018df20",
+    "addr_int": 1629984,
+    "size": 216,
+    "name": "sym.__sfp",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018e038",
+    "addr_int": 1630264,
+    "size": 128,
+    "name": "sym.__sinit",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018e0b8",
+    "addr_int": 1630392,
+    "size": 732,
+    "name": "sym._free_r",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0018e398",
+    "addr_int": 1631128,
+    "size": 348,
+    "name": "sym._malloc_trim_r",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0018e4f8",
+    "addr_int": 1631480,
+    "size": 964,
+    "name": "sym.__sfvwrite",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018e8c0",
+    "addr_int": 1632448,
+    "size": 144,
+    "name": "sym._fwalk",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018e950",
+    "addr_int": 1632592,
+    "size": 136,
+    "name": "sym._setlocale_r",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018e9e8",
+    "addr_int": 1632744,
+    "size": 40,
+    "name": "sym.setlocale_1",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018ea30",
+    "addr_int": 1632816,
+    "size": 332,
+    "name": "sym.__smakebuf",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018eb80",
+    "addr_int": 1633152,
+    "size": 48,
+    "name": "sym._mbtowc_r",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0018ebb0",
+    "addr_int": 1633200,
+    "size": 224,
+    "name": "sym.memchr",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0018ec90",
+    "addr_int": 1633424,
+    "size": 260,
+    "name": "sym.memmove",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0018ed98",
+    "addr_int": 1633688,
+    "size": 168,
+    "name": "sym._Balloc",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018ee40",
+    "addr_int": 1633856,
+    "size": 44,
+    "name": "sym._Bfree",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018ee70",
+    "addr_int": 1633904,
+    "size": 72,
+    "name": "sym._multadd",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018f0a0",
+    "addr_int": 1634464,
+    "size": 124,
+    "name": "sym._hi0bits",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018f120",
+    "addr_int": 1634592,
+    "size": 188,
+    "name": "sym._lo0bits",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018f1e0",
+    "addr_int": 1634784,
+    "size": 52,
+    "name": "sym._i2b",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018f218",
+    "addr_int": 1634840,
+    "size": 516,
+    "name": "sym._multiply",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018f420",
+    "addr_int": 1635360,
+    "size": 260,
+    "name": "sym._pow5mult",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018f528",
+    "addr_int": 1635624,
+    "size": 348,
+    "name": "sym._lshift",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018f688",
+    "addr_int": 1635976,
+    "size": 100,
+    "name": "sym.__mcmp",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018f6f0",
+    "addr_int": 1636080,
+    "size": 380,
+    "name": "sym.__mdiff",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018f930",
+    "addr_int": 1636656,
+    "size": 424,
+    "name": "fcn.0018f930",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018fc58",
+    "addr_int": 1637464,
+    "size": 180,
+    "name": "sym._ratio",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018fd10",
+    "addr_int": 1637648,
+    "size": 112,
+    "name": "sym._mprec_log10",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018ff88",
+    "addr_int": 1638280,
+    "size": 72,
+    "name": "sym.isinf",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0018ffd0",
+    "addr_int": 1638352,
+    "size": 56,
+    "name": "sym.isnan",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00190008",
+    "addr_int": 1638408,
+    "size": 96,
+    "name": "sym.__sread",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00190068",
+    "addr_int": 1638504,
+    "size": 128,
+    "name": "sym.__swrite",
+    "is_sdk": false
+  },
+  {
+    "address": "0x001900e8",
+    "addr_int": 1638632,
+    "size": 100,
+    "name": "sym.__sseek",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00190170",
+    "addr_int": 1638768,
+    "size": 92,
+    "name": "fcn.00190170",
+    "is_sdk": false
+  },
+  {
+    "address": "0x001901d0",
+    "addr_int": 1638864,
+    "size": 20,
+    "name": "sym._calloc_r",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001902d8",
+    "addr_int": 1639128,
+    "size": 84,
+    "name": "sym._fstat_r_1",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00190330",
+    "addr_int": 1639216,
+    "size": 88,
+    "name": "sym._lseek_r",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00190388",
+    "addr_int": 1639304,
+    "size": 92,
+    "name": "fcn.00190388",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00190470",
+    "addr_int": 1639536,
+    "size": 16,
+    "name": "fcn.00190470",
+    "is_sdk": false
+  },
+  {
+    "address": "0x001904d0",
+    "addr_int": 1639632,
+    "size": 16,
+    "name": "fcn.001904d0",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00190530",
+    "addr_int": 1639728,
+    "size": 16,
+    "name": "fcn.00190530",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00190550",
+    "addr_int": 1639760,
+    "size": 16,
+    "name": "fcn.00190550",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00190800",
+    "addr_int": 1640448,
+    "size": 16,
+    "name": "fcn.00190800",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00190820",
+    "addr_int": 1640480,
+    "size": 16,
+    "name": "fcn.00190820",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00190850",
+    "addr_int": 1640528,
+    "size": 16,
+    "name": "fcn.00190850",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00190860",
+    "addr_int": 1640544,
+    "size": 16,
+    "name": "fcn.00190860",
+    "is_sdk": false
+  },
+  {
+    "address": "0x001908c0",
+    "addr_int": 1640640,
+    "size": 16,
+    "name": "fcn.001908c0",
+    "is_sdk": false
+  },
+  {
+    "address": "0x001908d0",
+    "addr_int": 1640656,
+    "size": 16,
+    "name": "fcn.001908d0",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00190aa0",
+    "addr_int": 1641120,
+    "size": 16,
+    "name": "fcn.00190aa0",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00190be0",
+    "addr_int": 1641440,
+    "size": 16,
+    "name": "fcn.00190be0",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00190bf0",
+    "addr_int": 1641456,
+    "size": 16,
+    "name": "fcn.00190bf0",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00190c00",
+    "addr_int": 1641472,
+    "size": 16,
+    "name": "fcn.00190c00",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00190c20",
+    "addr_int": 1641504,
+    "size": 16,
+    "name": "fcn.00190c20",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00190c30",
+    "addr_int": 1641520,
+    "size": 16,
+    "name": "fcn.00190c30",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00190c50",
+    "addr_int": 1641552,
+    "size": 16,
+    "name": "fcn.00190c50",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00190ca0",
+    "addr_int": 1641632,
+    "size": 12,
+    "name": "fcn.00190ca0",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00190cb0",
+    "addr_int": 1641648,
+    "size": 144,
+    "name": "sym.VSync",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00190d40",
+    "addr_int": 1641792,
+    "size": 164,
+    "name": "sym.VSync2",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00190de8",
+    "addr_int": 1641960,
+    "size": 124,
+    "name": "sym.write",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00190e68",
+    "addr_int": 1642088,
+    "size": 116,
+    "name": "sym.read",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00190f20",
+    "addr_int": 1642272,
+    "size": 172,
+    "name": "sym.sbrk",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00190fd0",
+    "addr_int": 1642448,
+    "size": 8,
+    "name": "fcn.00190fd0",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00190ff8",
+    "addr_int": 1642488,
+    "size": 40,
+    "name": "sym.kill",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00191070",
+    "addr_int": 1642608,
+    "size": 164,
+    "name": "sym._sceSDC",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00191118",
+    "addr_int": 1642776,
+    "size": 124,
+    "name": "fcn.00191118",
+    "is_sdk": false
+  },
+  {
+    "address": "0x001911b0",
+    "addr_int": 1642928,
+    "size": 164,
+    "name": "sym._sceIDC",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001912f0",
+    "addr_int": 1643248,
+    "size": 16,
+    "name": "fcn.001912f0",
+    "is_sdk": false
+  },
+  {
+    "address": "0x001913d0",
+    "addr_int": 1643472,
+    "size": 104,
+    "name": "fcn.001913d0",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00191438",
+    "addr_int": 1643576,
+    "size": 104,
+    "name": "fcn.00191438",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00191520",
+    "addr_int": 1643808,
+    "size": 216,
+    "name": "sym.topThread",
+    "is_sdk": false
+  },
+  {
+    "address": "0x001915f8",
+    "addr_int": 1644024,
+    "size": 236,
+    "name": "sym.InitThread",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001916e8",
+    "addr_int": 1644264,
+    "size": 148,
+    "name": "sym.iWakeupThread",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00191780",
+    "addr_int": 1644416,
+    "size": 124,
+    "name": "sym.iRotateThreadReadyQueue",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00191800",
+    "addr_int": 1644544,
+    "size": 152,
+    "name": "sym.iSuspendThread",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00191898",
+    "addr_int": 1644696,
+    "size": 200,
+    "name": "sym.DelayThread",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00191960",
+    "addr_int": 1644896,
+    "size": 376,
+    "name": "sym.StartThread",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00191ad8",
+    "addr_int": 1645272,
+    "size": 24,
+    "name": "sym._DelayThreadHandler",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00191b28",
+    "addr_int": 1645352,
+    "size": 60,
+    "name": "sym.QueuePeekWriteDone",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00191b68",
+    "addr_int": 1645416,
+    "size": 60,
+    "name": "sym.QueuePeekReadDone",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00191ba8",
+    "addr_int": 1645480,
+    "size": 404,
+    "name": "sym.sceTtyHandler",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00191d40",
+    "addr_int": 1645888,
+    "size": 372,
+    "name": "sym.sceTtyWrite",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00191eb8",
+    "addr_int": 1646264,
+    "size": 208,
+    "name": "sym.sceTtyRead",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00191f88",
+    "addr_int": 1646472,
+    "size": 188,
+    "name": "sym.sceTtyInit",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00192048",
+    "addr_int": 1646664,
+    "size": 56,
+    "name": "sym.kputchar",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00192080",
+    "addr_int": 1646720,
+    "size": 176,
+    "name": "sym.deci2Putchar",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00192130",
+    "addr_int": 1646896,
+    "size": 52,
+    "name": "sym.serialPutchar",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00192168",
+    "addr_int": 1646952,
+    "size": 144,
+    "name": "sym.ftoi",
+    "is_sdk": false
+  },
+  {
+    "address": "0x001921f8",
+    "addr_int": 1647096,
+    "size": 472,
+    "name": "sym.printfloat",
+    "is_sdk": false
+  },
+  {
+    "address": "0x001923d0",
+    "addr_int": 1647568,
+    "size": 3348,
+    "name": "sym._sceSnprintf",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001930e8",
+    "addr_int": 1650920,
+    "size": 88,
+    "name": "sym.snprintf_char",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00193190",
+    "addr_int": 1651088,
+    "size": 76,
+    "name": "sym._sceSnprintf_pf",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001931e0",
+    "addr_int": 1651168,
+    "size": 56,
+    "name": "sym.sceVsnprintf",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00193218",
+    "addr_int": 1651224,
+    "size": 72,
+    "name": "sym.sceSnprintf",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00193260",
+    "addr_int": 1651296,
+    "size": 112,
+    "name": "sym.sceVprintf",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00193400",
+    "addr_int": 1651712,
+    "size": 24,
+    "name": "fcn.00193400",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00193448",
+    "addr_int": 1651784,
+    "size": 640,
+    "name": "sym.sceSifInitCmd",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001936c8",
+    "addr_int": 1652424,
+    "size": 52,
+    "name": "sym.sceSifExitCmd",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00193730",
+    "addr_int": 1652528,
+    "size": 120,
+    "name": "sym.sceSifAddCmdHandler",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001937a8",
+    "addr_int": 1652648,
+    "size": 76,
+    "name": "sym.sceSifRemoveCmdHandler",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001937f8",
+    "addr_int": 1652728,
+    "size": 308,
+    "name": "sym._sceSifSendCmd",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00193930",
+    "addr_int": 1653040,
+    "size": 60,
+    "name": "sym.sceSifSendCmd",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00193970",
+    "addr_int": 1653104,
+    "size": 60,
+    "name": "sym.isceSifSendCmd",
+    "is_sdk": false
+  },
+  {
+    "address": "0x001939b0",
+    "addr_int": 1653168,
+    "size": 328,
+    "name": "sym._sceSifCmdIntrHdlr",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00193af8",
+    "addr_int": 1653496,
+    "size": 172,
+    "name": "sym.sceSifWriteBackDCache",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00193ba8",
+    "addr_int": 1653672,
+    "size": 412,
+    "name": "sym.sceSifInitRpc",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00193e38",
+    "addr_int": 1654328,
+    "size": 20,
+    "name": "sym._sceRpcGetFPacket",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00193e68",
+    "addr_int": 1654376,
+    "size": 64,
+    "name": "sym._sceRpcGetFPacket2",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00193ea8",
+    "addr_int": 1654440,
+    "size": 204,
+    "name": "sym._request_end",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00193f78",
+    "addr_int": 1654648,
+    "size": 64,
+    "name": "sym._alarm_rdata",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00193fb8",
+    "addr_int": 1654712,
+    "size": 208,
+    "name": "sym._request_rdata",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00194088",
+    "addr_int": 1654920,
+    "size": 356,
+    "name": "sym.sceSifGetOtherData",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001941f0",
+    "addr_int": 1655280,
+    "size": 76,
+    "name": "sym._search_svdata",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00194240",
+    "addr_int": 1655360,
+    "size": 64,
+    "name": "sym._alarm_bind",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00194280",
+    "addr_int": 1655424,
+    "size": 204,
+    "name": "sym._request_bind",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00194350",
+    "addr_int": 1655632,
+    "size": 332,
+    "name": "sym.sceSifBindRpc",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001944a0",
+    "addr_int": 1655968,
+    "size": 140,
+    "name": "sym._request_call",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00194530",
+    "addr_int": 1656112,
+    "size": 512,
+    "name": "sym.sceSifCallRpc",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00194730",
+    "addr_int": 1656624,
+    "size": 60,
+    "name": "sym.sceSifCheckStatRpc",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00194770",
+    "addr_int": 1656688,
+    "size": 148,
+    "name": "sym.sceSifSetRpcQueue",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00194808",
+    "addr_int": 1656840,
+    "size": 208,
+    "name": "sym.sceSifRegisterRpc",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001948d8",
+    "addr_int": 1657048,
+    "size": 148,
+    "name": "sym.sceSifRemoveRpc",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00194970",
+    "addr_int": 1657200,
+    "size": 144,
+    "name": "sym.sceSifRemoveRpcQueue",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00194a00",
+    "addr_int": 1657344,
+    "size": 88,
+    "name": "sym.sceSifGetNextRequest",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00194a58",
+    "addr_int": 1657432,
+    "size": 452,
+    "name": "sym.sceSifExecRequest",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00194c20",
+    "addr_int": 1657888,
+    "size": 64,
+    "name": "sym.sceSifRpcLoop",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00194c60",
+    "addr_int": 1657952,
+    "size": 112,
+    "name": "sym._sceFsIobSemaMK",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00194cd0",
+    "addr_int": 1658064,
+    "size": 124,
+    "name": "sym.use_iob_cnt",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00194d50",
+    "addr_int": 1658192,
+    "size": 136,
+    "name": "sym.new_iob",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00194dd8",
+    "addr_int": 1658328,
+    "size": 236,
+    "name": "sym.sceFsSifCallRpc",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00194ec8",
+    "addr_int": 1658568,
+    "size": 108,
+    "name": "sym.get_iob",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00194f38",
+    "addr_int": 1658680,
+    "size": 948,
+    "name": "sym._sceFs_Rcv_Intr",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001952f0",
+    "addr_int": 1659632,
+    "size": 84,
+    "name": "sym._sceFsSemInit",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00195348",
+    "addr_int": 1659720,
+    "size": 44,
+    "name": "sym._sceFsWaitS",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00195388",
+    "addr_int": 1659784,
+    "size": 160,
+    "name": "sym.scePowerOffHandler",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00195428",
+    "addr_int": 1659944,
+    "size": 52,
+    "name": "sym._sceFs_Poff_Intr",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00195470",
+    "addr_int": 1660016,
+    "size": 520,
+    "name": "sym.sceFsInit",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00195708",
+    "addr_int": 1660680,
+    "size": 52,
+    "name": "sym.sceFsReset",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00195740",
+    "addr_int": 1660736,
+    "size": 320,
+    "name": "sym.sceFsSetIopBuf",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00195880",
+    "addr_int": 1661056,
+    "size": 240,
+    "name": "sym.sceFsSetIopPrio",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00195970",
+    "addr_int": 1661296,
+    "size": 656,
+    "name": "sym.sceOpen",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00195c00",
+    "addr_int": 1661952,
+    "size": 376,
+    "name": "sym.sceClose",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00195d78",
+    "addr_int": 1662328,
+    "size": 572,
+    "name": "sym.sceLseek",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00195fb8",
+    "addr_int": 1662904,
+    "size": 620,
+    "name": "sym.sceRead",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00196228",
+    "addr_int": 1663528,
+    "size": 704,
+    "name": "sym.sceWrite",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001964e8",
+    "addr_int": 1664232,
+    "size": 904,
+    "name": "sym.sceIoctl",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00196870",
+    "addr_int": 1665136,
+    "size": 488,
+    "name": "sym.sceIoctl2",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00196a58",
+    "addr_int": 1665624,
+    "size": 432,
+    "name": "sym._sceCallCode",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00196c28",
+    "addr_int": 1666088,
+    "size": 440,
+    "name": "sym.sceMkdir",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00196e00",
+    "addr_int": 1666560,
+    "size": 640,
+    "name": "sym.sceFormat",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00197080",
+    "addr_int": 1667200,
+    "size": 300,
+    "name": "sym.sceAddDrv",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001971d0",
+    "addr_int": 1667536,
+    "size": 200,
+    "name": "sym.sceDopen",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00197298",
+    "addr_int": 1667736,
+    "size": 356,
+    "name": "sym.sceDclose",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00197400",
+    "addr_int": 1668096,
+    "size": 340,
+    "name": "sym.sceDread",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00197558",
+    "addr_int": 1668440,
+    "size": 436,
+    "name": "sym.sceGetstat",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00197710",
+    "addr_int": 1668880,
+    "size": 588,
+    "name": "sym.sceChstat",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00197960",
+    "addr_int": 1669472,
+    "size": 520,
+    "name": "sym.sceRename",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00197b88",
+    "addr_int": 1670024,
+    "size": 428,
+    "name": "sym.sceSync",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00197d38",
+    "addr_int": 1670456,
+    "size": 640,
+    "name": "sym.sceMount",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00197fd8",
+    "addr_int": 1671128,
+    "size": 572,
+    "name": "sym.sceLseek64",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00198218",
+    "addr_int": 1671704,
+    "size": 680,
+    "name": "sym.sceDevctl",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001984c0",
+    "addr_int": 1672384,
+    "size": 504,
+    "name": "sym.sceSymlink",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001986b8",
+    "addr_int": 1672888,
+    "size": 480,
+    "name": "sym.sceReadlink",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00198898",
+    "addr_int": 1673368,
+    "size": 256,
+    "name": "sym._lf_bind",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00198a28",
+    "addr_int": 1673768,
+    "size": 56,
+    "name": "sym.sceSifLoadFileReset",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00198a60",
+    "addr_int": 1673824,
+    "size": 520,
+    "name": "sym._sceSifLoadModuleBuffer",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00198c68",
+    "addr_int": 1674344,
+    "size": 520,
+    "name": "sym.sceSifStopModule",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00198e70",
+    "addr_int": 1674864,
+    "size": 144,
+    "name": "sym.sceSifUnloadModule",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00198f00",
+    "addr_int": 1675008,
+    "size": 160,
+    "name": "sym.sceSifSearchModuleByName",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00198fa0",
+    "addr_int": 1675168,
+    "size": 144,
+    "name": "sym.sceSifSearchModuleByAddress",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00199070",
+    "addr_int": 1675376,
+    "size": 548,
+    "name": "sym._sceSifLoadModule",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001992d8",
+    "addr_int": 1675992,
+    "size": 260,
+    "name": "sym._sceSifLoadElfPart",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00199400",
+    "addr_int": 1676288,
+    "size": 40,
+    "name": "sym.sceSifLoadElf",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00199428",
+    "addr_int": 1676328,
+    "size": 236,
+    "name": "sym.sceSifGetIopAddr",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00199518",
+    "addr_int": 1676568,
+    "size": 220,
+    "name": "sym.sceSifSetIopAddr",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001995f8",
+    "addr_int": 1676792,
+    "size": 340,
+    "name": "sym.sceSifResetIop",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00199750",
+    "addr_int": 1677136,
+    "size": 40,
+    "name": "sym.sceSifIsAliveIop",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00199778",
+    "addr_int": 1677176,
+    "size": 80,
+    "name": "sym.sceSifSyncIop",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001997c8",
+    "addr_int": 1677256,
+    "size": 272,
+    "name": "sym.sceSifRebootIop",
+    "is_sdk": true
+  },
+  {
+    "address": "0x001998d8",
+    "addr_int": 1677528,
+    "size": 80,
+    "name": "sym.DIntr",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00199928",
+    "addr_int": 1677608,
+    "size": 16,
+    "name": "fcn.00199928",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00199940",
+    "addr_int": 1677632,
+    "size": 96,
+    "name": "sym.supplement_crt0",
+    "is_sdk": false
+  },
+  {
+    "address": "0x001999b0",
+    "addr_int": 1677744,
+    "size": 16,
+    "name": "fcn.001999b0",
+    "is_sdk": false
+  },
+  {
+    "address": "0x001999c0",
+    "addr_int": 1677760,
+    "size": 56,
+    "name": "sym.kCopy",
+    "is_sdk": false
+  },
+  {
+    "address": "0x001999f8",
+    "addr_int": 1677816,
+    "size": 64,
+    "name": "sym.kFindAddress",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00199a48",
+    "addr_int": 1677896,
+    "size": 52,
+    "name": "sym.GetSystemCallEntry",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00199a80",
+    "addr_int": 1677952,
+    "size": 252,
+    "name": "sym.InitSystemCallTableAddress",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00199b90",
+    "addr_int": 1678224,
+    "size": 7484,
+    "name": "sym._InitSys",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00199c08",
+    "addr_int": 1678344,
+    "size": 56,
+    "name": "sym.kCopy_1",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00199c50",
+    "addr_int": 1678416,
+    "size": 104,
+    "name": "sym.PatchIsNeeded",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00199cb8",
+    "addr_int": 1678520,
+    "size": 172,
+    "name": "sym.InitExecPS2",
+    "is_sdk": true
+  },
+  {
+    "address": "0x00199d78",
+    "addr_int": 1678712,
+    "size": 48,
+    "name": "sym.kCopy_2",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00199db8",
+    "addr_int": 1678776,
+    "size": 280,
+    "name": "sym.SetArg",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00199ed0",
+    "addr_int": 1679056,
+    "size": 8,
+    "name": "fcn.00199ed0",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00199ed8",
+    "addr_int": 1679064,
+    "size": 112,
+    "name": "sym.ExecPS2",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00199f48",
+    "addr_int": 1679176,
+    "size": 39728,
+    "name": "sym.LoadExecPS2",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00199f90",
+    "addr_int": 1679248,
+    "size": 39800,
+    "name": "fcn.00199f90",
+    "is_sdk": false
+  },
+  {
+    "address": "0x00199fb8",
+    "addr_int": 1679288,
+    "size": 37828,
+    "name": "sym.ExecOSD",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019a008",
+    "addr_int": 1679368,
+    "size": 16,
+    "name": "fcn.0019a008",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019a018",
+    "addr_int": 1679384,
+    "size": 16,
+    "name": "fcn.0019a018",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019a028",
+    "addr_int": 1679400,
+    "size": 56,
+    "name": "sym.kCopy_3",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019a060",
+    "addr_int": 1679456,
+    "size": 16,
+    "name": "fcn.0019a060",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019a070",
+    "addr_int": 1679472,
+    "size": 212,
+    "name": "sym.InitAlarm",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0019a148",
+    "addr_int": 1679688,
+    "size": 112,
+    "name": "sym.SetT2",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019a1e8",
+    "addr_int": 1679848,
+    "size": 340,
+    "name": "sym.InitTimer",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0019a340",
+    "addr_int": 1680192,
+    "size": 184,
+    "name": "sym.EndTimer",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019a3f8",
+    "addr_int": 1680376,
+    "size": 44,
+    "name": "sym.GetTimerPreScaleFactor",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019a428",
+    "addr_int": 1680424,
+    "size": 144,
+    "name": "sym.StartTimerSystemTime",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0019a4b8",
+    "addr_int": 1680568,
+    "size": 124,
+    "name": "sym.StopTimerSystemTime",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019a538",
+    "addr_int": 1680696,
+    "size": 1280,
+    "name": "sym.SetNextComp",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019a6c8",
+    "addr_int": 1681096,
+    "size": 132,
+    "name": "sym.InsertAlarm",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019a750",
+    "addr_int": 1681232,
+    "size": 56,
+    "name": "sym.UnlinkAlarm",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019a788",
+    "addr_int": 1681288,
+    "size": 628,
+    "name": "sym.cbTimerHandler",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019aa30",
+    "addr_int": 1681968,
+    "size": 76,
+    "name": "sym.iGetTimerSystemTime",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019aa80",
+    "addr_int": 1682048,
+    "size": 124,
+    "name": "sym.GetTimerSystemTime",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019ab00",
+    "addr_int": 1682176,
+    "size": 112,
+    "name": "sym.iAllocTimerCounter",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019ab70",
+    "addr_int": 1682288,
+    "size": 72,
+    "name": "sym.AllocTimerCounter",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019abb8",
+    "addr_int": 1682360,
+    "size": 160,
+    "name": "sym.iFreeTimerCounter",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019aca8",
+    "addr_int": 1682600,
+    "size": 80,
+    "name": "sym.iGetTimerUsedUnusedCounters",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019acf8",
+    "addr_int": 1682680,
+    "size": 92,
+    "name": "sym.GetTimerUsedUnusedCounters",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019ad58",
+    "addr_int": 1682776,
+    "size": 172,
+    "name": "sym.iStartTimerCounter",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019ae58",
+    "addr_int": 1683032,
+    "size": 196,
+    "name": "sym.iStopTimerCounter",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019af70",
+    "addr_int": 1683312,
+    "size": 204,
+    "name": "sym.SetTimerCount",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019b0d8",
+    "addr_int": 1683672,
+    "size": 108,
+    "name": "sym.iGetTimerCount",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019b198",
+    "addr_int": 1683864,
+    "size": 244,
+    "name": "sym.iSetTimerHandler",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019b290",
+    "addr_int": 1684112,
+    "size": 124,
+    "name": "sym.SetTimerHandler",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019b568",
+    "addr_int": 1684840,
+    "size": 300,
+    "name": "sym.SetTimerAlarm",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019b698",
+    "addr_int": 1685144,
+    "size": 240,
+    "name": "sym.iSetTimerAlarm",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019b788",
+    "addr_int": 1685384,
+    "size": 168,
+    "name": "sym.ReleaseTimerAlarm",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019b830",
+    "addr_int": 1685552,
+    "size": 120,
+    "name": "sym.iReleaseTimerAlarm",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019b8d0",
+    "addr_int": 1685712,
+    "size": 124,
+    "name": "sym.sceSifSetRebootNotifyBuffer",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0019b950",
+    "addr_int": 1685840,
+    "size": 184,
+    "name": "sym.sceSifAddRebootNotifyHandler",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0019ba08",
+    "addr_int": 1686024,
+    "size": 84,
+    "name": "sym.sceSifRemoveRebootNotifyHandler",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0019ba60",
+    "addr_int": 1686112,
+    "size": 168,
+    "name": "sym.sceSifExecNotifyHandler",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0019bb08",
+    "addr_int": 1686280,
+    "size": 68,
+    "name": "sym.sceDeci2Open",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0019bb50",
+    "addr_int": 1686352,
+    "size": 36,
+    "name": "sym.sceDeci2Close",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0019bb78",
+    "addr_int": 1686392,
+    "size": 48,
+    "name": "sym.sceDeci2ReqSend",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0019bba8",
+    "addr_int": 1686440,
+    "size": 36,
+    "name": "sym.sceDeci2Poll",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0019bbd0",
+    "addr_int": 1686480,
+    "size": 48,
+    "name": "sym.sceDeci2GrpOpen",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0019bc00",
+    "addr_int": 1686528,
+    "size": 36,
+    "name": "sym.sceDeci2GrpClose",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0019bc28",
+    "addr_int": 1686568,
+    "size": 52,
+    "name": "sym.sceDeci2ExRecv",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0019bc60",
+    "addr_int": 1686624,
+    "size": 52,
+    "name": "sym.sceDeci2ExSend",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0019bc98",
+    "addr_int": 1686680,
+    "size": 48,
+    "name": "sym.sceDeci2ExReqSend",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0019bcc8",
+    "addr_int": 1686728,
+    "size": 36,
+    "name": "sym.sceDeci2ExLock",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0019bcf0",
+    "addr_int": 1686768,
+    "size": 36,
+    "name": "sym.sceDeci2ExUnLock",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0019bd18",
+    "addr_int": 1686808,
+    "size": 36,
+    "name": "sym.kputs",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019bd40",
+    "addr_int": 1686848,
+    "size": 96,
+    "name": "sym.SetTLBHandler",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019bda0",
+    "addr_int": 1686944,
+    "size": 132,
+    "name": "sym.SetDebugHandler",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019be28",
+    "addr_int": 1687080,
+    "size": 16,
+    "name": "fcn.0019be28",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019be38",
+    "addr_int": 1687096,
+    "size": 56,
+    "name": "sym.kCopy_4",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019be70",
+    "addr_int": 1687152,
+    "size": 16,
+    "name": "fcn.0019be70",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019be80",
+    "addr_int": 1687168,
+    "size": 16,
+    "name": "fcn.0019be80",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019be90",
+    "addr_int": 1687184,
+    "size": 196,
+    "name": "sym.InitTLBFunctions",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0019bf88",
+    "addr_int": 1687432,
+    "size": 48,
+    "name": "sym.SetTLBEntry",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019c018",
+    "addr_int": 1687576,
+    "size": 64,
+    "name": "sym.InitTLB",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0019c058",
+    "addr_int": 1687640,
+    "size": 500,
+    "name": "sym.InitTLB32MB",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0019c280",
+    "addr_int": 1688192,
+    "size": 16,
+    "name": "sym._kTLBException",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019c3c0",
+    "addr_int": 1688512,
+    "size": 84,
+    "name": "sym._kExitTLBHandler",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019c4c0",
+    "addr_int": 1688768,
+    "size": 16,
+    "name": "sym._kDebugException",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019c5e0",
+    "addr_int": 1689056,
+    "size": 28,
+    "name": "sym.__muldi3",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019c848",
+    "addr_int": 1689672,
+    "size": 304,
+    "name": "sym.__moddi3",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019d6e0",
+    "addr_int": 1693408,
+    "size": 60,
+    "name": "sym.fptodp",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019d720",
+    "addr_int": 1693472,
+    "size": 84,
+    "name": "sym.dpdiv",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019d778",
+    "addr_int": 1693560,
+    "size": 248,
+    "name": "sym._fpdiv_parts",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019d870",
+    "addr_int": 1693808,
+    "size": 76,
+    "name": "sym.dpcmp",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019d8c0",
+    "addr_int": 1693888,
+    "size": 156,
+    "name": "sym.dptoli",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019d960",
+    "addr_int": 1694048,
+    "size": 44,
+    "name": "sym.__make_dp",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019d990",
+    "addr_int": 1694096,
+    "size": 156,
+    "name": "sym.dptoul",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019da30",
+    "addr_int": 1694256,
+    "size": 152,
+    "name": "sym.__floatdidf",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019dac8",
+    "addr_int": 1694408,
+    "size": 252,
+    "name": "sym.__fpcmp_parts_d",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019dbc8",
+    "addr_int": 1694664,
+    "size": 12,
+    "name": "fcn.0019dbc8",
+    "is_sdk": false
+  },
+  {
+    "address": "0x0019dbd8",
+    "addr_int": 1694680,
+    "size": 148,
+    "name": "sym.memcmp",
+    "is_sdk": true
+  },
+  {
+    "address": "0x0019dc70",
+    "addr_int": 1694832,
+    "size": 444,
+    "name": "sym.strncpy",
+    "is_sdk": true
+  }
+]

@@ -1,0 +1,36 @@
+# Game files, binaries, archives and built artifacts never enter this repository.
+*.iso
+*.bin
+*.elf
+*.irx
+*.img
+*.dat
+*.exe
+*.dll
+*.lib
+*.obj
+*.o
+*.a
+*.pdb
+*.map
+*.cab
+*.7z
+*.rar
+*.zip
+/orig/
+/build/
+/extracted/
+/decompiled/
+/recomp_tmp/
+
+# Per-stage intermediate JSON catalogs (regenerated locally)
+/symbols/stages/
+
+__pycache__/
+*.pyc
+
+# Local scripts, session notes & agent data
+/local/
+/handoff.md
+/.claude/
+/*.log

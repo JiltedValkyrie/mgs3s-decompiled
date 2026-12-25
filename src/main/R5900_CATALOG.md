@@ -1,0 +1,87 @@
+# MGS3:S `main_00100000.elf` — R5900 / VU0 / MMI Catalog
+
+Total entries: **508** (`37` empty stubs, `471` `halt_baddata`), **504** cross-referenced to `PS2Recomp` R5900 `.cpp` translations.
+
+| Address | Function | Reason | `PS2Recomp` Translation |
+|---------|----------|--------|-------------------------|
+| `0x00100008` | `_start` | `empty_stub` | `_start_0x100008.cpp` |
+| `0x00100098` | `fcn.00100098` | `halt_baddata` | — |
+| `0x00100318` | `sub_00100318` | `empty_stub` | `sub_00100318_0x100318.cpp` |
+| `0x00100910` | `sub_00100910` | `halt_baddata` | `sub_00100910_0x100910.cpp` |
+| `0x00100ba8` | `sub_00100BA8` | `halt_baddata` | `sub_00100BA8_0x100ba8.cpp` |
+| `0x00100be0` | `sub_00100BE0` | `halt_baddata` | `sub_00100BE0_0x100be0.cpp` |
+| `0x00101230` | `sub_00101230` | `halt_baddata` | `sub_00101230_0x101230.cpp` |
+| `0x001012f8` | `sub_001012F8` | `halt_baddata` | `sub_001012F8_0x1012f8.cpp` |
+| `0x001014c8` | `sub_001014C8` | `halt_baddata` | `sub_001014C8_0x1014c8.cpp` |
+| `0x00101750` | `sub_00101750` | `halt_baddata` | `sub_00101750_0x101750.cpp` |
+| `0x00101e98` | `sub_00101E98` | `halt_baddata` | `sub_00101E98_0x101e98.cpp` |
+| `0x00102e40` | `sub_00102E40` | `halt_baddata` | `sub_00102E40_0x102e40.cpp` |
+| `0x00104cf0` | `sub_00104CF0` | `halt_baddata` | `sub_00104CF0_0x104cf0.cpp` |
+| `0x00104d50` | `sub_00104D50` | `halt_baddata` | `sub_00104D50_0x104d50.cpp` |
+| `0x001058f0` | `sub_001058F0` | `halt_baddata` | `sub_001058F0_0x1058f0.cpp` |
+| `0x00105958` | `sub_00105958` | `halt_baddata` | `sub_00105958_0x105958.cpp` |
+| `0x001059b8` | `sub_001059B8` | `halt_baddata` | `sub_001059B8_0x1059b8.cpp` |
+| `0x00105b28` | `sub_00105B28` | `halt_baddata` | `sub_00105B28_0x105b28.cpp` |
+| `0x00105e28` | `sub_00105E28` | `halt_baddata` | `sub_00105E28_0x105e28.cpp` |
+| `0x00105f08` | `sub_00105F08` | `halt_baddata` | `sub_00105F08_0x105f08.cpp` |
+| `0x001063a0` | `sub_001063A0` | `halt_baddata` | `sub_001063A0_0x1063a0.cpp` |
+| `0x001065f8` | `sub_001065F8` | `halt_baddata` | `sub_001065F8_0x1065f8.cpp` |
+| `0x001092a0` | `sub_001092A0` | `halt_baddata` | `sub_001092A0_0x1092a0.cpp` |
+| `0x00109548` | `sub_00109548` | `halt_baddata` | `sub_00109548_0x109548.cpp` |
+| `0x00109980` | `sub_00109980` | `halt_baddata` | `sub_00109980_0x109980.cpp` |
+| `0x00109ab8` | `sub_00109AB8` | `halt_baddata` | `sub_00109AB8_0x109ab8.cpp` |
+| `0x00109e90` | `sub_00109E90` | `halt_baddata` | `sub_00109E90_0x109e90.cpp` |
+| `0x0010a680` | `sub_0010A680` | `halt_baddata` | `sub_0010A680_0x10a680.cpp` |
+| `0x0010a7a0` | `sub_0010A7A0` | `halt_baddata` | `sub_0010A7A0_0x10a7a0.cpp` |
+| `0x0010abb0` | `sub_0010ABB0` | `halt_baddata` | `sub_0010ABB0_0x10abb0.cpp` |
+| `0x0010ad30` | `sub_0010AD30` | `halt_baddata` | `sub_0010AD30_0x10ad30.cpp` |
+| `0x0010b1b8` | `sub_0010B1B8` | `empty_stub` | `sub_0010B1B8_0x10b1b8.cpp` |
+| `0x0010bef0` | `sub_0010BEF0` | `halt_baddata` | `sub_0010BEF0_0x10bef0.cpp` |
+| `0x0010c1b8` | `sub_0010C1B8` | `halt_baddata` | `sub_0010C1B8_0x10c1b8.cpp` |
+| `0x0010c990` | `sub_0010C990` | `halt_baddata` | `sub_0010C990_0x10c990.cpp` |
+| `0x0010d2f8` | `sub_0010D2F8` | `halt_baddata` | `sub_0010D2F8_0x10d2f8.cpp` |
+| `0x0010d538` | `sub_0010D538` | `halt_baddata` | `sub_0010D538_0x10d538.cpp` |
+| `0x0010dcb8` | `sub_0010DCB8` | `halt_baddata` | `sub_0010DCB8_0x10dcb8.cpp` |
+| `0x0010e660` | `sub_0010E660` | `halt_baddata` | `sub_0010E660_0x10e660.cpp` |
+| `0x0010e848` | `sub_0010E848` | `halt_baddata` | `sub_0010E848_0x10e848.cpp` |
+| `0x0010f038` | `sub_0010F038` | `halt_baddata` | `sub_0010F038_0x10f038.cpp` |
+| `0x0010f6d0` | `sub_0010F6D0` | `halt_baddata` | `sub_0010F6D0_0x10f6d0.cpp` |
+| `0x0010fcd8` | `sub_0010FCD8` | `halt_baddata` | `sub_0010FCD8_0x10fcd8.cpp` |
+| `0x0010ffb0` | `sub_0010FFB0` | `halt_baddata` | `sub_0010FFB0_0x10ffb0.cpp` |
+| `0x001101b0` | `sub_001101B0` | `halt_baddata` | `sub_001101B0_0x1101b0.cpp` |
+| `0x00110390` | `sub_00110390` | `halt_baddata` | `sub_00110390_0x110390.cpp` |
+| `0x00110948` | `sub_00110948` | `halt_baddata` | `sub_00110948_0x110948.cpp` |
+| `0x00110c80` | `sub_00110C80` | `halt_baddata` | `sub_00110C80_0x110c80.cpp` |
+| `0x001112f8` | `sub_001112F8` | `halt_baddata` | `sub_001112F8_0x1112f8.cpp` |
+| `0x00111c60` | `sub_00111C60` | `halt_baddata` | `sub_00111C60_0x111c60.cpp` |
+| `0x00111e40` | `sub_00111E40` | `halt_baddata` | `sub_00111E40_0x111e40.cpp` |
+| `0x00111f88` | `sub_00111F88` | `halt_baddata` | `sub_00111F88_0x111f88.cpp` |
+| `0x00112360` | `sub_00112360` | `halt_baddata` | `sub_00112360_0x112360.cpp` |
+| `0x00112658` | `sub_00112658` | `halt_baddata` | `sub_00112658_0x112658.cpp` |
+| `0x001134e8` | `sub_001134E8` | `halt_baddata` | `sub_001134E8_0x1134e8.cpp` |
+| `0x00113640` | `sub_00113640` | `halt_baddata` | `sub_00113640_0x113640.cpp` |
+| `0x00114158` | `sub_00114158` | `halt_baddata` | `sub_00114158_0x114158.cpp` |
+| `0x001148b8` | `sub_001148B8` | `halt_baddata` | `sub_001148B8_0x1148b8.cpp` |
+| `0x00116a58` | `sub_00116A58` | `halt_baddata` | `sub_00116A58_0x116a58.cpp` |
+| `0x00116a70` | `sub_00116A70` | `halt_baddata` | `sub_00116A70_0x116a70.cpp` |
+| `0x00116bc8` | `sub_00116BC8` | `halt_baddata` | `sub_00116BC8_0x116bc8.cpp` |
+| `0x00116e00` | `sub_00116E00` | `halt_baddata` | `sub_00116E00_0x116e00.cpp` |
+| `0x00116f08` | `sub_00116F08` | `halt_baddata` | `sub_00116F08_0x116f08.cpp` |
+| `0x001175f8` | `sub_001175F8` | `halt_baddata` | `sub_001175F8_0x1175f8.cpp` |
+| `0x00117ae0` | `sub_00117AE0` | `halt_baddata` | `sub_00117AE0_0x117ae0.cpp` |
+| `0x00117b28` | `sub_00117B28` | `halt_baddata` | `sub_00117B28_0x117b28.cpp` |
+| `0x00119598` | `sub_00119598` | `halt_baddata` | `sub_00119598_0x119598.cpp` |
+| `0x00119768` | `sub_00119768` | `halt_baddata` | `sub_00119768_0x119768.cpp` |
+| `0x00119850` | `sub_00119850` | `halt_baddata` | `sub_00119850_0x119850.cpp` |
+| `0x00119d40` | `sub_00119D40` | `halt_baddata` | `sub_00119D40_0x119d40.cpp` |
+| `0x00119dd8` | `sub_00119DD8` | `halt_baddata` | `sub_00119DD8_0x119dd8.cpp` |
+| `0x00119e58` | `sub_00119E58` | `halt_baddata` | `sub_00119E58_0x119e58.cpp` |
+| `0x0011ae60` | `sub_0011AE60` | `halt_baddata` | `sub_0011AE60_0x11ae60.cpp` |
+| `0x0011b568` | `sub_0011B568` | `halt_baddata` | `sub_0011B568_0x11b568.cpp` |
+| `0x0011b7b0` | `sub_0011B7B0` | `halt_baddata` | `sub_0011B7B0_0x11b7b0.cpp` |
+| `0x0011b930` | `sub_0011B930` | `halt_baddata` | `sub_0011B930_0x11b930.cpp` |
+| `0x0011bb38` | `sub_0011BB38` | `halt_baddata` | `sub_0011BB38_0x11bb38.cpp` |
+| `0x0011c1b8` | `sub_0011C1B8` | `halt_baddata` | `sub_0011C1B8_0x11c1b8.cpp` |
+| `0x0011c268` | `sub_0011C268` | `halt_baddata` | `sub_0011C268_0x11c268.cpp` |
+| `0x0011c930` | `sub_0011C930` | `halt_baddata` | `sub_0011C930_0x11c930.cpp` |
+| ... | *428 more in `symbols/main_r5900_catalog.json`* | | |
