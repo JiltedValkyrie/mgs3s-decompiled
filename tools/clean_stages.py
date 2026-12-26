@@ -5,6 +5,7 @@ to symbols/stages/<stage>_r5900_catalog.json."""
 
 from __future__ import annotations
 
+import os
 import argparse
 import json
 import re
@@ -20,7 +21,7 @@ from decompile import MILESTONE_1_STAGES
 DECOMP_STAGES_DIR = ROOT / "decompiled" / "stages"
 OUT_STAGES_DIR = ROOT / "src" / "stages"
 SYMS_STAGES_DIR = ROOT / "symbols" / "stages"
-RECOMP_OUT_DIR = Path(r"D:\workspace\ps2-decomp\mgs3s-decomp\out")
+RECOMP_OUT_DIR = Path(os.environ.get("PS2RECOMP_OUT", "ps2recomp/out"))
 
 BUCKET_SIZE = 0x40000  # 256 KiB
 

@@ -5,7 +5,7 @@
     "name": "_start",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/start_00100008.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\_start_0x100008.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/_start_0x100008.cpp"
   },
   {
     "address": "0x00100098",
@@ -21,7 +21,7 @@
     "name": "sub_00100318",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_00100318_00100318.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00100318_0x100318.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00100318_0x100318.cpp"
   },
   {
     "address": "0x00100910",
@@ -29,7 +29,7 @@
     "name": "sub_00100910",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00100910_00100910.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00100910_0x100910.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00100910_0x100910.cpp"
   },
   {
     "address": "0x00100ba8",
@@ -37,7 +37,7 @@
     "name": "sub_00100BA8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00100BA8_00100ba8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00100BA8_0x100ba8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00100BA8_0x100ba8.cpp"
   },
   {
     "address": "0x00100be0",
@@ -45,7 +45,7 @@
     "name": "sub_00100BE0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00100BE0_00100be0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00100BE0_0x100be0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00100BE0_0x100be0.cpp"
   },
   {
     "address": "0x00101230",
@@ -53,7 +53,7 @@
     "name": "sub_00101230",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00101230_00101230.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00101230_0x101230.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00101230_0x101230.cpp"
   },
   {
     "address": "0x001012f8",
@@ -61,7 +61,7 @@
     "name": "sub_001012F8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001012F8_001012f8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001012F8_0x1012f8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001012F8_0x1012f8.cpp"
   },
   {
     "address": "0x001014c8",
@@ -69,7 +69,7 @@
     "name": "sub_001014C8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001014C8_001014c8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001014C8_0x1014c8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001014C8_0x1014c8.cpp"
   },
   {
     "address": "0x00101750",
@@ -77,7 +77,7 @@
     "name": "sub_00101750",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00101750_00101750.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00101750_0x101750.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00101750_0x101750.cpp"
   },
   {
     "address": "0x00101e98",
@@ -85,7 +85,7 @@
     "name": "sub_00101E98",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00101E98_00101e98.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00101E98_0x101e98.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00101E98_0x101e98.cpp"
   },
   {
     "address": "0x00102e40",
@@ -93,7 +93,7 @@
     "name": "sub_00102E40",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00102E40_00102e40.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00102E40_0x102e40.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00102E40_0x102e40.cpp"
   },
   {
     "address": "0x00104cf0",
@@ -101,7 +101,7 @@
     "name": "sub_00104CF0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00104CF0_00104cf0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00104CF0_0x104cf0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00104CF0_0x104cf0.cpp"
   },
   {
     "address": "0x00104d50",
@@ -109,7 +109,7 @@
     "name": "sub_00104D50",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00104D50_00104d50.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00104D50_0x104d50.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00104D50_0x104d50.cpp"
   },
   {
     "address": "0x001058f0",
@@ -117,7 +117,7 @@
     "name": "sub_001058F0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001058F0_001058f0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001058F0_0x1058f0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001058F0_0x1058f0.cpp"
   },
   {
     "address": "0x00105958",
@@ -125,7 +125,7 @@
     "name": "sub_00105958",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00105958_00105958.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00105958_0x105958.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00105958_0x105958.cpp"
   },
   {
     "address": "0x001059b8",
@@ -133,7 +133,7 @@
     "name": "sub_001059B8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001059B8_001059b8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001059B8_0x1059b8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001059B8_0x1059b8.cpp"
   },
   {
     "address": "0x00105b28",
@@ -141,7 +141,7 @@
     "name": "sub_00105B28",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00105B28_00105b28.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00105B28_0x105b28.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00105B28_0x105b28.cpp"
   },
   {
     "address": "0x00105e28",
@@ -149,7 +149,7 @@
     "name": "sub_00105E28",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00105E28_00105e28.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00105E28_0x105e28.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00105E28_0x105e28.cpp"
   },
   {
     "address": "0x00105f08",
@@ -157,7 +157,7 @@
     "name": "sub_00105F08",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00105F08_00105f08.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00105F08_0x105f08.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00105F08_0x105f08.cpp"
   },
   {
     "address": "0x001063a0",
@@ -165,7 +165,7 @@
     "name": "sub_001063A0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001063A0_001063a0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001063A0_0x1063a0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001063A0_0x1063a0.cpp"
   },
   {
     "address": "0x001065f8",
@@ -173,7 +173,7 @@
     "name": "sub_001065F8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001065F8_001065f8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001065F8_0x1065f8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001065F8_0x1065f8.cpp"
   },
   {
     "address": "0x001092a0",
@@ -181,7 +181,7 @@
     "name": "sub_001092A0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001092A0_001092a0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001092A0_0x1092a0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001092A0_0x1092a0.cpp"
   },
   {
     "address": "0x00109548",
@@ -189,7 +189,7 @@
     "name": "sub_00109548",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00109548_00109548.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00109548_0x109548.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00109548_0x109548.cpp"
   },
   {
     "address": "0x00109980",
@@ -197,7 +197,7 @@
     "name": "sub_00109980",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00109980_00109980.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00109980_0x109980.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00109980_0x109980.cpp"
   },
   {
     "address": "0x00109ab8",
@@ -205,7 +205,7 @@
     "name": "sub_00109AB8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00109AB8_00109ab8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00109AB8_0x109ab8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00109AB8_0x109ab8.cpp"
   },
   {
     "address": "0x00109e90",
@@ -213,7 +213,7 @@
     "name": "sub_00109E90",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00109E90_00109e90.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00109E90_0x109e90.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00109E90_0x109e90.cpp"
   },
   {
     "address": "0x0010a680",
@@ -221,7 +221,7 @@
     "name": "sub_0010A680",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0010A680_0010a680.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0010A680_0x10a680.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0010A680_0x10a680.cpp"
   },
   {
     "address": "0x0010a7a0",
@@ -229,7 +229,7 @@
     "name": "sub_0010A7A0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0010A7A0_0010a7a0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0010A7A0_0x10a7a0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0010A7A0_0x10a7a0.cpp"
   },
   {
     "address": "0x0010abb0",
@@ -237,7 +237,7 @@
     "name": "sub_0010ABB0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0010ABB0_0010abb0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0010ABB0_0x10abb0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0010ABB0_0x10abb0.cpp"
   },
   {
     "address": "0x0010ad30",
@@ -245,7 +245,7 @@
     "name": "sub_0010AD30",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0010AD30_0010ad30.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0010AD30_0x10ad30.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0010AD30_0x10ad30.cpp"
   },
   {
     "address": "0x0010b1b8",
@@ -253,7 +253,7 @@
     "name": "sub_0010B1B8",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_0010B1B8_0010b1b8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0010B1B8_0x10b1b8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0010B1B8_0x10b1b8.cpp"
   },
   {
     "address": "0x0010bef0",
@@ -261,7 +261,7 @@
     "name": "sub_0010BEF0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0010BEF0_0010bef0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0010BEF0_0x10bef0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0010BEF0_0x10bef0.cpp"
   },
   {
     "address": "0x0010c1b8",
@@ -269,7 +269,7 @@
     "name": "sub_0010C1B8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0010C1B8_0010c1b8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0010C1B8_0x10c1b8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0010C1B8_0x10c1b8.cpp"
   },
   {
     "address": "0x0010c990",
@@ -277,7 +277,7 @@
     "name": "sub_0010C990",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0010C990_0010c990.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0010C990_0x10c990.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0010C990_0x10c990.cpp"
   },
   {
     "address": "0x0010d2f8",
@@ -285,7 +285,7 @@
     "name": "sub_0010D2F8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0010D2F8_0010d2f8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0010D2F8_0x10d2f8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0010D2F8_0x10d2f8.cpp"
   },
   {
     "address": "0x0010d538",
@@ -293,7 +293,7 @@
     "name": "sub_0010D538",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0010D538_0010d538.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0010D538_0x10d538.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0010D538_0x10d538.cpp"
   },
   {
     "address": "0x0010dcb8",
@@ -301,7 +301,7 @@
     "name": "sub_0010DCB8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0010DCB8_0010dcb8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0010DCB8_0x10dcb8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0010DCB8_0x10dcb8.cpp"
   },
   {
     "address": "0x0010e660",
@@ -309,7 +309,7 @@
     "name": "sub_0010E660",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0010E660_0010e660.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0010E660_0x10e660.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0010E660_0x10e660.cpp"
   },
   {
     "address": "0x0010e848",
@@ -317,7 +317,7 @@
     "name": "sub_0010E848",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0010E848_0010e848.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0010E848_0x10e848.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0010E848_0x10e848.cpp"
   },
   {
     "address": "0x0010f038",
@@ -325,7 +325,7 @@
     "name": "sub_0010F038",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0010F038_0010f038.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0010F038_0x10f038.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0010F038_0x10f038.cpp"
   },
   {
     "address": "0x0010f6d0",
@@ -333,7 +333,7 @@
     "name": "sub_0010F6D0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0010F6D0_0010f6d0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0010F6D0_0x10f6d0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0010F6D0_0x10f6d0.cpp"
   },
   {
     "address": "0x0010fcd8",
@@ -341,7 +341,7 @@
     "name": "sub_0010FCD8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0010FCD8_0010fcd8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0010FCD8_0x10fcd8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0010FCD8_0x10fcd8.cpp"
   },
   {
     "address": "0x0010ffb0",
@@ -349,7 +349,7 @@
     "name": "sub_0010FFB0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0010FFB0_0010ffb0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0010FFB0_0x10ffb0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0010FFB0_0x10ffb0.cpp"
   },
   {
     "address": "0x001101b0",
@@ -357,7 +357,7 @@
     "name": "sub_001101B0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001101B0_001101b0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001101B0_0x1101b0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001101B0_0x1101b0.cpp"
   },
   {
     "address": "0x00110390",
@@ -365,7 +365,7 @@
     "name": "sub_00110390",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00110390_00110390.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00110390_0x110390.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00110390_0x110390.cpp"
   },
   {
     "address": "0x00110948",
@@ -373,7 +373,7 @@
     "name": "sub_00110948",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00110948_00110948.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00110948_0x110948.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00110948_0x110948.cpp"
   },
   {
     "address": "0x00110c80",
@@ -381,7 +381,7 @@
     "name": "sub_00110C80",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00110C80_00110c80.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00110C80_0x110c80.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00110C80_0x110c80.cpp"
   },
   {
     "address": "0x001112f8",
@@ -389,7 +389,7 @@
     "name": "sub_001112F8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001112F8_001112f8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001112F8_0x1112f8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001112F8_0x1112f8.cpp"
   },
   {
     "address": "0x00111c60",
@@ -397,7 +397,7 @@
     "name": "sub_00111C60",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00111C60_00111c60.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00111C60_0x111c60.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00111C60_0x111c60.cpp"
   },
   {
     "address": "0x00111e40",
@@ -405,7 +405,7 @@
     "name": "sub_00111E40",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00111E40_00111e40.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00111E40_0x111e40.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00111E40_0x111e40.cpp"
   },
   {
     "address": "0x00111f88",
@@ -413,7 +413,7 @@
     "name": "sub_00111F88",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00111F88_00111f88.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00111F88_0x111f88.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00111F88_0x111f88.cpp"
   },
   {
     "address": "0x00112360",
@@ -421,7 +421,7 @@
     "name": "sub_00112360",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00112360_00112360.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00112360_0x112360.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00112360_0x112360.cpp"
   },
   {
     "address": "0x00112658",
@@ -429,7 +429,7 @@
     "name": "sub_00112658",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00112658_00112658.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00112658_0x112658.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00112658_0x112658.cpp"
   },
   {
     "address": "0x001134e8",
@@ -437,7 +437,7 @@
     "name": "sub_001134E8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001134E8_001134e8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001134E8_0x1134e8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001134E8_0x1134e8.cpp"
   },
   {
     "address": "0x00113640",
@@ -445,7 +445,7 @@
     "name": "sub_00113640",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00113640_00113640.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00113640_0x113640.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00113640_0x113640.cpp"
   },
   {
     "address": "0x00114158",
@@ -453,7 +453,7 @@
     "name": "sub_00114158",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00114158_00114158.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00114158_0x114158.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00114158_0x114158.cpp"
   },
   {
     "address": "0x001148b8",
@@ -461,7 +461,7 @@
     "name": "sub_001148B8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001148B8_001148b8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001148B8_0x1148b8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001148B8_0x1148b8.cpp"
   },
   {
     "address": "0x00116a58",
@@ -469,7 +469,7 @@
     "name": "sub_00116A58",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00116A58_00116a58.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00116A58_0x116a58.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00116A58_0x116a58.cpp"
   },
   {
     "address": "0x00116a70",
@@ -477,7 +477,7 @@
     "name": "sub_00116A70",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00116A70_00116a70.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00116A70_0x116a70.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00116A70_0x116a70.cpp"
   },
   {
     "address": "0x00116bc8",
@@ -485,7 +485,7 @@
     "name": "sub_00116BC8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00116BC8_00116bc8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00116BC8_0x116bc8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00116BC8_0x116bc8.cpp"
   },
   {
     "address": "0x00116e00",
@@ -493,7 +493,7 @@
     "name": "sub_00116E00",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00116E00_00116e00.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00116E00_0x116e00.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00116E00_0x116e00.cpp"
   },
   {
     "address": "0x00116f08",
@@ -501,7 +501,7 @@
     "name": "sub_00116F08",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00116F08_00116f08.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00116F08_0x116f08.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00116F08_0x116f08.cpp"
   },
   {
     "address": "0x001175f8",
@@ -509,7 +509,7 @@
     "name": "sub_001175F8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001175F8_001175f8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001175F8_0x1175f8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001175F8_0x1175f8.cpp"
   },
   {
     "address": "0x00117ae0",
@@ -517,7 +517,7 @@
     "name": "sub_00117AE0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00117AE0_00117ae0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00117AE0_0x117ae0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00117AE0_0x117ae0.cpp"
   },
   {
     "address": "0x00117b28",
@@ -525,7 +525,7 @@
     "name": "sub_00117B28",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00117B28_00117b28.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00117B28_0x117b28.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00117B28_0x117b28.cpp"
   },
   {
     "address": "0x00119598",
@@ -533,7 +533,7 @@
     "name": "sub_00119598",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00119598_00119598.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00119598_0x119598.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00119598_0x119598.cpp"
   },
   {
     "address": "0x00119768",
@@ -541,7 +541,7 @@
     "name": "sub_00119768",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00119768_00119768.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00119768_0x119768.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00119768_0x119768.cpp"
   },
   {
     "address": "0x00119850",
@@ -549,7 +549,7 @@
     "name": "sub_00119850",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00119850_00119850.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00119850_0x119850.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00119850_0x119850.cpp"
   },
   {
     "address": "0x00119d40",
@@ -557,7 +557,7 @@
     "name": "sub_00119D40",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00119D40_00119d40.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00119D40_0x119d40.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00119D40_0x119d40.cpp"
   },
   {
     "address": "0x00119dd8",
@@ -565,7 +565,7 @@
     "name": "sub_00119DD8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00119DD8_00119dd8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00119DD8_0x119dd8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00119DD8_0x119dd8.cpp"
   },
   {
     "address": "0x00119e58",
@@ -573,7 +573,7 @@
     "name": "sub_00119E58",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00119E58_00119e58.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00119E58_0x119e58.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00119E58_0x119e58.cpp"
   },
   {
     "address": "0x0011ae60",
@@ -581,7 +581,7 @@
     "name": "sub_0011AE60",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0011AE60_0011ae60.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0011AE60_0x11ae60.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0011AE60_0x11ae60.cpp"
   },
   {
     "address": "0x0011b568",
@@ -589,7 +589,7 @@
     "name": "sub_0011B568",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0011B568_0011b568.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0011B568_0x11b568.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0011B568_0x11b568.cpp"
   },
   {
     "address": "0x0011b7b0",
@@ -597,7 +597,7 @@
     "name": "sub_0011B7B0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0011B7B0_0011b7b0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0011B7B0_0x11b7b0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0011B7B0_0x11b7b0.cpp"
   },
   {
     "address": "0x0011b930",
@@ -605,7 +605,7 @@
     "name": "sub_0011B930",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0011B930_0011b930.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0011B930_0x11b930.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0011B930_0x11b930.cpp"
   },
   {
     "address": "0x0011bb38",
@@ -613,7 +613,7 @@
     "name": "sub_0011BB38",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0011BB38_0011bb38.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0011BB38_0x11bb38.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0011BB38_0x11bb38.cpp"
   },
   {
     "address": "0x0011c1b8",
@@ -621,7 +621,7 @@
     "name": "sub_0011C1B8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0011C1B8_0011c1b8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0011C1B8_0x11c1b8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0011C1B8_0x11c1b8.cpp"
   },
   {
     "address": "0x0011c268",
@@ -629,7 +629,7 @@
     "name": "sub_0011C268",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0011C268_0011c268.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0011C268_0x11c268.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0011C268_0x11c268.cpp"
   },
   {
     "address": "0x0011c930",
@@ -637,7 +637,7 @@
     "name": "sub_0011C930",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0011C930_0011c930.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0011C930_0x11c930.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0011C930_0x11c930.cpp"
   },
   {
     "address": "0x0011cc08",
@@ -645,7 +645,7 @@
     "name": "sub_0011CC08",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0011CC08_0011cc08.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0011CC08_0x11cc08.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0011CC08_0x11cc08.cpp"
   },
   {
     "address": "0x0011cef0",
@@ -653,7 +653,7 @@
     "name": "sub_0011CEF0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0011CEF0_0011cef0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0011CEF0_0x11cef0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0011CEF0_0x11cef0.cpp"
   },
   {
     "address": "0x0011d6f8",
@@ -661,7 +661,7 @@
     "name": "sub_0011D6F8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0011D6F8_0011d6f8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0011D6F8_0x11d6f8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0011D6F8_0x11d6f8.cpp"
   },
   {
     "address": "0x0011d9a0",
@@ -669,7 +669,7 @@
     "name": "sub_0011D9A0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0011D9A0_0011d9a0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0011D9A0_0x11d9a0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0011D9A0_0x11d9a0.cpp"
   },
   {
     "address": "0x0011dc00",
@@ -677,7 +677,7 @@
     "name": "sub_0011DC00",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0011DC00_0011dc00.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0011DC00_0x11dc00.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0011DC00_0x11dc00.cpp"
   },
   {
     "address": "0x0011e028",
@@ -685,7 +685,7 @@
     "name": "sub_0011E028",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0011E028_0011e028.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0011E028_0x11e028.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0011E028_0x11e028.cpp"
   },
   {
     "address": "0x0011ec48",
@@ -693,7 +693,7 @@
     "name": "sub_0011EC48",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0011EC48_0011ec48.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0011EC48_0x11ec48.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0011EC48_0x11ec48.cpp"
   },
   {
     "address": "0x0011eca8",
@@ -701,7 +701,7 @@
     "name": "sub_0011ECA8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0011ECA8_0011eca8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0011ECA8_0x11eca8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0011ECA8_0x11eca8.cpp"
   },
   {
     "address": "0x0011eec8",
@@ -709,7 +709,7 @@
     "name": "sub_0011EEC8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0011EEC8_0011eec8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0011EEC8_0x11eec8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0011EEC8_0x11eec8.cpp"
   },
   {
     "address": "0x0011f210",
@@ -717,7 +717,7 @@
     "name": "sub_0011F210",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0011F210_0011f210.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0011F210_0x11f210.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0011F210_0x11f210.cpp"
   },
   {
     "address": "0x0011f5f0",
@@ -725,7 +725,7 @@
     "name": "sub_0011F5F0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0011F5F0_0011f5f0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0011F5F0_0x11f5f0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0011F5F0_0x11f5f0.cpp"
   },
   {
     "address": "0x0011fa08",
@@ -733,7 +733,7 @@
     "name": "sub_0011FA08",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0011FA08_0011fa08.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0011FA08_0x11fa08.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0011FA08_0x11fa08.cpp"
   },
   {
     "address": "0x001206f0",
@@ -741,7 +741,7 @@
     "name": "sub_001206F0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001206F0_001206f0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001206F0_0x1206f0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001206F0_0x1206f0.cpp"
   },
   {
     "address": "0x001208f0",
@@ -749,7 +749,7 @@
     "name": "sub_001208F0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001208F0_001208f0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001208F0_0x1208f0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001208F0_0x1208f0.cpp"
   },
   {
     "address": "0x00120970",
@@ -757,7 +757,7 @@
     "name": "sub_00120970",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00120970_00120970.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00120970_0x120970.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00120970_0x120970.cpp"
   },
   {
     "address": "0x00120ca8",
@@ -765,7 +765,7 @@
     "name": "sub_00120CA8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00120CA8_00120ca8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00120CA8_0x120ca8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00120CA8_0x120ca8.cpp"
   },
   {
     "address": "0x00120df0",
@@ -773,7 +773,7 @@
     "name": "sub_00120DF0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00120DF0_00120df0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00120DF0_0x120df0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00120DF0_0x120df0.cpp"
   },
   {
     "address": "0x00120ea8",
@@ -781,7 +781,7 @@
     "name": "sub_00120EA8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00120EA8_00120ea8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00120EA8_0x120ea8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00120EA8_0x120ea8.cpp"
   },
   {
     "address": "0x00120ef0",
@@ -789,7 +789,7 @@
     "name": "sub_00120EF0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00120EF0_00120ef0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00120EF0_0x120ef0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00120EF0_0x120ef0.cpp"
   },
   {
     "address": "0x00121058",
@@ -797,7 +797,7 @@
     "name": "sub_00121058",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00121058_00121058.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00121058_0x121058.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00121058_0x121058.cpp"
   },
   {
     "address": "0x00121850",
@@ -805,7 +805,7 @@
     "name": "sub_00121850",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00121850_00121850.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00121850_0x121850.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00121850_0x121850.cpp"
   },
   {
     "address": "0x00123068",
@@ -813,7 +813,7 @@
     "name": "sub_00123068",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00123068_00123068.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00123068_0x123068.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00123068_0x123068.cpp"
   },
   {
     "address": "0x001236d8",
@@ -821,7 +821,7 @@
     "name": "sub_001236D8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001236D8_001236d8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001236D8_0x1236d8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001236D8_0x1236d8.cpp"
   },
   {
     "address": "0x00123738",
@@ -829,7 +829,7 @@
     "name": "sub_00123738",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00123738_00123738.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00123738_0x123738.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00123738_0x123738.cpp"
   },
   {
     "address": "0x00123a08",
@@ -837,7 +837,7 @@
     "name": "fcn.00123a08",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/fcn_00123a08_00123a08.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00123A08_0x123a08.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00123A08_0x123a08.cpp"
   },
   {
     "address": "0x00123b90",
@@ -845,7 +845,7 @@
     "name": "sub_00123B90",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00123B90_00123b90.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00123B90_0x123b90.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00123B90_0x123b90.cpp"
   },
   {
     "address": "0x00123cb0",
@@ -853,7 +853,7 @@
     "name": "sub_00123CB0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00123CB0_00123cb0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00123CB0_0x123cb0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00123CB0_0x123cb0.cpp"
   },
   {
     "address": "0x001251d8",
@@ -861,7 +861,7 @@
     "name": "sub_001251D8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001251D8_001251d8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001251D8_0x1251d8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001251D8_0x1251d8.cpp"
   },
   {
     "address": "0x00125218",
@@ -869,7 +869,7 @@
     "name": "sub_00125218",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00125218_00125218.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00125218_0x125218.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00125218_0x125218.cpp"
   },
   {
     "address": "0x00125258",
@@ -877,7 +877,7 @@
     "name": "sub_00125258",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00125258_00125258.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00125258_0x125258.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00125258_0x125258.cpp"
   },
   {
     "address": "0x001263b8",
@@ -885,7 +885,7 @@
     "name": "sub_001263B8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001263B8_001263b8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001263B8_0x1263b8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001263B8_0x1263b8.cpp"
   },
   {
     "address": "0x001263f0",
@@ -893,7 +893,7 @@
     "name": "sub_001263F0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001263F0_001263f0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001263F0_0x1263f0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001263F0_0x1263f0.cpp"
   },
   {
     "address": "0x00126660",
@@ -901,7 +901,7 @@
     "name": "sub_00126660",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00126660_00126660.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00126660_0x126660.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00126660_0x126660.cpp"
   },
   {
     "address": "0x00126718",
@@ -909,7 +909,7 @@
     "name": "sub_00126718",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00126718_00126718.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00126718_0x126718.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00126718_0x126718.cpp"
   },
   {
     "address": "0x001270d8",
@@ -917,7 +917,7 @@
     "name": "sub_001270D8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001270D8_001270d8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001270D8_0x1270d8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001270D8_0x1270d8.cpp"
   },
   {
     "address": "0x001274f0",
@@ -925,7 +925,7 @@
     "name": "sub_001274F0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001274F0_001274f0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001274F0_0x1274f0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001274F0_0x1274f0.cpp"
   },
   {
     "address": "0x00128768",
@@ -933,7 +933,7 @@
     "name": "sub_00128768",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00128768_00128768.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00128768_0x128768.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00128768_0x128768.cpp"
   },
   {
     "address": "0x00128bc8",
@@ -941,7 +941,7 @@
     "name": "sub_00128BC8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00128BC8_00128bc8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00128BC8_0x128bc8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00128BC8_0x128bc8.cpp"
   },
   {
     "address": "0x00128e08",
@@ -949,7 +949,7 @@
     "name": "sub_00128E08",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00128E08_00128e08.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00128E08_0x128e08.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00128E08_0x128e08.cpp"
   },
   {
     "address": "0x00129b60",
@@ -957,7 +957,7 @@
     "name": "sub_00129B60",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00129B60_00129b60.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00129B60_0x129b60.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00129B60_0x129b60.cpp"
   },
   {
     "address": "0x0012a1a0",
@@ -965,7 +965,7 @@
     "name": "sub_0012A1A0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0012A1A0_0012a1a0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0012A1A0_0x12a1a0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0012A1A0_0x12a1a0.cpp"
   },
   {
     "address": "0x0012a3a8",
@@ -973,7 +973,7 @@
     "name": "sub_0012A3A8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0012A3A8_0012a3a8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0012A3A8_0x12a3a8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0012A3A8_0x12a3a8.cpp"
   },
   {
     "address": "0x0012a3c0",
@@ -981,7 +981,7 @@
     "name": "sub_0012A3C0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0012A3C0_0012a3c0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0012A3C0_0x12a3c0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0012A3C0_0x12a3c0.cpp"
   },
   {
     "address": "0x0012a3d8",
@@ -989,7 +989,7 @@
     "name": "sub_0012A3D8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0012A3D8_0012a3d8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0012A3D8_0x12a3d8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0012A3D8_0x12a3d8.cpp"
   },
   {
     "address": "0x0012a720",
@@ -997,7 +997,7 @@
     "name": "sub_0012A720",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0012A720_0012a720.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0012A720_0x12a720.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0012A720_0x12a720.cpp"
   },
   {
     "address": "0x0012a9c0",
@@ -1005,7 +1005,7 @@
     "name": "sub_0012A9C0",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_0012A9C0_0012a9c0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0012A9C0_0x12a9c0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0012A9C0_0x12a9c0.cpp"
   },
   {
     "address": "0x0012aef0",
@@ -1013,7 +1013,7 @@
     "name": "sub_0012AEF0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0012AEF0_0012aef0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0012AEF0_0x12aef0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0012AEF0_0x12aef0.cpp"
   },
   {
     "address": "0x0012b408",
@@ -1021,7 +1021,7 @@
     "name": "sub_0012B408",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0012B408_0012b408.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0012B408_0x12b408.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0012B408_0x12b408.cpp"
   },
   {
     "address": "0x0012bae0",
@@ -1029,7 +1029,7 @@
     "name": "sub_0012BAE0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0012BAE0_0012bae0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0012BAE0_0x12bae0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0012BAE0_0x12bae0.cpp"
   },
   {
     "address": "0x0012bbf0",
@@ -1037,7 +1037,7 @@
     "name": "sub_0012BBF0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0012BBF0_0012bbf0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0012BBF0_0x12bbf0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0012BBF0_0x12bbf0.cpp"
   },
   {
     "address": "0x0012d8a8",
@@ -1045,7 +1045,7 @@
     "name": "sub_0012D8A8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0012D8A8_0012d8a8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0012D8A8_0x12d8a8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0012D8A8_0x12d8a8.cpp"
   },
   {
     "address": "0x0012db60",
@@ -1053,7 +1053,7 @@
     "name": "sub_0012DB60",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0012DB60_0012db60.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0012DB60_0x12db60.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0012DB60_0x12db60.cpp"
   },
   {
     "address": "0x0012e230",
@@ -1061,7 +1061,7 @@
     "name": "sub_0012E230",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_0012E230_0012e230.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0012E230_0x12e230.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0012E230_0x12e230.cpp"
   },
   {
     "address": "0x0012eb18",
@@ -1069,7 +1069,7 @@
     "name": "sub_0012EB18",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0012EB18_0012eb18.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0012EB18_0x12eb18.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0012EB18_0x12eb18.cpp"
   },
   {
     "address": "0x0012f210",
@@ -1077,7 +1077,7 @@
     "name": "sub_0012F210",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0012F210_0012f210.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0012F210_0x12f210.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0012F210_0x12f210.cpp"
   },
   {
     "address": "0x0012f750",
@@ -1085,7 +1085,7 @@
     "name": "sub_0012F750",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0012F750_0012f750.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0012F750_0x12f750.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0012F750_0x12f750.cpp"
   },
   {
     "address": "0x0012feb8",
@@ -1093,7 +1093,7 @@
     "name": "sub_0012FEB8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0012FEB8_0012feb8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0012FEB8_0x12feb8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0012FEB8_0x12feb8.cpp"
   },
   {
     "address": "0x00130950",
@@ -1101,7 +1101,7 @@
     "name": "sub_00130950",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00130950_00130950.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00130950_0x130950.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00130950_0x130950.cpp"
   },
   {
     "address": "0x00131160",
@@ -1109,7 +1109,7 @@
     "name": "sub_00131160",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00131160_00131160.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00131160_0x131160.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00131160_0x131160.cpp"
   },
   {
     "address": "0x00131180",
@@ -1117,7 +1117,7 @@
     "name": "sub_00131180",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00131180_00131180.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00131180_0x131180.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00131180_0x131180.cpp"
   },
   {
     "address": "0x00131400",
@@ -1125,7 +1125,7 @@
     "name": "sub_00131400",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00131400_00131400.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00131400_0x131400.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00131400_0x131400.cpp"
   },
   {
     "address": "0x001316c8",
@@ -1133,7 +1133,7 @@
     "name": "sub_001316C8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001316C8_001316c8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001316C8_0x1316c8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001316C8_0x1316c8.cpp"
   },
   {
     "address": "0x001318f8",
@@ -1141,7 +1141,7 @@
     "name": "sub_001318F8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001318F8_001318f8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001318F8_0x1318f8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001318F8_0x1318f8.cpp"
   },
   {
     "address": "0x00131918",
@@ -1149,7 +1149,7 @@
     "name": "sub_00131918",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00131918_00131918.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00131918_0x131918.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00131918_0x131918.cpp"
   },
   {
     "address": "0x00131978",
@@ -1157,7 +1157,7 @@
     "name": "sub_00131978",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00131978_00131978.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00131978_0x131978.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00131978_0x131978.cpp"
   },
   {
     "address": "0x001319b8",
@@ -1165,7 +1165,7 @@
     "name": "sub_001319B8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001319B8_001319b8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001319B8_0x1319b8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001319B8_0x1319b8.cpp"
   },
   {
     "address": "0x00133a98",
@@ -1173,7 +1173,7 @@
     "name": "sub_00133A98",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00133A98_00133a98.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00133A98_0x133a98.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00133A98_0x133a98.cpp"
   },
   {
     "address": "0x00133ce0",
@@ -1181,7 +1181,7 @@
     "name": "sub_00133CE0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00133CE0_00133ce0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00133CE0_0x133ce0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00133CE0_0x133ce0.cpp"
   },
   {
     "address": "0x00133da8",
@@ -1189,7 +1189,7 @@
     "name": "sub_00133DA8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00133DA8_00133da8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00133DA8_0x133da8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00133DA8_0x133da8.cpp"
   },
   {
     "address": "0x00133f48",
@@ -1197,7 +1197,7 @@
     "name": "sub_00133F48",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00133F48_00133f48.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00133F48_0x133f48.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00133F48_0x133f48.cpp"
   },
   {
     "address": "0x00134040",
@@ -1205,7 +1205,7 @@
     "name": "sub_00134040",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00134040_00134040.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00134040_0x134040.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00134040_0x134040.cpp"
   },
   {
     "address": "0x001342b8",
@@ -1213,7 +1213,7 @@
     "name": "sub_001342B8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001342B8_001342b8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001342B8_0x1342b8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001342B8_0x1342b8.cpp"
   },
   {
     "address": "0x00134d60",
@@ -1221,7 +1221,7 @@
     "name": "sub_00134D60",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00134D60_00134d60.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00134D60_0x134d60.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00134D60_0x134d60.cpp"
   },
   {
     "address": "0x00134f00",
@@ -1229,7 +1229,7 @@
     "name": "sub_00134F00",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00134F00_00134f00.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00134F00_0x134f00.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00134F00_0x134f00.cpp"
   },
   {
     "address": "0x00134fb0",
@@ -1237,7 +1237,7 @@
     "name": "sub_00134FB0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00134FB0_00134fb0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00134FB0_0x134fb0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00134FB0_0x134fb0.cpp"
   },
   {
     "address": "0x00135140",
@@ -1245,7 +1245,7 @@
     "name": "sub_00135140",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_00135140_00135140.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00135140_0x135140.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00135140_0x135140.cpp"
   },
   {
     "address": "0x001358e8",
@@ -1253,7 +1253,7 @@
     "name": "sub_001358E8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001358E8_001358e8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001358E8_0x1358e8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001358E8_0x1358e8.cpp"
   },
   {
     "address": "0x00135f08",
@@ -1261,7 +1261,7 @@
     "name": "sub_00135F08",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00135F08_00135f08.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00135F08_0x135f08.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00135F08_0x135f08.cpp"
   },
   {
     "address": "0x001363b0",
@@ -1269,7 +1269,7 @@
     "name": "sub_001363B0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001363B0_001363b0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001363B0_0x1363b0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001363B0_0x1363b0.cpp"
   },
   {
     "address": "0x001365b8",
@@ -1277,7 +1277,7 @@
     "name": "sub_001365B8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001365B8_001365b8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001365B8_0x1365b8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001365B8_0x1365b8.cpp"
   },
   {
     "address": "0x00136a80",
@@ -1285,7 +1285,7 @@
     "name": "sub_00136A80",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00136A80_00136a80.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00136A80_0x136a80.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00136A80_0x136a80.cpp"
   },
   {
     "address": "0x00136e90",
@@ -1293,7 +1293,7 @@
     "name": "sub_00136E90",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00136E90_00136e90.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00136E90_0x136e90.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00136E90_0x136e90.cpp"
   },
   {
     "address": "0x00136fa8",
@@ -1301,7 +1301,7 @@
     "name": "sub_00136FA8",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_00136FA8_00136fa8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00136FA8_0x136fa8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00136FA8_0x136fa8.cpp"
   },
   {
     "address": "0x00137038",
@@ -1309,7 +1309,7 @@
     "name": "sub_00137038",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00137038_00137038.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00137038_0x137038.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00137038_0x137038.cpp"
   },
   {
     "address": "0x001371e0",
@@ -1317,7 +1317,7 @@
     "name": "sub_001371E0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001371E0_001371e0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001371E0_0x1371e0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001371E0_0x1371e0.cpp"
   },
   {
     "address": "0x00137530",
@@ -1325,7 +1325,7 @@
     "name": "sub_00137530",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00137530_00137530.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00137530_0x137530.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00137530_0x137530.cpp"
   },
   {
     "address": "0x00137968",
@@ -1333,7 +1333,7 @@
     "name": "sub_00137968",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00137968_00137968.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00137968_0x137968.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00137968_0x137968.cpp"
   },
   {
     "address": "0x00137cb8",
@@ -1341,7 +1341,7 @@
     "name": "sub_00137CB8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00137CB8_00137cb8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00137CB8_0x137cb8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00137CB8_0x137cb8.cpp"
   },
   {
     "address": "0x001380a8",
@@ -1349,7 +1349,7 @@
     "name": "sub_001380A8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001380A8_001380a8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001380A8_0x1380a8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001380A8_0x1380a8.cpp"
   },
   {
     "address": "0x00138af8",
@@ -1357,7 +1357,7 @@
     "name": "sub_00138AF8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00138AF8_00138af8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00138AF8_0x138af8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00138AF8_0x138af8.cpp"
   },
   {
     "address": "0x00138b18",
@@ -1365,7 +1365,7 @@
     "name": "sub_00138B18",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00138B18_00138b18.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00138B18_0x138b18.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00138B18_0x138b18.cpp"
   },
   {
     "address": "0x00138b38",
@@ -1373,7 +1373,7 @@
     "name": "sub_00138B38",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00138B38_00138b38.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00138B38_0x138b38.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00138B38_0x138b38.cpp"
   },
   {
     "address": "0x00138b58",
@@ -1381,7 +1381,7 @@
     "name": "sub_00138B58",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00138B58_00138b58.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00138B58_0x138b58.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00138B58_0x138b58.cpp"
   },
   {
     "address": "0x00139370",
@@ -1389,7 +1389,7 @@
     "name": "sub_00139370",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00139370_00139370.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00139370_0x139370.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00139370_0x139370.cpp"
   },
   {
     "address": "0x00139e50",
@@ -1397,7 +1397,7 @@
     "name": "sub_00139E50",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00139E50_00139e50.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00139E50_0x139e50.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00139E50_0x139e50.cpp"
   },
   {
     "address": "0x0013a228",
@@ -1405,7 +1405,7 @@
     "name": "sub_0013A228",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0013A228_0013a228.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0013A228_0x13a228.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0013A228_0x13a228.cpp"
   },
   {
     "address": "0x0013a428",
@@ -1413,7 +1413,7 @@
     "name": "sub_0013A428",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0013A428_0013a428.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0013A428_0x13a428.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0013A428_0x13a428.cpp"
   },
   {
     "address": "0x0013a6d8",
@@ -1421,7 +1421,7 @@
     "name": "sub_0013A6D8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0013A6D8_0013a6d8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0013A6D8_0x13a6d8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0013A6D8_0x13a6d8.cpp"
   },
   {
     "address": "0x0013a948",
@@ -1429,7 +1429,7 @@
     "name": "sub_0013A948",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0013A948_0013a948.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0013A948_0x13a948.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0013A948_0x13a948.cpp"
   },
   {
     "address": "0x0013abe8",
@@ -1437,7 +1437,7 @@
     "name": "sub_0013ABE8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0013ABE8_0013abe8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0013ABE8_0x13abe8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0013ABE8_0x13abe8.cpp"
   },
   {
     "address": "0x0013acf8",
@@ -1445,7 +1445,7 @@
     "name": "sub_0013ACF8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0013ACF8_0013acf8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0013ACF8_0x13acf8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0013ACF8_0x13acf8.cpp"
   },
   {
     "address": "0x0013b050",
@@ -1453,7 +1453,7 @@
     "name": "sub_0013B050",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0013B050_0013b050.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0013B050_0x13b050.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0013B050_0x13b050.cpp"
   },
   {
     "address": "0x0013b1b8",
@@ -1461,7 +1461,7 @@
     "name": "sub_0013B1B8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0013B1B8_0013b1b8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0013B1B8_0x13b1b8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0013B1B8_0x13b1b8.cpp"
   },
   {
     "address": "0x0013b590",
@@ -1469,7 +1469,7 @@
     "name": "sub_0013B590",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0013B590_0013b590.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0013B590_0x13b590.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0013B590_0x13b590.cpp"
   },
   {
     "address": "0x0013ba28",
@@ -1477,7 +1477,7 @@
     "name": "sub_0013BA28",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0013BA28_0013ba28.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0013BA28_0x13ba28.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0013BA28_0x13ba28.cpp"
   },
   {
     "address": "0x0013c810",
@@ -1485,7 +1485,7 @@
     "name": "sub_0013C810",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0013C810_0013c810.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0013C810_0x13c810.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0013C810_0x13c810.cpp"
   },
   {
     "address": "0x0013c830",
@@ -1493,7 +1493,7 @@
     "name": "sub_0013C830",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0013C830_0013c830.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0013C830_0x13c830.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0013C830_0x13c830.cpp"
   },
   {
     "address": "0x0013c850",
@@ -1501,7 +1501,7 @@
     "name": "sub_0013C850",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0013C850_0013c850.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0013C850_0x13c850.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0013C850_0x13c850.cpp"
   },
   {
     "address": "0x0013c870",
@@ -1509,7 +1509,7 @@
     "name": "sub_0013C870",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0013C870_0013c870.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0013C870_0x13c870.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0013C870_0x13c870.cpp"
   },
   {
     "address": "0x0013ca10",
@@ -1517,7 +1517,7 @@
     "name": "sub_0013CA10",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_0013CA10_0013ca10.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0013CA10_0x13ca10.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0013CA10_0x13ca10.cpp"
   },
   {
     "address": "0x0013cbd8",
@@ -1525,7 +1525,7 @@
     "name": "sub_0013CBD8",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_0013CBD8_0013cbd8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0013CBD8_0x13cbd8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0013CBD8_0x13cbd8.cpp"
   },
   {
     "address": "0x0013d1f0",
@@ -1533,7 +1533,7 @@
     "name": "sub_0013D1F0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0013D1F0_0013d1f0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0013D1F0_0x13d1f0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0013D1F0_0x13d1f0.cpp"
   },
   {
     "address": "0x0013d320",
@@ -1541,7 +1541,7 @@
     "name": "sub_0013D320",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0013D320_0013d320.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0013D320_0x13d320.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0013D320_0x13d320.cpp"
   },
   {
     "address": "0x0013d7c0",
@@ -1549,7 +1549,7 @@
     "name": "sub_0013D7C0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0013D7C0_0013d7c0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0013D7C0_0x13d7c0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0013D7C0_0x13d7c0.cpp"
   },
   {
     "address": "0x0013da30",
@@ -1557,7 +1557,7 @@
     "name": "sub_0013DA30",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0013DA30_0013da30.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0013DA30_0x13da30.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0013DA30_0x13da30.cpp"
   },
   {
     "address": "0x0013dd48",
@@ -1565,7 +1565,7 @@
     "name": "sub_0013DD48",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0013DD48_0013dd48.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0013DD48_0x13dd48.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0013DD48_0x13dd48.cpp"
   },
   {
     "address": "0x0013e038",
@@ -1573,7 +1573,7 @@
     "name": "sub_0013E038",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0013E038_0013e038.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0013E038_0x13e038.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0013E038_0x13e038.cpp"
   },
   {
     "address": "0x0013e420",
@@ -1581,7 +1581,7 @@
     "name": "sub_0013E420",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0013E420_0013e420.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0013E420_0x13e420.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0013E420_0x13e420.cpp"
   },
   {
     "address": "0x0013e5c0",
@@ -1589,7 +1589,7 @@
     "name": "sub_0013E5C0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0013E5C0_0013e5c0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0013E5C0_0x13e5c0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0013E5C0_0x13e5c0.cpp"
   },
   {
     "address": "0x0013f2d0",
@@ -1597,7 +1597,7 @@
     "name": "sub_0013F2D0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0013F2D0_0013f2d0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0013F2D0_0x13f2d0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0013F2D0_0x13f2d0.cpp"
   },
   {
     "address": "0x00140618",
@@ -1605,7 +1605,7 @@
     "name": "sub_00140618",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00140618_00140618.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00140618_0x140618.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00140618_0x140618.cpp"
   },
   {
     "address": "0x00140660",
@@ -1613,7 +1613,7 @@
     "name": "sub_00140660",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00140660_00140660.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00140660_0x140660.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00140660_0x140660.cpp"
   },
   {
     "address": "0x00140bc0",
@@ -1621,7 +1621,7 @@
     "name": "sub_00140BC0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00140BC0_00140bc0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00140BC0_0x140bc0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00140BC0_0x140bc0.cpp"
   },
   {
     "address": "0x00140e28",
@@ -1629,7 +1629,7 @@
     "name": "sub_00140E28",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00140E28_00140e28.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00140E28_0x140e28.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00140E28_0x140e28.cpp"
   },
   {
     "address": "0x00141168",
@@ -1637,7 +1637,7 @@
     "name": "sub_00141168",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00141168_00141168.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00141168_0x141168.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00141168_0x141168.cpp"
   },
   {
     "address": "0x001414b8",
@@ -1645,7 +1645,7 @@
     "name": "sub_001414B8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001414B8_001414b8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001414B8_0x1414b8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001414B8_0x1414b8.cpp"
   },
   {
     "address": "0x001415c0",
@@ -1653,7 +1653,7 @@
     "name": "sub_001415C0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001415C0_001415c0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001415C0_0x1415c0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001415C0_0x1415c0.cpp"
   },
   {
     "address": "0x00141bf8",
@@ -1661,7 +1661,7 @@
     "name": "sub_00141BF8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00141BF8_00141bf8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00141BF8_0x141bf8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00141BF8_0x141bf8.cpp"
   },
   {
     "address": "0x00142b30",
@@ -1669,7 +1669,7 @@
     "name": "sub_00142B30",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_00142B30_00142b30.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00142B30_0x142b30.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00142B30_0x142b30.cpp"
   },
   {
     "address": "0x00143158",
@@ -1677,7 +1677,7 @@
     "name": "sub_00143158",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00143158_00143158.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00143158_0x143158.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00143158_0x143158.cpp"
   },
   {
     "address": "0x001432f8",
@@ -1685,7 +1685,7 @@
     "name": "sub_001432F8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001432F8_001432f8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001432F8_0x1432f8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001432F8_0x1432f8.cpp"
   },
   {
     "address": "0x00143650",
@@ -1693,7 +1693,7 @@
     "name": "sub_00143650",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00143650_00143650.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00143650_0x143650.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00143650_0x143650.cpp"
   },
   {
     "address": "0x001438b8",
@@ -1701,7 +1701,7 @@
     "name": "sub_001438B8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001438B8_001438b8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001438B8_0x1438b8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001438B8_0x1438b8.cpp"
   },
   {
     "address": "0x00143bc8",
@@ -1709,7 +1709,7 @@
     "name": "sub_00143BC8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00143BC8_00143bc8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00143BC8_0x143bc8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00143BC8_0x143bc8.cpp"
   },
   {
     "address": "0x00143ea8",
@@ -1717,7 +1717,7 @@
     "name": "sub_00143EA8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00143EA8_00143ea8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00143EA8_0x143ea8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00143EA8_0x143ea8.cpp"
   },
   {
     "address": "0x00144270",
@@ -1725,7 +1725,7 @@
     "name": "sub_00144270",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00144270_00144270.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00144270_0x144270.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00144270_0x144270.cpp"
   },
   {
     "address": "0x001443d8",
@@ -1733,7 +1733,7 @@
     "name": "sub_001443D8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001443D8_001443d8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001443D8_0x1443d8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001443D8_0x1443d8.cpp"
   },
   {
     "address": "0x00144d00",
@@ -1741,7 +1741,7 @@
     "name": "sub_00144D00",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00144D00_00144d00.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00144D00_0x144d00.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00144D00_0x144d00.cpp"
   },
   {
     "address": "0x00144ea0",
@@ -1749,7 +1749,7 @@
     "name": "sub_00144EA0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00144EA0_00144ea0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00144EA0_0x144ea0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00144EA0_0x144ea0.cpp"
   },
   {
     "address": "0x00144f98",
@@ -1757,7 +1757,7 @@
     "name": "sub_00144F98",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00144F98_00144f98.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00144F98_0x144f98.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00144F98_0x144f98.cpp"
   },
   {
     "address": "0x00144fe8",
@@ -1765,7 +1765,7 @@
     "name": "sub_00144FE8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00144FE8_00144fe8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00144FE8_0x144fe8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00144FE8_0x144fe8.cpp"
   },
   {
     "address": "0x00145230",
@@ -1773,7 +1773,7 @@
     "name": "sub_00145230",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00145230_00145230.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00145230_0x145230.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00145230_0x145230.cpp"
   },
   {
     "address": "0x00145598",
@@ -1781,7 +1781,7 @@
     "name": "sub_00145598",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00145598_00145598.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00145598_0x145598.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00145598_0x145598.cpp"
   },
   {
     "address": "0x00145628",
@@ -1789,7 +1789,7 @@
     "name": "sub_00145628",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00145628_00145628.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00145628_0x145628.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00145628_0x145628.cpp"
   },
   {
     "address": "0x00145640",
@@ -1797,7 +1797,7 @@
     "name": "sub_00145640",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00145640_00145640.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00145640_0x145640.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00145640_0x145640.cpp"
   },
   {
     "address": "0x00145750",
@@ -1805,7 +1805,7 @@
     "name": "sub_00145750",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00145750_00145750.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00145750_0x145750.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00145750_0x145750.cpp"
   },
   {
     "address": "0x001461a8",
@@ -1813,7 +1813,7 @@
     "name": "sub_001461A8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001461A8_001461a8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001461A8_0x1461a8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001461A8_0x1461a8.cpp"
   },
   {
     "address": "0x00146368",
@@ -1821,7 +1821,7 @@
     "name": "sub_00146368",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00146368_00146368.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00146368_0x146368.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00146368_0x146368.cpp"
   },
   {
     "address": "0x001465a8",
@@ -1829,7 +1829,7 @@
     "name": "sub_001465A8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001465A8_001465a8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001465A8_0x1465a8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001465A8_0x1465a8.cpp"
   },
   {
     "address": "0x00146928",
@@ -1837,7 +1837,7 @@
     "name": "sub_00146928",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00146928_00146928.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00146928_0x146928.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00146928_0x146928.cpp"
   },
   {
     "address": "0x00146b18",
@@ -1845,7 +1845,7 @@
     "name": "sub_00146B18",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00146B18_00146b18.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00146B18_0x146b18.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00146B18_0x146b18.cpp"
   },
   {
     "address": "0x00146bd0",
@@ -1853,7 +1853,7 @@
     "name": "sub_00146BD0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00146BD0_00146bd0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00146BD0_0x146bd0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00146BD0_0x146bd0.cpp"
   },
   {
     "address": "0x00147578",
@@ -1861,7 +1861,7 @@
     "name": "sub_00147578",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00147578_00147578.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00147578_0x147578.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00147578_0x147578.cpp"
   },
   {
     "address": "0x00147638",
@@ -1869,7 +1869,7 @@
     "name": "sub_00147638",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00147638_00147638.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00147638_0x147638.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00147638_0x147638.cpp"
   },
   {
     "address": "0x00147838",
@@ -1877,7 +1877,7 @@
     "name": "sub_00147838",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00147838_00147838.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00147838_0x147838.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00147838_0x147838.cpp"
   },
   {
     "address": "0x00147a28",
@@ -1885,7 +1885,7 @@
     "name": "sub_00147A28",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00147A28_00147a28.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00147A28_0x147a28.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00147A28_0x147a28.cpp"
   },
   {
     "address": "0x00147a78",
@@ -1893,7 +1893,7 @@
     "name": "sub_00147A78",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00147A78_00147a78.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00147A78_0x147a78.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00147A78_0x147a78.cpp"
   },
   {
     "address": "0x0014a428",
@@ -1901,7 +1901,7 @@
     "name": "sub_0014A428",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014A428_0014a428.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014A428_0x14a428.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014A428_0x14a428.cpp"
   },
   {
     "address": "0x0014a4a8",
@@ -1909,7 +1909,7 @@
     "name": "sub_0014A4A8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014A4A8_0014a4a8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014A4A8_0x14a4a8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014A4A8_0x14a4a8.cpp"
   },
   {
     "address": "0x0014a580",
@@ -1917,7 +1917,7 @@
     "name": "sub_0014A580",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014A580_0014a580.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014A580_0x14a580.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014A580_0x14a580.cpp"
   },
   {
     "address": "0x0014ad58",
@@ -1925,7 +1925,7 @@
     "name": "sub_0014AD58",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014AD58_0014ad58.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014AD58_0x14ad58.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014AD58_0x14ad58.cpp"
   },
   {
     "address": "0x0014ad78",
@@ -1933,7 +1933,7 @@
     "name": "sub_0014AD78",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014AD78_0014ad78.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014AD78_0x14ad78.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014AD78_0x14ad78.cpp"
   },
   {
     "address": "0x0014ae20",
@@ -1941,7 +1941,7 @@
     "name": "sub_0014AE20",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014AE20_0014ae20.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014AE20_0x14ae20.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014AE20_0x14ae20.cpp"
   },
   {
     "address": "0x0014af38",
@@ -1949,7 +1949,7 @@
     "name": "sub_0014AF38",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014AF38_0014af38.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014AF38_0x14af38.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014AF38_0x14af38.cpp"
   },
   {
     "address": "0x0014b020",
@@ -1957,7 +1957,7 @@
     "name": "sub_0014B020",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014B020_0014b020.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014B020_0x14b020.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014B020_0x14b020.cpp"
   },
   {
     "address": "0x0014b310",
@@ -1965,7 +1965,7 @@
     "name": "sub_0014B310",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014B310_0014b310.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014B310_0x14b310.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014B310_0x14b310.cpp"
   },
   {
     "address": "0x0014b5c8",
@@ -1973,7 +1973,7 @@
     "name": "sub_0014B5C8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014B5C8_0014b5c8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014B5C8_0x14b5c8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014B5C8_0x14b5c8.cpp"
   },
   {
     "address": "0x0014b780",
@@ -1981,7 +1981,7 @@
     "name": "sub_0014B780",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014B780_0014b780.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014B780_0x14b780.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014B780_0x14b780.cpp"
   },
   {
     "address": "0x0014b820",
@@ -1989,7 +1989,7 @@
     "name": "sub_0014B820",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014B820_0014b820.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014B820_0x14b820.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014B820_0x14b820.cpp"
   },
   {
     "address": "0x0014b890",
@@ -1997,7 +1997,7 @@
     "name": "sub_0014B890",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014B890_0014b890.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014B890_0x14b890.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014B890_0x14b890.cpp"
   },
   {
     "address": "0x0014b8d8",
@@ -2005,7 +2005,7 @@
     "name": "sub_0014B8D8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014B8D8_0014b8d8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014B8D8_0x14b8d8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014B8D8_0x14b8d8.cpp"
   },
   {
     "address": "0x0014b970",
@@ -2013,7 +2013,7 @@
     "name": "sub_0014B970",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014B970_0014b970.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014B970_0x14b970.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014B970_0x14b970.cpp"
   },
   {
     "address": "0x0014ba58",
@@ -2021,7 +2021,7 @@
     "name": "sub_0014BA58",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014BA58_0014ba58.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014BA58_0x14ba58.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014BA58_0x14ba58.cpp"
   },
   {
     "address": "0x0014bb28",
@@ -2029,7 +2029,7 @@
     "name": "sub_0014BB28",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014BB28_0014bb28.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014BB28_0x14bb28.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014BB28_0x14bb28.cpp"
   },
   {
     "address": "0x0014bd48",
@@ -2037,7 +2037,7 @@
     "name": "sub_0014BD48",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014BD48_0014bd48.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014BD48_0x14bd48.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014BD48_0x14bd48.cpp"
   },
   {
     "address": "0x0014be48",
@@ -2045,7 +2045,7 @@
     "name": "sub_0014BE48",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014BE48_0014be48.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014BE48_0x14be48.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014BE48_0x14be48.cpp"
   },
   {
     "address": "0x0014bf10",
@@ -2053,7 +2053,7 @@
     "name": "sub_0014BF10",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014BF10_0014bf10.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014BF10_0x14bf10.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014BF10_0x14bf10.cpp"
   },
   {
     "address": "0x0014bfa8",
@@ -2061,7 +2061,7 @@
     "name": "sub_0014BFA8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014BFA8_0014bfa8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014BFA8_0x14bfa8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014BFA8_0x14bfa8.cpp"
   },
   {
     "address": "0x0014c1d0",
@@ -2069,7 +2069,7 @@
     "name": "sub_0014C1D0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014C1D0_0014c1d0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014C1D0_0x14c1d0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014C1D0_0x14c1d0.cpp"
   },
   {
     "address": "0x0014c620",
@@ -2077,7 +2077,7 @@
     "name": "sub_0014C620",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014C620_0014c620.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014C620_0x14c620.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014C620_0x14c620.cpp"
   },
   {
     "address": "0x0014c680",
@@ -2085,7 +2085,7 @@
     "name": "sub_0014C680",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014C680_0014c680.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014C680_0x14c680.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014C680_0x14c680.cpp"
   },
   {
     "address": "0x0014d3c0",
@@ -2093,7 +2093,7 @@
     "name": "sub_0014D3C0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014D3C0_0014d3c0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014D3C0_0x14d3c0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014D3C0_0x14d3c0.cpp"
   },
   {
     "address": "0x0014d410",
@@ -2101,7 +2101,7 @@
     "name": "sub_0014D410",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014D410_0014d410.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014D410_0x14d410.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014D410_0x14d410.cpp"
   },
   {
     "address": "0x0014d7c0",
@@ -2109,7 +2109,7 @@
     "name": "sub_0014D7C0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014D7C0_0014d7c0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014D7C0_0x14d7c0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014D7C0_0x14d7c0.cpp"
   },
   {
     "address": "0x0014da18",
@@ -2117,7 +2117,7 @@
     "name": "sub_0014DA18",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014DA18_0014da18.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014DA18_0x14da18.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014DA18_0x14da18.cpp"
   },
   {
     "address": "0x0014dbf8",
@@ -2125,7 +2125,7 @@
     "name": "sub_0014DBF8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014DBF8_0014dbf8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014DBF8_0x14dbf8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014DBF8_0x14dbf8.cpp"
   },
   {
     "address": "0x0014eac0",
@@ -2133,7 +2133,7 @@
     "name": "sub_0014EAC0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014EAC0_0014eac0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014EAC0_0x14eac0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014EAC0_0x14eac0.cpp"
   },
   {
     "address": "0x0014ee28",
@@ -2141,7 +2141,7 @@
     "name": "sub_0014EE28",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014EE28_0014ee28.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014EE28_0x14ee28.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014EE28_0x14ee28.cpp"
   },
   {
     "address": "0x0014efe8",
@@ -2149,7 +2149,7 @@
     "name": "sub_0014EFE8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014EFE8_0014efe8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014EFE8_0x14efe8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014EFE8_0x14efe8.cpp"
   },
   {
     "address": "0x0014f318",
@@ -2157,7 +2157,7 @@
     "name": "sub_0014F318",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014F318_0014f318.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014F318_0x14f318.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014F318_0x14f318.cpp"
   },
   {
     "address": "0x0014f888",
@@ -2165,7 +2165,7 @@
     "name": "sub_0014F888",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014F888_0014f888.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014F888_0x14f888.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014F888_0x14f888.cpp"
   },
   {
     "address": "0x0014fa48",
@@ -2173,7 +2173,7 @@
     "name": "sub_0014FA48",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0014FA48_0014fa48.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0014FA48_0x14fa48.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0014FA48_0x14fa48.cpp"
   },
   {
     "address": "0x00150900",
@@ -2181,7 +2181,7 @@
     "name": "sub_00150900",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00150900_00150900.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00150900_0x150900.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00150900_0x150900.cpp"
   },
   {
     "address": "0x00151400",
@@ -2189,7 +2189,7 @@
     "name": "sub_00151400",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_00151400_00151400.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00151400_0x151400.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00151400_0x151400.cpp"
   },
   {
     "address": "0x001527b8",
@@ -2197,7 +2197,7 @@
     "name": "sub_001527B8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001527B8_001527b8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001527B8_0x1527b8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001527B8_0x1527b8.cpp"
   },
   {
     "address": "0x001532b8",
@@ -2205,7 +2205,7 @@
     "name": "sub_001532B8",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_001532B8_001532b8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001532B8_0x1532b8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001532B8_0x1532b8.cpp"
   },
   {
     "address": "0x001540d8",
@@ -2213,7 +2213,7 @@
     "name": "sub_001540D8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001540D8_001540d8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001540D8_0x1540d8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001540D8_0x1540d8.cpp"
   },
   {
     "address": "0x00154558",
@@ -2221,7 +2221,7 @@
     "name": "sub_00154558",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00154558_00154558.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00154558_0x154558.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00154558_0x154558.cpp"
   },
   {
     "address": "0x001552b0",
@@ -2229,7 +2229,7 @@
     "name": "sub_001552B0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001552B0_001552b0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001552B0_0x1552b0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001552B0_0x1552b0.cpp"
   },
   {
     "address": "0x00155740",
@@ -2237,7 +2237,7 @@
     "name": "sub_00155740",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00155740_00155740.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00155740_0x155740.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00155740_0x155740.cpp"
   },
   {
     "address": "0x00155848",
@@ -2245,7 +2245,7 @@
     "name": "sub_00155848",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00155848_00155848.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00155848_0x155848.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00155848_0x155848.cpp"
   },
   {
     "address": "0x00155c68",
@@ -2253,7 +2253,7 @@
     "name": "sub_00155C68",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00155C68_00155c68.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00155C68_0x155c68.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00155C68_0x155c68.cpp"
   },
   {
     "address": "0x00155d38",
@@ -2261,7 +2261,7 @@
     "name": "sub_00155D38",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00155D38_00155d38.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00155D38_0x155d38.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00155D38_0x155d38.cpp"
   },
   {
     "address": "0x001562d0",
@@ -2269,7 +2269,7 @@
     "name": "sub_001562D0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001562D0_001562d0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001562D0_0x1562d0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001562D0_0x1562d0.cpp"
   },
   {
     "address": "0x001563d0",
@@ -2277,7 +2277,7 @@
     "name": "sub_001563D0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001563D0_001563d0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001563D0_0x1563d0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001563D0_0x1563d0.cpp"
   },
   {
     "address": "0x00156418",
@@ -2285,7 +2285,7 @@
     "name": "sub_00156418",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00156418_00156418.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00156418_0x156418.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00156418_0x156418.cpp"
   },
   {
     "address": "0x00156730",
@@ -2293,7 +2293,7 @@
     "name": "sub_00156730",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00156730_00156730.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00156730_0x156730.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00156730_0x156730.cpp"
   },
   {
     "address": "0x00156820",
@@ -2301,7 +2301,7 @@
     "name": "sub_00156820",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00156820_00156820.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00156820_0x156820.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00156820_0x156820.cpp"
   },
   {
     "address": "0x00156838",
@@ -2309,7 +2309,7 @@
     "name": "sub_00156838",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00156838_00156838.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00156838_0x156838.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00156838_0x156838.cpp"
   },
   {
     "address": "0x00156aa8",
@@ -2317,7 +2317,7 @@
     "name": "sub_00156AA8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00156AA8_00156aa8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00156AA8_0x156aa8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00156AA8_0x156aa8.cpp"
   },
   {
     "address": "0x00156e60",
@@ -2325,7 +2325,7 @@
     "name": "sub_00156E60",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00156E60_00156e60.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00156E60_0x156e60.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00156E60_0x156e60.cpp"
   },
   {
     "address": "0x001572b8",
@@ -2333,7 +2333,7 @@
     "name": "sub_001572B8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001572B8_001572b8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001572B8_0x1572b8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001572B8_0x1572b8.cpp"
   },
   {
     "address": "0x001573e0",
@@ -2341,7 +2341,7 @@
     "name": "sub_001573E0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001573E0_001573e0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001573E0_0x1573e0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001573E0_0x1573e0.cpp"
   },
   {
     "address": "0x00157600",
@@ -2349,7 +2349,7 @@
     "name": "sub_00157600",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00157600_00157600.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00157600_0x157600.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00157600_0x157600.cpp"
   },
   {
     "address": "0x001579c0",
@@ -2357,7 +2357,7 @@
     "name": "sub_001579C0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001579C0_001579c0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001579C0_0x1579c0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001579C0_0x1579c0.cpp"
   },
   {
     "address": "0x001581c8",
@@ -2365,7 +2365,7 @@
     "name": "sub_001581C8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001581C8_001581c8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001581C8_0x1581c8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001581C8_0x1581c8.cpp"
   },
   {
     "address": "0x00158658",
@@ -2373,7 +2373,7 @@
     "name": "sub_00158658",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00158658_00158658.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00158658_0x158658.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00158658_0x158658.cpp"
   },
   {
     "address": "0x00158998",
@@ -2381,7 +2381,7 @@
     "name": "sub_00158998",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00158998_00158998.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00158998_0x158998.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00158998_0x158998.cpp"
   },
   {
     "address": "0x00159018",
@@ -2389,7 +2389,7 @@
     "name": "sub_00159018",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00159018_00159018.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00159018_0x159018.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00159018_0x159018.cpp"
   },
   {
     "address": "0x00159030",
@@ -2397,7 +2397,7 @@
     "name": "sub_00159030",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00159030_00159030.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00159030_0x159030.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00159030_0x159030.cpp"
   },
   {
     "address": "0x00159708",
@@ -2405,7 +2405,7 @@
     "name": "sub_00159708",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00159708_00159708.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00159708_0x159708.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00159708_0x159708.cpp"
   },
   {
     "address": "0x00159990",
@@ -2413,7 +2413,7 @@
     "name": "sub_00159990",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00159990_00159990.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00159990_0x159990.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00159990_0x159990.cpp"
   },
   {
     "address": "0x00159e00",
@@ -2421,7 +2421,7 @@
     "name": "sub_00159E00",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00159E00_00159e00.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00159E00_0x159e00.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00159E00_0x159e00.cpp"
   },
   {
     "address": "0x0015b730",
@@ -2429,7 +2429,7 @@
     "name": "sub_0015B730",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0015B730_0015b730.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0015B730_0x15b730.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0015B730_0x15b730.cpp"
   },
   {
     "address": "0x0015d4c0",
@@ -2437,7 +2437,7 @@
     "name": "sub_0015D4C0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0015D4C0_0015d4c0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0015D4C0_0x15d4c0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0015D4C0_0x15d4c0.cpp"
   },
   {
     "address": "0x0015d7e8",
@@ -2445,7 +2445,7 @@
     "name": "sub_0015D7E8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0015D7E8_0015d7e8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0015D7E8_0x15d7e8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0015D7E8_0x15d7e8.cpp"
   },
   {
     "address": "0x0015d870",
@@ -2453,7 +2453,7 @@
     "name": "sub_0015D870",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0015D870_0015d870.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0015D870_0x15d870.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0015D870_0x15d870.cpp"
   },
   {
     "address": "0x0015db98",
@@ -2461,7 +2461,7 @@
     "name": "sub_0015DB98",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0015DB98_0015db98.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0015DB98_0x15db98.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0015DB98_0x15db98.cpp"
   },
   {
     "address": "0x0015e390",
@@ -2469,7 +2469,7 @@
     "name": "sub_0015E390",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0015E390_0015e390.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0015E390_0x15e390.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0015E390_0x15e390.cpp"
   },
   {
     "address": "0x0015e3b8",
@@ -2477,7 +2477,7 @@
     "name": "sub_0015E3B8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0015E3B8_0015e3b8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0015E3B8_0x15e3b8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0015E3B8_0x15e3b8.cpp"
   },
   {
     "address": "0x0015f170",
@@ -2485,7 +2485,7 @@
     "name": "sub_0015F170",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0015F170_0015f170.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0015F170_0x15f170.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0015F170_0x15f170.cpp"
   },
   {
     "address": "0x0015f2f0",
@@ -2493,7 +2493,7 @@
     "name": "sub_0015F2F0",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_0015F2F0_0015f2f0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0015F2F0_0x15f2f0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0015F2F0_0x15f2f0.cpp"
   },
   {
     "address": "0x0015f6a8",
@@ -2501,7 +2501,7 @@
     "name": "sub_0015F6A8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0015F6A8_0015f6a8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0015F6A8_0x15f6a8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0015F6A8_0x15f6a8.cpp"
   },
   {
     "address": "0x0015fa78",
@@ -2509,7 +2509,7 @@
     "name": "sub_0015FA78",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0015FA78_0015fa78.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0015FA78_0x15fa78.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0015FA78_0x15fa78.cpp"
   },
   {
     "address": "0x0015fc38",
@@ -2517,7 +2517,7 @@
     "name": "sub_0015FC38",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0015FC38_0015fc38.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0015FC38_0x15fc38.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0015FC38_0x15fc38.cpp"
   },
   {
     "address": "0x0015fde0",
@@ -2525,7 +2525,7 @@
     "name": "sub_0015FDE0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0015FDE0_0015fde0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0015FDE0_0x15fde0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0015FDE0_0x15fde0.cpp"
   },
   {
     "address": "0x001605c8",
@@ -2533,7 +2533,7 @@
     "name": "sub_001605C8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001605C8_001605c8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001605C8_0x1605c8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001605C8_0x1605c8.cpp"
   },
   {
     "address": "0x00160678",
@@ -2541,7 +2541,7 @@
     "name": "sub_00160678",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00160678_00160678.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00160678_0x160678.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00160678_0x160678.cpp"
   },
   {
     "address": "0x00160ab8",
@@ -2549,7 +2549,7 @@
     "name": "sub_00160AB8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00160AB8_00160ab8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00160AB8_0x160ab8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00160AB8_0x160ab8.cpp"
   },
   {
     "address": "0x00160eb0",
@@ -2557,7 +2557,7 @@
     "name": "sub_00160EB0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00160EB0_00160eb0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00160EB0_0x160eb0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00160EB0_0x160eb0.cpp"
   },
   {
     "address": "0x001610b0",
@@ -2565,7 +2565,7 @@
     "name": "sub_001610B0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001610B0_001610b0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001610B0_0x1610b0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001610B0_0x1610b0.cpp"
   },
   {
     "address": "0x001613b0",
@@ -2573,7 +2573,7 @@
     "name": "sub_001613B0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001613B0_001613b0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001613B0_0x1613b0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001613B0_0x1613b0.cpp"
   },
   {
     "address": "0x00161608",
@@ -2581,7 +2581,7 @@
     "name": "sub_00161608",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00161608_00161608.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00161608_0x161608.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00161608_0x161608.cpp"
   },
   {
     "address": "0x00162020",
@@ -2589,7 +2589,7 @@
     "name": "sub_00162020",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00162020_00162020.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00162020_0x162020.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00162020_0x162020.cpp"
   },
   {
     "address": "0x001629d8",
@@ -2597,7 +2597,7 @@
     "name": "sub_001629D8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001629D8_001629d8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001629D8_0x1629d8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001629D8_0x1629d8.cpp"
   },
   {
     "address": "0x00163560",
@@ -2605,7 +2605,7 @@
     "name": "sub_00163560",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00163560_00163560.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00163560_0x163560.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00163560_0x163560.cpp"
   },
   {
     "address": "0x001636f0",
@@ -2613,7 +2613,7 @@
     "name": "sub_001636F0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001636F0_001636f0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001636F0_0x1636f0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001636F0_0x1636f0.cpp"
   },
   {
     "address": "0x00163c48",
@@ -2621,7 +2621,7 @@
     "name": "sub_00163C48",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00163C48_00163c48.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00163C48_0x163c48.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00163C48_0x163c48.cpp"
   },
   {
     "address": "0x00163c68",
@@ -2629,7 +2629,7 @@
     "name": "sub_00163C68",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00163C68_00163c68.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00163C68_0x163c68.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00163C68_0x163c68.cpp"
   },
   {
     "address": "0x001642b8",
@@ -2637,7 +2637,7 @@
     "name": "sub_001642B8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001642B8_001642b8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001642B8_0x1642b8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001642B8_0x1642b8.cpp"
   },
   {
     "address": "0x001645a0",
@@ -2645,7 +2645,7 @@
     "name": "sub_001645A0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001645A0_001645a0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001645A0_0x1645a0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001645A0_0x1645a0.cpp"
   },
   {
     "address": "0x00164628",
@@ -2653,7 +2653,7 @@
     "name": "sub_00164628",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00164628_00164628.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00164628_0x164628.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00164628_0x164628.cpp"
   },
   {
     "address": "0x001647b0",
@@ -2661,7 +2661,7 @@
     "name": "sub_001647B0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001647B0_001647b0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001647B0_0x1647b0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001647B0_0x1647b0.cpp"
   },
   {
     "address": "0x00164ad0",
@@ -2669,7 +2669,7 @@
     "name": "sub_00164AD0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00164AD0_00164ad0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00164AD0_0x164ad0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00164AD0_0x164ad0.cpp"
   },
   {
     "address": "0x00164ec8",
@@ -2677,7 +2677,7 @@
     "name": "sub_00164EC8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00164EC8_00164ec8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00164EC8_0x164ec8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00164EC8_0x164ec8.cpp"
   },
   {
     "address": "0x00165080",
@@ -2685,7 +2685,7 @@
     "name": "sub_00165080",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00165080_00165080.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00165080_0x165080.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00165080_0x165080.cpp"
   },
   {
     "address": "0x00165390",
@@ -2693,7 +2693,7 @@
     "name": "sub_00165390",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00165390_00165390.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00165390_0x165390.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00165390_0x165390.cpp"
   },
   {
     "address": "0x00165538",
@@ -2701,7 +2701,7 @@
     "name": "sub_00165538",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00165538_00165538.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00165538_0x165538.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00165538_0x165538.cpp"
   },
   {
     "address": "0x001657c0",
@@ -2709,7 +2709,7 @@
     "name": "sub_001657C0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001657C0_001657c0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001657C0_0x1657c0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001657C0_0x1657c0.cpp"
   },
   {
     "address": "0x00166040",
@@ -2717,7 +2717,7 @@
     "name": "sub_00166040",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_00166040_00166040.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00166040_0x166040.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00166040_0x166040.cpp"
   },
   {
     "address": "0x001666a0",
@@ -2725,7 +2725,7 @@
     "name": "sub_001666A0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001666A0_001666a0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001666A0_0x1666a0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001666A0_0x1666a0.cpp"
   },
   {
     "address": "0x001668b0",
@@ -2733,7 +2733,7 @@
     "name": "sub_001668B0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001668B0_001668b0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001668B0_0x1668b0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001668B0_0x1668b0.cpp"
   },
   {
     "address": "0x00166e78",
@@ -2741,7 +2741,7 @@
     "name": "sub_00166E78",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_00166E78_00166e78.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00166E78_0x166e78.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00166E78_0x166e78.cpp"
   },
   {
     "address": "0x00167288",
@@ -2749,7 +2749,7 @@
     "name": "sub_00167288",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_00167288_00167288.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00167288_0x167288.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00167288_0x167288.cpp"
   },
   {
     "address": "0x001676e0",
@@ -2757,7 +2757,7 @@
     "name": "sub_001676E0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001676E0_001676e0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001676E0_0x1676e0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001676E0_0x1676e0.cpp"
   },
   {
     "address": "0x00167cd0",
@@ -2765,7 +2765,7 @@
     "name": "sub_00167CD0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00167CD0_00167cd0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00167CD0_0x167cd0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00167CD0_0x167cd0.cpp"
   },
   {
     "address": "0x00167e68",
@@ -2773,7 +2773,7 @@
     "name": "sub_00167E68",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_00167E68_00167e68.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00167E68_0x167e68.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00167E68_0x167e68.cpp"
   },
   {
     "address": "0x00168990",
@@ -2781,7 +2781,7 @@
     "name": "sub_00168990",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00168990_00168990.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00168990_0x168990.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00168990_0x168990.cpp"
   },
   {
     "address": "0x00168d50",
@@ -2789,7 +2789,7 @@
     "name": "sub_00168D50",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00168D50_00168d50.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00168D50_0x168d50.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00168D50_0x168d50.cpp"
   },
   {
     "address": "0x001693a0",
@@ -2797,7 +2797,7 @@
     "name": "sub_001693A0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001693A0_001693a0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001693A0_0x1693a0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001693A0_0x1693a0.cpp"
   },
   {
     "address": "0x00169490",
@@ -2805,7 +2805,7 @@
     "name": "sub_00169490",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_00169490_00169490.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00169490_0x169490.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00169490_0x169490.cpp"
   },
   {
     "address": "0x00169e58",
@@ -2813,7 +2813,7 @@
     "name": "sub_00169E58",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00169E58_00169e58.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00169E58_0x169e58.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00169E58_0x169e58.cpp"
   },
   {
     "address": "0x0016a788",
@@ -2821,7 +2821,7 @@
     "name": "sub_0016A788",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0016A788_0016a788.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0016A788_0x16a788.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0016A788_0x16a788.cpp"
   },
   {
     "address": "0x0016a900",
@@ -2829,7 +2829,7 @@
     "name": "sub_0016A900",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0016A900_0016a900.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0016A900_0x16a900.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0016A900_0x16a900.cpp"
   },
   {
     "address": "0x0016ab78",
@@ -2837,7 +2837,7 @@
     "name": "sub_0016AB78",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0016AB78_0016ab78.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0016AB78_0x16ab78.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0016AB78_0x16ab78.cpp"
   },
   {
     "address": "0x0016b418",
@@ -2845,7 +2845,7 @@
     "name": "sub_0016B418",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0016B418_0016b418.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0016B418_0x16b418.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0016B418_0x16b418.cpp"
   },
   {
     "address": "0x0016b9f0",
@@ -2853,7 +2853,7 @@
     "name": "sub_0016B9F0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0016B9F0_0016b9f0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0016B9F0_0x16b9f0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0016B9F0_0x16b9f0.cpp"
   },
   {
     "address": "0x0016bad0",
@@ -2861,7 +2861,7 @@
     "name": "sub_0016BAD0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0016BAD0_0016bad0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0016BAD0_0x16bad0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0016BAD0_0x16bad0.cpp"
   },
   {
     "address": "0x0016bb30",
@@ -2869,7 +2869,7 @@
     "name": "sub_0016BB30",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0016BB30_0016bb30.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0016BB30_0x16bb30.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0016BB30_0x16bb30.cpp"
   },
   {
     "address": "0x0016c2a8",
@@ -2877,7 +2877,7 @@
     "name": "sub_0016C2A8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0016C2A8_0016c2a8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0016C2A8_0x16c2a8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0016C2A8_0x16c2a8.cpp"
   },
   {
     "address": "0x0016d0a0",
@@ -2885,7 +2885,7 @@
     "name": "sub_0016D0A0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0016D0A0_0016d0a0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0016D0A0_0x16d0a0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0016D0A0_0x16d0a0.cpp"
   },
   {
     "address": "0x0016de80",
@@ -2893,7 +2893,7 @@
     "name": "sub_0016DE80",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0016DE80_0016de80.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0016DE80_0x16de80.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0016DE80_0x16de80.cpp"
   },
   {
     "address": "0x0016eaa0",
@@ -2901,7 +2901,7 @@
     "name": "sub_0016EAA0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0016EAA0_0016eaa0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0016EAA0_0x16eaa0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0016EAA0_0x16eaa0.cpp"
   },
   {
     "address": "0x0016f358",
@@ -2909,7 +2909,7 @@
     "name": "sub_0016F358",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0016F358_0016f358.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0016F358_0x16f358.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0016F358_0x16f358.cpp"
   },
   {
     "address": "0x0016f450",
@@ -2917,7 +2917,7 @@
     "name": "sub_0016F450",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0016F450_0016f450.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0016F450_0x16f450.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0016F450_0x16f450.cpp"
   },
   {
     "address": "0x0016ff90",
@@ -2925,7 +2925,7 @@
     "name": "sub_0016FF90",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_0016FF90_0016ff90.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0016FF90_0x16ff90.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0016FF90_0x16ff90.cpp"
   },
   {
     "address": "0x00170218",
@@ -2933,7 +2933,7 @@
     "name": "sub_00170218",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00170218_00170218.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00170218_0x170218.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00170218_0x170218.cpp"
   },
   {
     "address": "0x00170d90",
@@ -2941,7 +2941,7 @@
     "name": "sub_00170D90",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00170D90_00170d90.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00170D90_0x170d90.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00170D90_0x170d90.cpp"
   },
   {
     "address": "0x00171070",
@@ -2949,7 +2949,7 @@
     "name": "sub_00171070",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00171070_00171070.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00171070_0x171070.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00171070_0x171070.cpp"
   },
   {
     "address": "0x00171140",
@@ -2957,7 +2957,7 @@
     "name": "sub_00171140",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00171140_00171140.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00171140_0x171140.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00171140_0x171140.cpp"
   },
   {
     "address": "0x00171ae8",
@@ -2965,7 +2965,7 @@
     "name": "sub_00171AE8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00171AE8_00171ae8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00171AE8_0x171ae8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00171AE8_0x171ae8.cpp"
   },
   {
     "address": "0x001726f8",
@@ -2973,7 +2973,7 @@
     "name": "sub_001726F8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001726F8_001726f8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001726F8_0x1726f8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001726F8_0x1726f8.cpp"
   },
   {
     "address": "0x001747a0",
@@ -2981,7 +2981,7 @@
     "name": "sub_001747A0",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_001747A0_001747a0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001747A0_0x1747a0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001747A0_0x1747a0.cpp"
   },
   {
     "address": "0x00175028",
@@ -2989,7 +2989,7 @@
     "name": "sceGsResetPath",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sceGsResetPath_00175028.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00175028_0x175028.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00175028_0x175028.cpp"
   },
   {
     "address": "0x001755f0",
@@ -2997,7 +2997,7 @@
     "name": "sceGsExecStoreImage",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sceGsExecStoreImage_001755f0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001755F0_0x1755f0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001755F0_0x1755f0.cpp"
   },
   {
     "address": "0x00176920",
@@ -3005,7 +3005,7 @@
     "name": "cdvd_exit",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/cdvd_exit_00176920.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00176920_0x176920.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00176920_0x176920.cpp"
   },
   {
     "address": "0x00177d00",
@@ -3013,7 +3013,7 @@
     "name": "scePad2DeleteSocket",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/scePad2DeleteSocket_00177d00.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00177D00_0x177d00.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00177D00_0x177d00.cpp"
   },
   {
     "address": "0x00177d58",
@@ -3021,7 +3021,7 @@
     "name": "scePad2Read",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/scePad2Read_00177d58.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00177D58_0x177d58.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00177D58_0x177d58.cpp"
   },
   {
     "address": "0x00178040",
@@ -3029,7 +3029,7 @@
     "name": "scePad2GetButtonInfo",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/scePad2GetButtonInfo_00178040.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00178040_0x178040.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00178040_0x178040.cpp"
   },
   {
     "address": "0x00178120",
@@ -3037,7 +3037,7 @@
     "name": "scePad2InitDmaDBuff",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/scePad2InitDmaDBuff_00178120.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00178120_0x178120.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00178120_0x178120.cpp"
   },
   {
     "address": "0x00178198",
@@ -3045,7 +3045,7 @@
     "name": "scePad2LinkDriver",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/scePad2LinkDriver_00178198.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00178198_0x178198.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00178198_0x178198.cpp"
   },
   {
     "address": "0x001781f0",
@@ -3053,7 +3053,7 @@
     "name": "scePad2GetSide",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/scePad2GetSide_001781f0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001781F0_0x1781f0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001781F0_0x1781f0.cpp"
   },
   {
     "address": "0x00178258",
@@ -3061,7 +3061,7 @@
     "name": "sub_00178258",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00178258_00178258.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00178258_0x178258.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00178258_0x178258.cpp"
   },
   {
     "address": "0x001782c0",
@@ -3069,7 +3069,7 @@
     "name": "scePad2CheckDma",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/scePad2CheckDma_001782c0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001782C0_0x1782c0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001782C0_0x1782c0.cpp"
   },
   {
     "address": "0x00179370",
@@ -3077,7 +3077,7 @@
     "name": "sceDbcSendData2",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sceDbcSendData2_00179370.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00179370_0x179370.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00179370_0x179370.cpp"
   },
   {
     "address": "0x001798c8",
@@ -3085,7 +3085,7 @@
     "name": "sceVu0TransposeMatrix",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sceVu0TransposeMatrix_001798c8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001798C8_0x1798c8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001798C8_0x1798c8.cpp"
   },
   {
     "address": "0x00179910",
@@ -3093,7 +3093,7 @@
     "name": "sceVu0InversMatrix",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sceVu0InversMatrix_00179910.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00179910_0x179910.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00179910_0x179910.cpp"
   },
   {
     "address": "0x00179a48",
@@ -3101,7 +3101,7 @@
     "name": "sceVu0TransMatrix",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sceVu0TransMatrix_00179a48.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00179A48_0x179a48.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00179A48_0x179a48.cpp"
   },
   {
     "address": "0x00179a78",
@@ -3109,7 +3109,7 @@
     "name": "sub_00179A78",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00179A78_00179a78.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00179A78_0x179a78.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00179A78_0x179a78.cpp"
   },
   {
     "address": "0x00179af0",
@@ -3117,7 +3117,7 @@
     "name": "sceVu0UnitMatrix",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sceVu0UnitMatrix_00179af0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00179AF0_0x179af0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00179AF0_0x179af0.cpp"
   },
   {
     "address": "0x00179f70",
@@ -3125,7 +3125,7 @@
     "name": "sceVu0LightColorMatrix",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sceVu0LightColorMatrix_00179f70.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sceVu0LightColorMatrix_0x179f70.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sceVu0LightColorMatrix_0x179f70.cpp"
   },
   {
     "address": "0x0017a378",
@@ -3133,7 +3133,7 @@
     "name": "sceVu0ClipScreen",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sceVu0ClipScreen_0017a378.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sceVu0ClipScreen_0x17a378.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sceVu0ClipScreen_0x17a378.cpp"
   },
   {
     "address": "0x0017a3c0",
@@ -3141,7 +3141,7 @@
     "name": "sceVu0ClipScreen3",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sceVu0ClipScreen3_0017a3c0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sceVu0ClipScreen3_0x17a3c0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sceVu0ClipScreen3_0x17a3c0.cpp"
   },
   {
     "address": "0x0017a4b0",
@@ -3149,7 +3149,7 @@
     "name": "sceVpu0Reset",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sceVpu0Reset_0017a4b0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sceVpu0Reset_0x17a4b0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sceVpu0Reset_0x17a4b0.cpp"
   },
   {
     "address": "0x0017c828",
@@ -3157,7 +3157,7 @@
     "name": "sub_0017C828",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0017C828_0017c828.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0017C828_0x17c828.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0017C828_0x17c828.cpp"
   },
   {
     "address": "0x0017c890",
@@ -3165,7 +3165,7 @@
     "name": "_sceMcFatGetFatClustNum",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sceMcFatGetFatClustNum_0017c890.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0017C890_0x17c890.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0017C890_0x17c890.cpp"
   },
   {
     "address": "0x0017c9b0",
@@ -3173,7 +3173,7 @@
     "name": "_sceMcFatFlushFatCache",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sceMcFatFlushFatCache_0017c9b0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0017C9B0_0x17c9b0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0017C9B0_0x17c9b0.cpp"
   },
   {
     "address": "0x0017ca40",
@@ -3181,7 +3181,7 @@
     "name": "fcn.0017ca40",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/fcn_0017ca40_0017ca40.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0017CA40_0x17ca40.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0017CA40_0x17ca40.cpp"
   },
   {
     "address": "0x0017cc08",
@@ -3189,7 +3189,7 @@
     "name": "_sceMcFatWriteFatData",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sceMcFatWriteFatData_0017cc08.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0017CC08_0x17cc08.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0017CC08_0x17cc08.cpp"
   },
   {
     "address": "0x0017cd38",
@@ -3197,7 +3197,7 @@
     "name": "_sceMcFatGetFreeClust",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sceMcFatGetFreeClust_0017cd38.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0017CD38_0x17cd38.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0017CD38_0x17cd38.cpp"
   },
   {
     "address": "0x0017ce68",
@@ -3205,7 +3205,7 @@
     "name": "_sceMcFatGetFreeClustSize",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sceMcFatGetFreeClustSize_0017ce68.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0017CE68_0x17ce68.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0017CE68_0x17ce68.cpp"
   },
   {
     "address": "0x0017d1a8",
@@ -3213,7 +3213,7 @@
     "name": "sub_0017D1A8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0017D1A8_0017d1a8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0017D1A8_0x17d1a8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0017D1A8_0x17d1a8.cpp"
   },
   {
     "address": "0x0017d540",
@@ -3221,7 +3221,7 @@
     "name": "sub_0017D540",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0017D540_0017d540.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0017D540_0x17d540.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0017D540_0x17d540.cpp"
   },
   {
     "address": "0x0017df70",
@@ -3229,7 +3229,7 @@
     "name": "sub_0017DF70",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0017DF70_0017df70.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0017DF70_0x17df70.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0017DF70_0x17df70.cpp"
   },
   {
     "address": "0x0017eee0",
@@ -3237,7 +3237,7 @@
     "name": "sub_0017EEE0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0017EEE0_0017eee0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0017EEE0_0x17eee0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0017EEE0_0x17eee0.cpp"
   },
   {
     "address": "0x0017f100",
@@ -3245,7 +3245,7 @@
     "name": "sub_0017F100",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0017F100_0017f100.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0017F100_0x17f100.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0017F100_0x17f100.cpp"
   },
   {
     "address": "0x0017fbe8",
@@ -3253,7 +3253,7 @@
     "name": "sub_0017FBE8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0017FBE8_0017fbe8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0017FBE8_0x17fbe8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0017FBE8_0x17fbe8.cpp"
   },
   {
     "address": "0x00180298",
@@ -3261,7 +3261,7 @@
     "name": "sub_00180298",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00180298_00180298.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00180298_0x180298.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00180298_0x180298.cpp"
   },
   {
     "address": "0x00180720",
@@ -3269,7 +3269,7 @@
     "name": "sub_00180720",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00180720_00180720.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00180720_0x180720.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00180720_0x180720.cpp"
   },
   {
     "address": "0x00180920",
@@ -3277,7 +3277,7 @@
     "name": "sub_00180920",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00180920_00180920.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00180920_0x180920.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00180920_0x180920.cpp"
   },
   {
     "address": "0x00180b50",
@@ -3285,7 +3285,7 @@
     "name": "sub_00180B50",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00180B50_00180b50.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00180B50_0x180b50.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00180B50_0x180b50.cpp"
   },
   {
     "address": "0x00181198",
@@ -3293,7 +3293,7 @@
     "name": "sub_00181198",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00181198_00181198.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00181198_0x181198.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00181198_0x181198.cpp"
   },
   {
     "address": "0x00181608",
@@ -3301,7 +3301,7 @@
     "name": "_sceMcpReadSysInfo",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sceMcpReadSysInfo_00181608.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00181608_0x181608.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00181608_0x181608.cpp"
   },
   {
     "address": "0x00181720",
@@ -3309,7 +3309,7 @@
     "name": "_sceMcpWriteSysInfo",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sceMcpWriteSysInfo_00181720.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00181720_0x181720.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00181720_0x181720.cpp"
   },
   {
     "address": "0x001818c0",
@@ -3317,7 +3317,7 @@
     "name": "sub_001818C0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001818C0_001818c0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001818C0_0x1818c0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001818C0_0x1818c0.cpp"
   },
   {
     "address": "0x00181930",
@@ -3325,7 +3325,7 @@
     "name": "sub_00181930",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00181930_00181930.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00181930_0x181930.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00181930_0x181930.cpp"
   },
   {
     "address": "0x00181cc8",
@@ -3333,7 +3333,7 @@
     "name": "sub_00181CC8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00181CC8_00181cc8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00181CC8_0x181cc8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00181CC8_0x181cc8.cpp"
   },
   {
     "address": "0x00181f30",
@@ -3341,7 +3341,7 @@
     "name": "_sceMcpIsSpeckOutBlock",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sceMcpIsSpeckOutBlock_00181f30.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00181F30_0x181f30.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00181F30_0x181f30.cpp"
   },
   {
     "address": "0x00181f78",
@@ -3349,7 +3349,7 @@
     "name": "sub_00181F78",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00181F78_00181f78.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00181F78_0x181f78.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00181F78_0x181f78.cpp"
   },
   {
     "address": "0x00181fc0",
@@ -3357,7 +3357,7 @@
     "name": "sub_00181FC0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00181FC0_00181fc0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00181FC0_0x181fc0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00181FC0_0x181fc0.cpp"
   },
   {
     "address": "0x00182278",
@@ -3365,7 +3365,7 @@
     "name": "sceMc2SifCallback",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sceMc2SifCallback_00182278.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00182278_0x182278.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00182278_0x182278.cpp"
   },
   {
     "address": "0x001823b0",
@@ -3373,7 +3373,7 @@
     "name": "sub_001823B0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001823B0_001823b0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001823B0_0x1823b0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001823B0_0x1823b0.cpp"
   },
   {
     "address": "0x001823d8",
@@ -3381,7 +3381,7 @@
     "name": "sub_001823D8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001823D8_001823d8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001823D8_0x1823d8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001823D8_0x1823d8.cpp"
   },
   {
     "address": "0x00182418",
@@ -3389,7 +3389,7 @@
     "name": "sub_00182418",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00182418_00182418.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00182418_0x182418.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00182418_0x182418.cpp"
   },
   {
     "address": "0x001825f0",
@@ -3397,7 +3397,7 @@
     "name": "sub_001825F0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001825F0_001825f0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001825F0_0x1825f0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001825F0_0x1825f0.cpp"
   },
   {
     "address": "0x00182700",
@@ -3405,7 +3405,7 @@
     "name": "sub_00182700",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00182700_00182700.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00182700_0x182700.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00182700_0x182700.cpp"
   },
   {
     "address": "0x001827f0",
@@ -3413,7 +3413,7 @@
     "name": "sub_001827F0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001827F0_001827f0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001827F0_0x1827f0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001827F0_0x1827f0.cpp"
   },
   {
     "address": "0x001828e0",
@@ -3421,7 +3421,7 @@
     "name": "sub_001828E0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001828E0_001828e0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001828E0_0x1828e0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001828E0_0x1828e0.cpp"
   },
   {
     "address": "0x00182a30",
@@ -3429,7 +3429,7 @@
     "name": "sub_00182A30",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00182A30_00182a30.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00182A30_0x182a30.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00182A30_0x182a30.cpp"
   },
   {
     "address": "0x00182b48",
@@ -3437,7 +3437,7 @@
     "name": "fcn.00182b48",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/fcn_00182b48_00182b48.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00182B48_0x182b48.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00182B48_0x182b48.cpp"
   },
   {
     "address": "0x00182d10",
@@ -3445,7 +3445,7 @@
     "name": "sub_00182D10",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00182D10_00182d10.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00182D10_0x182d10.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00182D10_0x182d10.cpp"
   },
   {
     "address": "0x00182d30",
@@ -3453,7 +3453,7 @@
     "name": "sub_00182D30",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00182D30_00182d30.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00182D30_0x182d30.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00182D30_0x182d30.cpp"
   },
   {
     "address": "0x00183018",
@@ -3461,7 +3461,7 @@
     "name": "sub_00183018",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00183018_00183018.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00183018_0x183018.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00183018_0x183018.cpp"
   },
   {
     "address": "0x00183150",
@@ -3469,7 +3469,7 @@
     "name": "sub_00183150",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00183150_00183150.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00183150_0x183150.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00183150_0x183150.cpp"
   },
   {
     "address": "0x00183380",
@@ -3477,7 +3477,7 @@
     "name": "sub_00183380",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00183380_00183380.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00183380_0x183380.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00183380_0x183380.cpp"
   },
   {
     "address": "0x00183500",
@@ -3485,7 +3485,7 @@
     "name": "sub_00183500",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00183500_00183500.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00183500_0x183500.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00183500_0x183500.cpp"
   },
   {
     "address": "0x00183570",
@@ -3493,7 +3493,7 @@
     "name": "sub_00183570",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00183570_00183570.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00183570_0x183570.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00183570_0x183570.cpp"
   },
   {
     "address": "0x001836c0",
@@ -3501,7 +3501,7 @@
     "name": "sub_001836C0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001836C0_001836c0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001836C0_0x1836c0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001836C0_0x1836c0.cpp"
   },
   {
     "address": "0x00183770",
@@ -3509,7 +3509,7 @@
     "name": "sub_00183770",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00183770_00183770.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00183770_0x183770.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00183770_0x183770.cpp"
   },
   {
     "address": "0x001837a0",
@@ -3517,7 +3517,7 @@
     "name": "sub_001837A0",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_001837A0_001837a0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001837A0_0x1837a0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001837A0_0x1837a0.cpp"
   },
   {
     "address": "0x001837b8",
@@ -3525,7 +3525,7 @@
     "name": "sub_001837B8",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_001837B8_001837b8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001837B8_0x1837b8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001837B8_0x1837b8.cpp"
   },
   {
     "address": "0x00183900",
@@ -3533,7 +3533,7 @@
     "name": "sceDevVu0Sync",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sceDevVu0Sync_00183900.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00183900_0x183900.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00183900_0x183900.cpp"
   },
   {
     "address": "0x00183950",
@@ -3541,7 +3541,7 @@
     "name": "sub_00183950",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_00183950_00183950.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00183950_0x183950.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00183950_0x183950.cpp"
   },
   {
     "address": "0x00183c38",
@@ -3549,7 +3549,7 @@
     "name": "sceVuCheckBusy",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sceVuCheckBusy_00183c38.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00183C38_0x183c38.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00183C38_0x183c38.cpp"
   },
   {
     "address": "0x00183c68",
@@ -3557,7 +3557,7 @@
     "name": "sceVu0MemWriteQ",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sceVu0MemWriteQ_00183c68.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00183C68_0x183c68.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00183C68_0x183c68.cpp"
   },
   {
     "address": "0x00183cf0",
@@ -3565,7 +3565,7 @@
     "name": "sub_00183CF0",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_00183CF0_00183cf0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00183CF0_0x183cf0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00183CF0_0x183cf0.cpp"
   },
   {
     "address": "0x00183e38",
@@ -3573,7 +3573,7 @@
     "name": "sceDevVu1Sync",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sceDevVu1Sync_00183e38.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00183E38_0x183e38.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00183E38_0x183e38.cpp"
   },
   {
     "address": "0x00184d50",
@@ -3581,7 +3581,7 @@
     "name": "sub_00184D50",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00184D50_00184d50.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00184D50_0x184d50.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00184D50_0x184d50.cpp"
   },
   {
     "address": "0x00185418",
@@ -3589,7 +3589,7 @@
     "name": "sub_00185418",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00185418_00185418.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00185418_0x185418.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00185418_0x185418.cpp"
   },
   {
     "address": "0x00187968",
@@ -3597,7 +3597,7 @@
     "name": "sub_00187968",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00187968_00187968.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00187968_0x187968.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00187968_0x187968.cpp"
   },
   {
     "address": "0x00188790",
@@ -3605,7 +3605,7 @@
     "name": "__kernel_cosf",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/kernel_cosf_00188790.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00188790_0x188790.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00188790_0x188790.cpp"
   },
   {
     "address": "0x00189100",
@@ -3613,7 +3613,7 @@
     "name": "__kernel_sinf",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/kernel_sinf_00189100.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00189100_0x189100.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00189100_0x189100.cpp"
   },
   {
     "address": "0x00189500",
@@ -3621,7 +3621,7 @@
     "name": "sub_00189500",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00189500_00189500.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00189500_0x189500.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00189500_0x189500.cpp"
   },
   {
     "address": "0x00189e60",
@@ -3629,7 +3629,7 @@
     "name": "memcpy",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/memcpy_00189e60.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00189E60_0x189e60.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00189E60_0x189e60.cpp"
   },
   {
     "address": "0x0018a028",
@@ -3637,7 +3637,7 @@
     "name": "__malloc_unlock",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/malloc_unlock_0018a028.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0018A028_0x18a028.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0018A028_0x18a028.cpp"
   },
   {
     "address": "0x0018a568",
@@ -3645,7 +3645,7 @@
     "name": "strcat",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/strcat_0018a568.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0018A568_0x18a568.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0018A568_0x18a568.cpp"
   },
   {
     "address": "0x0018a694",
@@ -3653,7 +3653,7 @@
     "name": "strchr",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/strchr_0018a694.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0018A694_0x18a694.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0018A694_0x18a694.cpp"
   },
   {
     "address": "0x0018a824",
@@ -3661,7 +3661,7 @@
     "name": "strcmp",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/strcmp_0018a824.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0018A824_0x18a824.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0018A824_0x18a824.cpp"
   },
   {
     "address": "0x0018a968",
@@ -3669,7 +3669,7 @@
     "name": "strcpy",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/strcpy_0018a968.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0018A968_0x18a968.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0018A968_0x18a968.cpp"
   },
   {
     "address": "0x0018aa7c",
@@ -3677,7 +3677,7 @@
     "name": "strlen",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/strlen_0018aa7c.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0018AA7C_0x18aa7c.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0018AA7C_0x18aa7c.cpp"
   },
   {
     "address": "0x0018abb8",
@@ -3685,7 +3685,7 @@
     "name": "strncmp",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/strncmp_0018abb8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0018ABB8_0x18abb8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0018ABB8_0x18abb8.cpp"
   },
   {
     "address": "0x0018af28",
@@ -3693,7 +3693,7 @@
     "name": "vfprintf",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/vfprintf_0018af28.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0018AF28_0x18af28.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0018AF28_0x18af28.cpp"
   },
   {
     "address": "0x0018afa0",
@@ -3701,7 +3701,7 @@
     "name": "sub_0018AFA0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0018AFA0_0018afa0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0018AFA0_0x18afa0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0018AFA0_0x18afa0.cpp"
   },
   {
     "address": "0x0018c930",
@@ -3709,7 +3709,7 @@
     "name": "sub_0018C930",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0018C930_0018c930.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0018C930_0x18c930.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0018C930_0x18c930.cpp"
   },
   {
     "address": "0x0018deb0",
@@ -3717,7 +3717,7 @@
     "name": "__sfmoreglue",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sfmoreglue_0018deb0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0018DEB0_0x18deb0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0018DEB0_0x18deb0.cpp"
   },
   {
     "address": "0x0018e0b8",
@@ -3725,7 +3725,7 @@
     "name": "_free_r",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/free_r_0018e0b8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0018E0B8_0x18e0b8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0018E0B8_0x18e0b8.cpp"
   },
   {
     "address": "0x0018ebb0",
@@ -3733,7 +3733,7 @@
     "name": "memchr",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/memchr_0018ebb0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0018EBB0_0x18ebb0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0018EBB0_0x18ebb0.cpp"
   },
   {
     "address": "0x0018ec90",
@@ -3741,7 +3741,7 @@
     "name": "memmove",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/memmove_0018ec90.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0018EC90_0x18ec90.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0018EC90_0x18ec90.cpp"
   },
   {
     "address": "0x0018ee70",
@@ -3749,7 +3749,7 @@
     "name": "_multadd",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/multadd_0018ee70.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0018EE70_0x18ee70.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0018EE70_0x18ee70.cpp"
   },
   {
     "address": "0x0018f218",
@@ -3757,7 +3757,7 @@
     "name": "_multiply",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/multiply_0018f218.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0018F218_0x18f218.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0018F218_0x18f218.cpp"
   },
   {
     "address": "0x0018fd80",
@@ -3765,7 +3765,7 @@
     "name": "sub_0018FD80",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0018FD80_0018fd80.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0018FD80_0x18fd80.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0018FD80_0x18fd80.cpp"
   },
   {
     "address": "0x001901d0",
@@ -3773,7 +3773,7 @@
     "name": "_calloc_r",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/calloc_r_001901d0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001901D0_0x1901d0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001901D0_0x1901d0.cpp"
   },
   {
     "address": "0x00190cb0",
@@ -3789,7 +3789,7 @@
     "name": "sbrk",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sbrk_00190f20.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00190F20_0x190f20.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00190F20_0x190f20.cpp"
   },
   {
     "address": "0x00191118",
@@ -3797,7 +3797,7 @@
     "name": "fcn.00191118",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/fcn_00191118_00191118.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00191118_0x191118.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00191118_0x191118.cpp"
   },
   {
     "address": "0x00191258",
@@ -3805,7 +3805,7 @@
     "name": "sub_00191258",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_00191258_00191258.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00191258_0x191258.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00191258_0x191258.cpp"
   },
   {
     "address": "0x00191960",
@@ -3813,7 +3813,7 @@
     "name": "StartThread",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/StartThread_00191960.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00191960_0x191960.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00191960_0x191960.cpp"
   },
   {
     "address": "0x00191ad8",
@@ -3821,7 +3821,7 @@
     "name": "_DelayThreadHandler",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/DelayThreadHandler_00191ad8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00191AD8_0x191ad8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00191AD8_0x191ad8.cpp"
   },
   {
     "address": "0x001923d0",
@@ -3829,7 +3829,7 @@
     "name": "_sceSnprintf",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sceSnprintf_001923d0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001923D0_0x1923d0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001923D0_0x1923d0.cpp"
   },
   {
     "address": "0x00193448",
@@ -3837,7 +3837,7 @@
     "name": "sceSifInitCmd",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sceSifInitCmd_00193448.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00193448_0x193448.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00193448_0x193448.cpp"
   },
   {
     "address": "0x001939b0",
@@ -3845,7 +3845,7 @@
     "name": "_sceSifCmdIntrHdlr",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sceSifCmdIntrHdlr_001939b0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001939B0_0x1939b0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001939B0_0x1939b0.cpp"
   },
   {
     "address": "0x00193ba8",
@@ -3853,7 +3853,7 @@
     "name": "sceSifInitRpc",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sceSifInitRpc_00193ba8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00193BA8_0x193ba8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00193BA8_0x193ba8.cpp"
   },
   {
     "address": "0x00194770",
@@ -3861,7 +3861,7 @@
     "name": "sceSifSetRpcQueue",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sceSifSetRpcQueue_00194770.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sceSifSetRpcQueue_0x194770.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sceSifSetRpcQueue_0x194770.cpp"
   },
   {
     "address": "0x00194808",
@@ -3869,7 +3869,7 @@
     "name": "sceSifRegisterRpc",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sceSifRegisterRpc_00194808.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sceSifRegisterRpc_0x194808.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sceSifRegisterRpc_0x194808.cpp"
   },
   {
     "address": "0x00194dd8",
@@ -3877,7 +3877,7 @@
     "name": "sceFsSifCallRpc",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sceFsSifCallRpc_00194dd8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00194DD8_0x194dd8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00194DD8_0x194dd8.cpp"
   },
   {
     "address": "0x00195428",
@@ -3885,7 +3885,7 @@
     "name": "_sceFs_Poff_Intr",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sceFs_Poff_Intr_00195428.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00195428_0x195428.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00195428_0x195428.cpp"
   },
   {
     "address": "0x001998d8",
@@ -3893,7 +3893,7 @@
     "name": "DIntr",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/DIntr_001998d8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001998D8_0x1998d8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001998D8_0x1998d8.cpp"
   },
   {
     "address": "0x00199928",
@@ -3901,7 +3901,7 @@
     "name": "fcn.00199928",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/fcn_00199928_00199928.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_00199928_0x199928.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_00199928_0x199928.cpp"
   },
   {
     "address": "0x0019a148",
@@ -3917,7 +3917,7 @@
     "name": "entry_19a148",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/entry_19a148_0019a1b8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0019A1B8_0x19a1b8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0019A1B8_0x19a1b8.cpp"
   },
   {
     "address": "0x0019a1c8",
@@ -3925,7 +3925,7 @@
     "name": "sub_0019A1C8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0019A1C8_0019a1c8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0019A1C8_0x19a1c8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0019A1C8_0x19a1c8.cpp"
   },
   {
     "address": "0x0019a1d8",
@@ -3933,7 +3933,7 @@
     "name": "sub_0019A1D8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0019A1D8_0019a1d8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0019A1D8_0x19a1d8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0019A1D8_0x19a1d8.cpp"
   },
   {
     "address": "0x0019a538",
@@ -3941,7 +3941,7 @@
     "name": "SetNextComp",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/SetNextComp_0019a538.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0019A538_0x19a538.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0019A538_0x19a538.cpp"
   },
   {
     "address": "0x0019a788",
@@ -3949,7 +3949,7 @@
     "name": "cbTimerHandler",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/cbTimerHandler_0019a788.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0019A788_0x19a788.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0019A788_0x19a788.cpp"
   },
   {
     "address": "0x0019c280",
@@ -3957,7 +3957,7 @@
     "name": "_kTLBException",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/kTLBException_0019c280.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0019C280_0x19c280.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0019C280_0x19c280.cpp"
   },
   {
     "address": "0x0019c3c0",
@@ -3973,7 +3973,7 @@
     "name": "_kDebugException",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/kDebugException_0019c4c0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0019C4C0_0x19c4c0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0019C4C0_0x19c4c0.cpp"
   },
   {
     "address": "0x0019c978",
@@ -3981,7 +3981,7 @@
     "name": "sub_0019C978",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0019C978_0019c978.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0019C978_0x19c978.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0019C978_0x19c978.cpp"
   },
   {
     "address": "0x0019d020",
@@ -3989,7 +3989,7 @@
     "name": "sub_0019D020",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_0019D020_0019d020.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0019D020_0x19d020.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0019D020_0x19d020.cpp"
   },
   {
     "address": "0x0019dbd8",
@@ -3997,7 +3997,7 @@
     "name": "memcmp",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/memcmp_0019dbd8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0019DBD8_0x19dbd8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0019DBD8_0x19dbd8.cpp"
   },
   {
     "address": "0x0019dc70",
@@ -4005,7 +4005,7 @@
     "name": "strncpy",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/strncpy_0019dc70.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_0019DC70_0x19dc70.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_0019DC70_0x19dc70.cpp"
   },
   {
     "address": "0x001d62d8",
@@ -4013,7 +4013,7 @@
     "name": "sub_001D62D8",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_001D62D8_001d62d8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001D62D8_0x1d62d8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001D62D8_0x1d62d8.cpp"
   },
   {
     "address": "0x001d6398",
@@ -4021,7 +4021,7 @@
     "name": "sub_001D6398",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_001D6398_001d6398.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001D6398_0x1d6398.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001D6398_0x1d6398.cpp"
   },
   {
     "address": "0x001d6740",
@@ -4029,7 +4029,7 @@
     "name": "sub_001D6740",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_001D6740_001d6740.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001D6740_0x1d6740.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001D6740_0x1d6740.cpp"
   },
   {
     "address": "0x001d67a0",
@@ -4037,7 +4037,7 @@
     "name": "sub_001D67A0",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_001D67A0_001d67a0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001D67A0_0x1d67a0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001D67A0_0x1d67a0.cpp"
   },
   {
     "address": "0x001d67d0",
@@ -4045,7 +4045,7 @@
     "name": "sub_001D67D0",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001D67D0_001d67d0.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001D67D0_0x1d67d0.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001D67D0_0x1d67d0.cpp"
   },
   {
     "address": "0x001dbfa8",
@@ -4053,7 +4053,7 @@
     "name": "sub_001DBFA8",
     "reason": "halt_baddata",
     "decomp_file": "decompiled/main/sub_001DBFA8_001dbfa8.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001DBFA8_0x1dbfa8.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001DBFA8_0x1dbfa8.cpp"
   },
   {
     "address": "0x001dc850",
@@ -4061,6 +4061,6 @@
     "name": "sub_001DC850",
     "reason": "empty_stub",
     "decomp_file": "decompiled/main/sub_001DC850_001dc850.c",
-    "ps2recomp_cpp": "D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\main\\sub_001DC850_0x1dc850.cpp"
+    "ps2recomp_cpp": "ps2recomp/out/main/sub_001DC850_0x1dc850.cpp"
   }
 ]

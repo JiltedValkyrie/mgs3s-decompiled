@@ -138,7 +138,7 @@ def main() -> int:
         if sub["sample_main_files"]:
             md.append("**Sample `main` functions:**")
             for fp in sub["sample_main_files"][:12]:
-                md.append(f"- [{Path(fp).name}](file:///{Path(fp).resolve().as_posix()})")
+                md.append(f"- [{Path(fp).name}]({Path(fp).as_posix()})")
             md.append("")
         if sub["key_strings"]:
             md.append("**Key strings found in binaries:**")

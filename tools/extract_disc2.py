@@ -9,6 +9,7 @@
 
 from __future__ import annotations
 
+import os
 import hashlib
 import json
 import sys
@@ -27,9 +28,7 @@ from extract_elf import (
     read_iso_file,
 )
 
-DEFAULT_DISC2_ISO = Path(
-    r"D:\workspace\images\ps2\metal-gear-solid-3-subsistence_202210\DiscImageCreator\MGS3Subsistance2.iso"
-)
+DEFAULT_DISC2_ISO = Path(os.environ.get("MGS3_DISC2_ISO", "MGS3Subsistance2.iso"))
 DISC1_SLES_SHA16 = "bc42dbfcff77cb97"
 SHF_ALLOC = 0x2
 SHF_EXECINSTR = 0x4

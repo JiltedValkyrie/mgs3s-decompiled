@@ -13,6 +13,7 @@ For each stage with unresolved entries in symbols/stages/<stage>_r5900_unresolve
 
 from __future__ import annotations
 
+import os
 import argparse
 import bisect
 import json
@@ -35,7 +36,7 @@ OUT_STAGES_DIR = ROOT / "src" / "stages"
 SYMS_STAGES_DIR = ROOT / "symbols" / "stages"
 RECOMP_TMP_ROOT = ROOT / "recomp_tmp"
 
-PS2_RECOMP = Path(r"D:\workspace\ps2-decomp\PS2Recomp\out\build\ps2xRecomp\Release\ps2_recomp.exe")
+PS2_RECOMP = Path(os.environ.get("PS2_RECOMP_EXE", "ps2_recomp"))
 
 ADDR_TAG_RE = re.compile(r"//\s*@addr\s+0x([0-9a-fA-F]+)")
 CPP_ADDR_RE = re.compile(r"_0x([0-9a-fA-F]+)\.cpp$")

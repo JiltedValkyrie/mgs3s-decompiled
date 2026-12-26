@@ -6,6 +6,7 @@ and write unrecovered entries to symbols/main_r5900_remaining.json."""
 
 from __future__ import annotations
 
+import os
 import concurrent.futures
 import json
 import shutil
@@ -24,7 +25,7 @@ SHIM_ELF = ROOT / "orig" / "main_00100000_r2shim.elf"
 CATALOG_JSON = ROOT / "symbols" / "main_r5900_catalog.json"
 REMAINING_JSON = ROOT / "symbols" / "main_r5900_remaining.json"
 OUT_DIR = ROOT / "src" / "main" / "r5900"
-R2_EXE = Path(r"d:/models/radare2/bin/radare2.exe")
+R2_EXE = Path(os.environ.get("RADARE2_EXE", "radare2"))
 
 SHF_EXECINSTR = 0x4
 WORKERS = 6

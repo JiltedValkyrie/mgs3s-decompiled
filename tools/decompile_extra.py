@@ -9,6 +9,7 @@ Writes symbols/<prefix>/<name>_progress.json with verified totals, dups, and lef
 
 from __future__ import annotations
 
+import os
 import argparse
 import bisect
 import concurrent.futures
@@ -29,7 +30,7 @@ from decompile import DEFAULT_R2, EMPTY_WARNING, decompile_addresses, discover_m
 from lift_r5900 import lift_from_ps2recomp_cpp
 from recover_r5900_stages import is_clean_decompilation, patch_elf_r5900_stage, run_r2_chunk
 
-PS2_RECOMP = Path(r"D:\workspace\ps2-decomp\PS2Recomp\out\build\ps2xRecomp\Release\ps2_recomp.exe")
+PS2_RECOMP = Path(os.environ.get("PS2_RECOMP_EXE", "ps2_recomp"))
 ADDR_TAG_RE = re.compile(r"//\s*@addr\s+0x([0-9a-fA-F]+)")
 CPP_ADDR_RE = re.compile(r"_0x([0-9a-fA-F]+)\.cpp$")
 LEFTOVER_TOKENS = ("_mm_", "_MM_SHUFFLE", "static_cast", "std::", "PS2Runtime", "dispatchGuestBranch", "ctx->in_delay_slot")

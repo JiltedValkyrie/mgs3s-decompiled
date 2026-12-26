@@ -8,6 +8,7 @@ Writes symbols/disc1_extra_manifest.json.
 
 from __future__ import annotations
 
+import os
 import hashlib
 import json
 import struct
@@ -26,9 +27,7 @@ from extract_elf import (
     read_iso_file,
 )
 
-DEFAULT_DISC1_ISO = Path(
-    r"D:\workspace\images\ps2\metal-gear-solid-3-subsistence_202210\DiscImageCreator\MGS3Subsistance1.iso"
-)
+DEFAULT_DISC1_ISO = Path(os.environ.get("MGS3_DISC1_ISO", "MGS3Subsistance1.iso"))
 
 
 def sha16(data: bytes) -> str:

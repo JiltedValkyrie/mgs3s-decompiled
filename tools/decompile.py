@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import os
 import argparse
 import concurrent.futures
 import datetime as dt
@@ -15,11 +16,11 @@ import tempfile
 import threading
 from pathlib import Path
 
-DEFAULT_R2 = "d:/models/radare2/bin/radare2.exe"
+DEFAULT_R2 = os.environ.get("RADARE2_EXE", "radare2")
 DEFAULT_ELF = "orig/main_00100000.elf"
 DEFAULT_OUT = "decompiled/main"
 DEFAULT_INDEX = "symbols/main_functions.json"
-DEFAULT_RECOMP_ROOT = Path(r"D:\workspace\ps2-decomp\mgs3s-decomp\out")
+DEFAULT_RECOMP_ROOT = Path(os.environ.get("PS2RECOMP_OUT", "ps2recomp/out"))
 MAIN_SYMBOLS_R2 = Path("symbols/main_symbols.r2")
 
 STAGES = ("v001a", "v003a", "v004a", "v005a", "v006a", "v006b", "v007a")

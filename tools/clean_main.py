@@ -4,6 +4,7 @@ and catalog all PS2 R5900/VU0/MMI stubs & halt_baddata functions."""
 
 from __future__ import annotations
 
+import os
 import json
 import re
 import sys
@@ -13,7 +14,7 @@ from pathlib import Path
 DECOMP_DIR = Path("decompiled/main")
 HAND_SRC_DIR = Path("src/main")
 AUTO_SRC_DIR = Path("src/main/auto")
-RECOMP_MAIN_DIR = Path(r"D:\workspace\ps2-decomp\mgs3s-decomp\out\main")
+RECOMP_MAIN_DIR = Path(os.environ.get("PS2RECOMP_MAIN_OUT", "ps2recomp/out/main"))
 
 ADDR_RE = re.compile(r"_([0-9a-fA-F]{8})\.c$")
 TAG_RE = re.compile(r"//\s*@addr\s+0x([0-9a-fA-F]+)")

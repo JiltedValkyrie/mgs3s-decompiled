@@ -32,8 +32,8 @@ Boot, intro sequence, title screen, main menu, stage select, demo theater.
 Pause menu, Survival Viewer (Camo, Cure, Food, Backpack), Map, Options, Equip/Weapon HUD.
 
 **Sample `main` functions:**
-- [sceDmaPause_00176458.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/sceDmaPause_00176458.c)
-- [sceDmaPutEnv_00175f20.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/sceDmaPutEnv_00175f20.c)
+- [sceDmaPause_00176458.c](decompiled/main/sceDmaPause_00176458.c)
+- [sceDmaPutEnv_00175f20.c](decompiled/main/sceDmaPutEnv_00175f20.c)
 
 **Key strings found in binaries:**
 - `PAUSE`
@@ -55,16 +55,16 @@ Pause menu, Survival Viewer (Camo, Cure, Food, Backpack), Map, Options, Equip/We
 Radio/Codec frequency UI, call state machine, portraits, subtitles, and CODEC.DAT scripts.
 
 **Sample `main` functions:**
-- [calloc_r_001901d0.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/calloc_r_001901d0.c)
-- [cmd_call_3311ec_00126010.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/cmd_call_3311ec_00126010.c)
-- [GetSystemCallEntry_00199a48.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/GetSystemCallEntry_00199a48.c)
-- [InitSystemCallTableAddress_00199a80.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/InitSystemCallTableAddress_00199a80.c)
-- [request_call_001944a0.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/request_call_001944a0.c)
-- [sceCallCode_00196a58.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/sceCallCode_00196a58.c)
-- [sceCdCallback_00176508.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/sceCdCallback_00176508.c)
-- [sceFsSifCallRpc_00194dd8.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/sceFsSifCallRpc_00194dd8.c)
-- [sceMc2SifCallback_00182278.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/sceMc2SifCallback_00182278.c)
-- [sceSifCallRpc_00194530.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/sceSifCallRpc_00194530.c)
+- [calloc_r_001901d0.c](decompiled/main/calloc_r_001901d0.c)
+- [cmd_call_3311ec_00126010.c](decompiled/main/cmd_call_3311ec_00126010.c)
+- [GetSystemCallEntry_00199a48.c](decompiled/main/GetSystemCallEntry_00199a48.c)
+- [InitSystemCallTableAddress_00199a80.c](decompiled/main/InitSystemCallTableAddress_00199a80.c)
+- [request_call_001944a0.c](decompiled/main/request_call_001944a0.c)
+- [sceCallCode_00196a58.c](decompiled/main/sceCallCode_00196a58.c)
+- [sceCdCallback_00176508.c](decompiled/main/sceCdCallback_00176508.c)
+- [sceFsSifCallRpc_00194dd8.c](decompiled/main/sceFsSifCallRpc_00194dd8.c)
+- [sceMc2SifCallback_00182278.c](decompiled/main/sceMc2SifCallback_00182278.c)
+- [sceSifCallRpc_00194530.c](decompiled/main/sceSifCallRpc_00194530.c)
 
 **Key strings found in binaries:**
 - `codec.dat`
@@ -86,7 +86,7 @@ Radio/Codec frequency UI, call state machine, portraits, subtitles, and CODEC.DA
 In-engine cutscenes (DEMO.DAT), camera tracks, subtitles, theater playback, and VM/OSE intro scenes.
 
 **Sample `main` functions:**
-- [sceVu0CameraMatrix_00179e00.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/sceVu0CameraMatrix_00179e00.c)
+- [sceVu0CameraMatrix_00179e00.c](decompiled/main/sceVu0CameraMatrix_00179e00.c)
 
 **Key strings found in binaries:**
 - `movie.dat`
@@ -103,18 +103,18 @@ In-engine cutscenes (DEMO.DAT), camera tracks, subtitles, theater playback, and 
 Script VM (cmd_*), player/Snake movement, CQC, weapons, traps, AI/guards, stage/zone transitions.
 
 **Sample `main` functions:**
-- [cmd_082bc9_0011a958.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/cmd_082bc9_0011a958.c)
-- [cmd_3822c7_0011aa58.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/cmd_3822c7_0011aa58.c)
-- [cmd_3ab23b_00125f70.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/cmd_3ab23b_00125f70.c)
-- [cmd_6bb005_0011aa08.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/cmd_6bb005_0011aa08.c)
-- [cmd_call_3311ec_00126010.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/cmd_call_3311ec_00126010.c)
-- [cmd_ccbde3_0011aad0.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/cmd_ccbde3_0011aad0.c)
-- [cmd_chara_6592a7_0011a8e8.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/cmd_chara_6592a7_0011a8e8.c)
-- [cmd_eval_34648c_00125ef8.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/cmd_eval_34648c_00125ef8.c)
-- [cmd_if_000d86_00125e10.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/cmd_if_000d86_00125e10.c)
-- [cmd_load_37c884_0011a808.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/cmd_load_37c884_0011a808.c)
-- [cmd_return_8be398_00125f28.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/cmd_return_8be398_00125f28.c)
-- [cmd_sem_init_00176838.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/cmd_sem_init_00176838.c)
+- [cmd_082bc9_0011a958.c](decompiled/main/cmd_082bc9_0011a958.c)
+- [cmd_3822c7_0011aa58.c](decompiled/main/cmd_3822c7_0011aa58.c)
+- [cmd_3ab23b_00125f70.c](decompiled/main/cmd_3ab23b_00125f70.c)
+- [cmd_6bb005_0011aa08.c](decompiled/main/cmd_6bb005_0011aa08.c)
+- [cmd_call_3311ec_00126010.c](decompiled/main/cmd_call_3311ec_00126010.c)
+- [cmd_ccbde3_0011aad0.c](decompiled/main/cmd_ccbde3_0011aad0.c)
+- [cmd_chara_6592a7_0011a8e8.c](decompiled/main/cmd_chara_6592a7_0011a8e8.c)
+- [cmd_eval_34648c_00125ef8.c](decompiled/main/cmd_eval_34648c_00125ef8.c)
+- [cmd_if_000d86_00125e10.c](decompiled/main/cmd_if_000d86_00125e10.c)
+- [cmd_load_37c884_0011a808.c](decompiled/main/cmd_load_37c884_0011a808.c)
+- [cmd_return_8be398_00125f28.c](decompiled/main/cmd_return_8be398_00125f28.c)
+- [cmd_sem_init_00176838.c](decompiled/main/cmd_sem_init_00176838.c)
 
 **Key strings found in binaries:**
 - `stage.dat`
@@ -136,18 +136,18 @@ Script VM (cmd_*), player/Snake movement, CQC, weapons, traps, AI/guards, stage/
 GS/DMA/VU0 graphics, Audio/BGM/VOX, CDVD/STAGE.DAT/IPK loader, Pad/Vibration, Memory Card (sceMc2*), IOP/SIF.
 
 **Sample `main` functions:**
-- [isceSifSendCmd_00193970.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/isceSifSendCmd_00193970.c)
-- [sceCd_ncmd_prechk_00176e30.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/sceCd_ncmd_prechk_00176e30.c)
-- [sceCd_Poff_Intr_00176a40.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/sceCd_Poff_Intr_00176a40.c)
-- [sceCd_scmd_prechk_00177130.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/sceCd_scmd_prechk_00177130.c)
-- [sceCdCallback_00176508.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/sceCdCallback_00176508.c)
-- [sceCdDiskReady_old_00177620.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/sceCdDiskReady_old_00177620.c)
-- [sceCdInit_00177338.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/sceCdInit_00177338.c)
-- [sceCdLayerSearchFile_00176b10.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/sceCdLayerSearchFile_00176b10.c)
-- [sceCdMmode_00177a58.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/sceCdMmode_00177a58.c)
-- [sceCdSync_00177020.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/sceCdSync_00177020.c)
-- [sceCdSyncS_001770c0.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/sceCdSyncS_001770c0.c)
-- [sceDeci2Close_0019bb50.c](file:///E:/Workspace/game-decomps/ps2/mgs3s-decompiled/decompiled/main/sceDeci2Close_0019bb50.c)
+- [isceSifSendCmd_00193970.c](decompiled/main/isceSifSendCmd_00193970.c)
+- [sceCd_ncmd_prechk_00176e30.c](decompiled/main/sceCd_ncmd_prechk_00176e30.c)
+- [sceCd_Poff_Intr_00176a40.c](decompiled/main/sceCd_Poff_Intr_00176a40.c)
+- [sceCd_scmd_prechk_00177130.c](decompiled/main/sceCd_scmd_prechk_00177130.c)
+- [sceCdCallback_00176508.c](decompiled/main/sceCdCallback_00176508.c)
+- [sceCdDiskReady_old_00177620.c](decompiled/main/sceCdDiskReady_old_00177620.c)
+- [sceCdInit_00177338.c](decompiled/main/sceCdInit_00177338.c)
+- [sceCdLayerSearchFile_00176b10.c](decompiled/main/sceCdLayerSearchFile_00176b10.c)
+- [sceCdMmode_00177a58.c](decompiled/main/sceCdMmode_00177a58.c)
+- [sceCdSync_00177020.c](decompiled/main/sceCdSync_00177020.c)
+- [sceCdSyncS_001770c0.c](decompiled/main/sceCdSyncS_001770c0.c)
+- [sceDeci2Close_0019bb50.c](decompiled/main/sceDeci2Close_0019bb50.c)
 
 **Key strings found in binaries:**
 - `cdrom0:\MODULES\MODULE.IPK;1`

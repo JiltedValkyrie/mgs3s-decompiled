@@ -6,6 +6,7 @@ symbols/stages/<stage>_r5900_remaining.json."""
 
 from __future__ import annotations
 
+import os
 import argparse
 import concurrent.futures
 import json
@@ -24,7 +25,7 @@ from decompile import MILESTONE_1_STAGES
 ORIG_STAGES_DIR = ROOT / "orig" / "stages"
 OUT_STAGES_DIR = ROOT / "src" / "stages"
 SYMS_STAGES_DIR = ROOT / "symbols" / "stages"
-R2_EXE = Path(r"d:/models/radare2/bin/radare2.exe")
+R2_EXE = Path(os.environ.get("RADARE2_EXE", "radare2"))
 
 SHF_EXECINSTR = 0x4
 MARKER_PREFIX = "___MGS3_FUNC_BEGIN___"

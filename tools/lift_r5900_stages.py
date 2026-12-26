@@ -3,13 +3,14 @@
 into clean, executable // @addr-tagged C functions under
 src/stages/<stage>/r5900/vu0_lifted_<bucket>.c.
 
-Checks read-only D:\\workspace\\ps2-decomp\\mgs3s-decomp\\out\\<stage>\\ first;
+Checks read-only PS2RECOMP_OUT/<stage>/ first;
 if missing and PS2Recomp binaries exist, runs ps2_analyzer.exe + ps2_recomp.exe
 into a temporary recomp_tmp/<stage>/ directory and removes it afterwards.
 """
 
 from __future__ import annotations
 
+import os
 import argparse
 import json
 import re
@@ -30,9 +31,9 @@ OUT_STAGES_DIR = ROOT / "src" / "stages"
 SYMS_STAGES_DIR = ROOT / "symbols" / "stages"
 RECOMP_TMP_ROOT = ROOT / "recomp_tmp"
 
-RECOMP_OUT_ROOT = Path(r"D:\workspace\ps2-decomp\mgs3s-decomp\out")
-PS2_ANALYZER = Path(r"D:\workspace\ps2-decomp\PS2Recomp\out\build\ps2xAnalyzer\Release\ps2_analyzer.exe")
-PS2_RECOMP = Path(r"D:\workspace\ps2-decomp\PS2Recomp\out\build\ps2xRecomp\Release\ps2_recomp.exe")
+RECOMP_OUT_ROOT = Path(os.environ.get("PS2RECOMP_OUT", "ps2recomp/out"))
+PS2_ANALYZER = Path(os.environ.get("PS2_ANALYZER_EXE", "ps2_analyzer"))
+PS2_RECOMP = Path(os.environ.get("PS2_RECOMP_EXE", "ps2_recomp"))
 
 CPP_ADDR_RE = re.compile(r"_0x([0-9a-fA-F]+)\.cpp$")
 
