@@ -25,6 +25,10 @@
 
 # Per-stage intermediate JSON catalogs (regenerated locally)
 /symbols/stages/
+/symbols/disc1_extra/
+/symbols/disc2/
+/symbols/disc2_stages/
+/symbols/disc2_net_stages/
 
 __pycache__/
 *.pyc

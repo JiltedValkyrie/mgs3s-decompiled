@@ -689,6 +689,39 @@ def write_progress_index(recomp_root: Path = DEFAULT_RECOMP_ROOT, use_cache: boo
             d2_stagen_cnt = len(d2.get("stage_n", {}).get("extracted", []))
         except Exception:
             pass
+
+    def _summarize_prefix(prefix_dir: Path, expected_bins: int, default_status: str, default_prog: str):
+        if not prefix_dir.is_dir():
+            return default_status, default_prog, []
+        rows = []
+        done = tot_f = tot_c = tot_u = 0
+        for jp in sorted(prefix_dir.glob("*_progress.json")):
+            try:
+                d = json.loads(jp.read_text(encoding="utf-8"))
+                rows.append(d)
+                tot_f += d["total_functions"]
+                tot_c += d["clean_src_files"]
+                tot_u += d["unresolved_stubs"]
+                if d["unresolved_stubs"] == 0:
+                    done += 1
+            except Exception:
+                pass
+        if not rows:
+            return default_status, default_prog, []
+        pct = round(100.0 * tot_c / tot_f, 2) if tot_f > 0 else 0.0
+        st = "Complete" if (done == expected_bins and tot_u == 0) else f"In progress ({done}/{expected_bins})"
+        prog = f"**{tot_c:,} / {tot_f:,}** clean `src/` ({pct:.2f}%, {tot_u:,} unresolved)"
+        return st, prog, rows
+
+    d2_mgo_st, d2_mgo_prog, d2_mgo_rows = _summarize_prefix(
+        Path("symbols/disc2"), 1, "Extracted", "Unpacked `mgs3_n_main.elf`, queued"
+    )
+    d2_st2_st, d2_st2_prog, d2_st2_rows = _summarize_prefix(
+        Path("symbols/disc2_stages"), d2_stage2_cnt, "Extracted", "Queued for decompilation"
+    )
+    d2_stn_st, d2_stn_prog, d2_stn_rows = _summarize_prefix(
+        Path("symbols/disc2_net_stages"), d2_stagen_cnt, "Extracted", "Queued for decompilation"
+    )
     main_ent = next((e for e in entries if e["name"] == "main"), None)
     main_clean = main_ent["clean_src_files"] if main_ent else 0
     main_total = main_ent["total_functions"] if main_ent else 2039
@@ -698,12 +731,40 @@ def write_progress_index(recomp_root: Path = DEFAULT_RECOMP_ROOT, use_cache: boo
     st_pct = round(100.0 * st_clean / st_total, 2) if st_total > 0 else 0.0
     tot_clean_pct = round(100.0 * tot_clean / tot_funcs, 2) if tot_funcs > 0 else 0.0
 
+    d1_extra_rows = []
+    d1_extra_dir = Path("symbols/disc1_extra")
+    if d1_extra_dir.is_dir():
+        for name, label in (
+            ("abc_main", "ABC/ABC.DAT (Guy Savage)"),
+            ("netdown", "NETDOWN.ELF (Download Utility)"),
+            ("ntcnf_main", "NTCNF/MAIN.ELF (Network Config)"),
+        ):
+            jp = d1_extra_dir / f"{name}_progress.json"
+            if jp.exists():
+                try:
+                    d = json.loads(jp.read_text(encoding="utf-8"))
+                    tf = d["total_functions"]
+                    cf = d["clean_src_files"]
+                    uf = d["unresolved_stubs"]
+                    pct = round(100.0 * cf / tf, 2) if tf > 0 else 0.0
+                    st = "Complete" if uf == 0 else "In progress"
+                    d1_extra_rows.append(
+                        f"| **Disc 1** | `SLES_820.42` (Subsistence) | `{label}` | {st} | "
+                        f"**{cf:,} / {tf:,}** clean `src/` ({pct:.2f}%, {uf:,} unresolved) |"
+                    )
+                except Exception:
+                    pass
+    if not d1_extra_rows:
+        d1_extra_rows.append(
+            "| **Disc 1** | `SLES_820.42` (Subsistence) | `ABC/ABC.DAT`, `NETDOWN.ELF`, `NTCNF/MAIN.ELF` | In progress | Extracted (`orig/disc1_extra/`), decompiling |"
+        )
+
     # Category summary
     md_lines = [
         "# MGS3: Subsistence (`SLES_820.42` / `.43` / `.50`) Decompilation Progress",
         "",
         f"Last updated: `{updated_at}`  ",
-        f"Disc 1 scope: **{len(entries)} binaries** (`main` + {len(all_disc)} stages from `MGS/STAGE.DAT`).",
+        f"Disc 1 scope: **{len(entries)} core binaries** (`main` + {len(all_disc)} stages from `MGS/STAGE.DAT`) + extra Disc 1 ELFs.",
         "",
         "## Progress by Disc",
         "",
@@ -711,11 +772,12 @@ def write_progress_index(recomp_root: Path = DEFAULT_RECOMP_ROOT, use_cache: boo
         "|------|----------------|-----------|--------|----------|",
         f"| **Disc 1** | `SLES_820.42` (Subsistence) | `main_00100000.elf` (Resident Engine) | Complete | **{main_clean:,} / {main_total:,}** clean `src/` (100.00%, 0 unresolved) |",
         f"| **Disc 1** | `SLES_820.42` (Subsistence) | `MGS/STAGE.DAT` (150 overlays + 1 `net` stub) | {'Complete' if st_unres == 0 else 'In progress'} | **{st_clean:,} / {st_total:,}** clean `src/` ({st_pct:.2f}%, {st_unres:,} unresolved) |",
-        "| **Disc 1** | `SLES_820.42` (Subsistence) | `ABC/STAGE.DAT` (1 stage: `init`) | Pending | Not yet extracted |",
+        *d1_extra_rows,
+        "| **Disc 1** | `SLES_820.42` (Subsistence) | `ABC/STAGE.DAT` (`init`, `mgs00`) | Data/Alt Format | 12-byte table format (no type-1 overlay) |",
         "| **Disc 2** | `SLES_820.43` (Persistence) | `SLES_820.43` (Launcher ELF) | Complete | Byte-identical to Disc 1 `SLES_820.42` (100.00%) |",
-        f"| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/STAGE_2.DAT` ({d2_stage2_cnt} overlays) | Extracted | Queued for decompilation |",
-        "| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/NET/MGS3_N.ELF` (MGO Engine) | Extracted | Plain ELF32, queued for decompilation |",
-        f"| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/NET/STAGE_N.DAT` ({d2_stagen_cnt} overlays) | Extracted | Queued for decompilation |",
+        f"| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/STAGE_2.DAT` ({d2_stage2_cnt} overlays) | {d2_st2_st} | {d2_st2_prog} |",
+        f"| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/NET/MGS3_N.ELF` (MGO Engine) | {d2_mgo_st} | {d2_mgo_prog} |",
+        f"| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/NET/STAGE_N.DAT` ({d2_stagen_cnt} overlays) | {d2_stn_st} | {d2_stn_prog} |",
         "| **Disc 3** | `SLES_820.50` (Existence) | `SLES_820.50` (Distinct Launcher ELF) | Pending | Not yet extracted |",
         "| **Disc 3** | `SLES_820.50` (Existence) | `MGS/STAGE_3.DAT` (4 menu stages) | Pending | `init`, `disc3menu`, `r_menu_3`, `select3` |",
         "",
@@ -779,6 +841,27 @@ def write_progress_index(recomp_root: Path = DEFAULT_RECOMP_ROOT, use_cache: boo
                 f"{e['empty_stubs']:,} | {e['remaining']:,} | **{e['decompiled_pct']:.2f}%** | "
                 f"{e['clean_src_files']:,} | {e.get('unresolved_stubs', e['empty_stubs']):,} |"
             )
+
+    if d2_mgo_rows or d2_st2_rows or d2_stn_rows:
+        md_lines.extend(
+            [
+                "",
+                "## Disc 2 Detail",
+                "",
+                "| Category | Binary | Total Functions | Clean `src/` | Unresolved | Dups |",
+                "|----------|--------|----------------:|-------------:|-----------:|-----:|",
+            ]
+        )
+        for cat, rows in (
+            ("MGO Engine (`MGS3_N.ELF`)", d2_mgo_rows),
+            ("`STAGE_2.DAT`", d2_st2_rows),
+            ("`STAGE_N.DAT`", d2_stn_rows),
+        ):
+            for r in rows:
+                md_lines.append(
+                    f"| {cat} | `{r['name']}` | {r['total_functions']:,} | "
+                    f"{r['clean_src_files']:,} | {r['unresolved_stubs']:,} | {r.get('dups', 0):,} |"
+                )
 
     md_lines.extend(
         [

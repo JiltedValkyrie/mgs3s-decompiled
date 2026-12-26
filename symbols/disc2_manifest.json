@@ -489,5 +489,12 @@
       }
     ],
     "skipped": []
+  },
+  "mgs3_n_main": {
+    "bin_bytes": 1540896,
+    "elf_bytes": 1545268,
+    "base_vaddr": "0x00100000",
+    "entry_vaddr": "0x00100008",
+    "elf_path": "orig/disc2/net/mgs3_n_main.elf"
   }
 }

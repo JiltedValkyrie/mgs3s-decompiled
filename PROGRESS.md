@@ -1,7 +1,7 @@
 # MGS3: Subsistence (`SLES_820.42` / `.43` / `.50`) Decompilation Progress
 
-Last updated: `2026-12-25 19:27:05 UTC`  
-Disc 1 scope: **152 binaries** (`main` + 151 stages from `MGS/STAGE.DAT`).
+Last updated: `2026-12-26 07:27:18 UTC`  
+Disc 1 scope: **152 core binaries** (`main` + 151 stages from `MGS/STAGE.DAT`) + extra Disc 1 ELFs.
 
 ## Progress by Disc
 
@@ -9,11 +9,14 @@ Disc 1 scope: **152 binaries** (`main` + 151 stages from `MGS/STAGE.DAT`).
 |------|----------------|-----------|--------|----------|
 | **Disc 1** | `SLES_820.42` (Subsistence) | `main_00100000.elf` (Resident Engine) | Complete | **2,039 / 2,039** clean `src/` (100.00%, 0 unresolved) |
 | **Disc 1** | `SLES_820.42` (Subsistence) | `MGS/STAGE.DAT` (150 overlays + 1 `net` stub) | Complete | **1,010,194 / 1,010,194** clean `src/` (100.00%, 0 unresolved) |
-| **Disc 1** | `SLES_820.42` (Subsistence) | `ABC/STAGE.DAT` (1 stage: `init`) | Pending | Not yet extracted |
+| **Disc 1** | `SLES_820.42` (Subsistence) | `ABC/ABC.DAT (Guy Savage)` | Complete | **1,924 / 1,924** clean `src/` (100.00%, 0 unresolved) |
+| **Disc 1** | `SLES_820.42` (Subsistence) | `NETDOWN.ELF (Download Utility)` | Complete | **1,578 / 1,578** clean `src/` (100.00%, 0 unresolved) |
+| **Disc 1** | `SLES_820.42` (Subsistence) | `NTCNF/MAIN.ELF (Network Config)` | In progress | **3,029 / 3,120** clean `src/` (97.08%, 91 unresolved) |
+| **Disc 1** | `SLES_820.42` (Subsistence) | `ABC/STAGE.DAT` (`init`, `mgs00`) | Data/Alt Format | 12-byte table format (no type-1 overlay) |
 | **Disc 2** | `SLES_820.43` (Persistence) | `SLES_820.43` (Launcher ELF) | Complete | Byte-identical to Disc 1 `SLES_820.42` (100.00%) |
-| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/STAGE_2.DAT` (32 overlays) | Extracted | Queued for decompilation |
-| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/NET/MGS3_N.ELF` (MGO Engine) | Extracted | Plain ELF32, queued for decompilation |
-| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/NET/STAGE_N.DAT` (35 overlays) | Extracted | Queued for decompilation |
+| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/STAGE_2.DAT` (32 overlays) | Complete | **173,925 / 173,925** clean `src/` (100.00%, 0 unresolved) |
+| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/NET/MGS3_N.ELF` (MGO Engine) | Complete | **3,690 / 3,690** clean `src/` (100.00%, 0 unresolved) |
+| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/NET/STAGE_N.DAT` (35 overlays) | In progress (27/35) | **47,048 / 47,048** clean `src/` (100.00%, 0 unresolved) |
 | **Disc 3** | `SLES_820.50` (Existence) | `SLES_820.50` (Distinct Launcher ELF) | Pending | Not yet extracted |
 | **Disc 3** | `SLES_820.50` (Existence) | `MGS/STAGE_3.DAT` (4 menu stages) | Pending | `init`, `disc3menu`, `r_menu_3`, `select3` |
 

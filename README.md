@@ -10,11 +10,14 @@ See [PROGRESS.md](PROGRESS.md) for the live per-binary breakdown and [SUBSYSTEMS
 |------|------------------|-----------|--------|
 | **Disc 1** | `SLES_820.42` (Subsistence) | `main_00100000.elf` (Resident Engine) | **100.00%** (`2,039 / 2,039` clean C in `src/main/`, `0` unresolved) |
 | **Disc 1** | `SLES_820.42` (Subsistence) | `MGS/STAGE.DAT` (150 overlays + 1 `net` stub) | **100.00%** (`1,010,194 / 1,010,194` clean C, `0` unresolved) |
-| **Disc 1** | `SLES_820.42` (Subsistence) | `ABC/STAGE.DAT` (`init`) | Pending |
+| **Disc 1** | `SLES_820.42` (Subsistence) | `ABC/ABC.DAT` (Guy Savage) | **100.00%** (`1,924 / 1,924` clean C, `0` unresolved) |
+| **Disc 1** | `SLES_820.42` (Subsistence) | `NETDOWN.ELF` (Download Utility) | **100.00%** (`1,578 / 1,578` clean C, `0` unresolved) |
+| **Disc 1** | `SLES_820.42` (Subsistence) | `NTCNF/MAIN.ELF` (Network Config) | **97.44%** (`3,040 / 3,120` clean C, `80` unresolved) |
+| **Disc 1** | `SLES_820.42` (Subsistence) | `ABC/STAGE.DAT` (`init`, `mgs00`) | Data/Alt format (12-byte table, no type-1 overlay) |
 | **Disc 2** | `SLES_820.43` (Persistence) | `SLES_820.43` | **100.00%** (byte-identical to Disc 1 `SLES_820.42`) |
-| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/STAGE_2.DAT` (32 overlays) | Extracted (`orig/disc2/stages/`, queued) |
-| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/NET/MGS3_N.ELF` (MGO engine) | Extracted (`orig/disc2/net/`, queued) |
-| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/NET/STAGE_N.DAT` (35 MGO overlays) | Extracted (`orig/disc2/net_stages/`, queued) |
+| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/STAGE_2.DAT` (32 overlays) | **100.00%** (`173,925 / 173,925` clean C, `0` unresolved) |
+| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/NET/MGS3_N.ELF` (MGO engine) | **100.00%** (`3,690 / 3,690` clean C, `0` unresolved) |
+| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/NET/STAGE_N.DAT` (35 MGO overlays) | In progress — see [PROGRESS.md](PROGRESS.md) |
 | **Disc 3** | `SLES_820.50` (Existence) | `SLES_820.50` (distinct launcher ELF) | Pending |
 | **Disc 3** | `SLES_820.50` (Existence) | `MGS/STAGE_3.DAT` (4 menu stages) | Pending (`init`, `disc3menu`, `r_menu_3`, `select3`) |
 

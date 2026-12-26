@@ -1,0 +1,44 @@
+{
+  "disc1_iso": "D:\\workspace\\images\\ps2\\metal-gear-solid-3-subsistence_202210\\DiscImageCreator\\MGS3Subsistance1.iso",
+  "binaries": [
+    {
+      "name": "abc_main",
+      "iso_path": "ABC/ABC.DAT",
+      "elf_path": "orig/disc1_extra/abc_main.elf",
+      "base_vaddr": "0x00100000",
+      "entry_vaddr": "0x00100008",
+      "bin_bytes": 749704,
+      "elf_bytes": 754076,
+      "sha256_16": "97cc9a3c1d45c345"
+    },
+    {
+      "name": "netdown",
+      "iso_path": "NETDOWN.ELF",
+      "elf_path": "orig/disc1_extra/netdown.elf",
+      "base_vaddr": "0x00100000",
+      "entry_vaddr": "0x00100008",
+      "bin_bytes": 812944,
+      "elf_bytes": 817316,
+      "sha256_16": "3236035b122467df"
+    },
+    {
+      "name": "ntcnf_main",
+      "iso_path": "NTCNF/MAIN.ELF",
+      "elf_path": "orig/disc1_extra/ntcnf_main.elf",
+      "base_vaddr": "0x00100000",
+      "entry_vaddr": "0x0010568c",
+      "bin_bytes": 5107000,
+      "elf_bytes": 5107000,
+      "sha256_16": "34ec9740f43ae55d"
+    }
+  ],
+  "abc_stage_dat": {
+    "iso_path": "ABC/STAGE.DAT",
+    "data_only_or_alt_header": true,
+    "pages": [
+      "init",
+      "mgs00"
+    ],
+    "note": "Uses 12-byte table entries (8B name + 4B sector), separate from MGS/STAGE.DAT 20-byte format."
+  }
+}
