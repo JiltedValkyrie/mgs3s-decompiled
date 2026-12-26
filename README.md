@@ -17,7 +17,7 @@ See [PROGRESS.md](PROGRESS.md) for the live per-binary breakdown and [SUBSYSTEMS
 | **Disc 2** | `SLES_820.43` (Persistence) | `SLES_820.43` | **100.00%** (byte-identical to Disc 1 `SLES_820.42`) |
 | **Disc 2** | `SLES_820.43` (Persistence) | `MGS/STAGE_2.DAT` (32 overlays) | **100.00%** (`173,925 / 173,925` clean C, `0` unresolved) |
 | **Disc 2** | `SLES_820.43` (Persistence) | `MGS/NET/MGS3_N.ELF` (MGO engine) | **100.00%** (`3,690 / 3,690` clean C, `0` unresolved) |
-| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/NET/STAGE_N.DAT` (35 MGO overlays) | In progress — see [PROGRESS.md](PROGRESS.md) |
+| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/NET/STAGE_N.DAT` (35 MGO overlays) | **100.00%** (`104,974 / 104,974` clean C, `0` unresolved) |
 | **Disc 3** | `SLES_820.50` (Existence) | `SLES_820.50` (distinct launcher ELF) | Pending |
 | **Disc 3** | `SLES_820.50` (Existence) | `MGS/STAGE_3.DAT` (4 menu stages) | Pending (`init`, `disc3menu`, `r_menu_3`, `select3`) |
 

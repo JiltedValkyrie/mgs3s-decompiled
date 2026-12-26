@@ -1,6 +1,6 @@
 # MGS3: Subsistence (`SLES_820.42` / `.43` / `.50`) Decompilation Progress
 
-Last updated: `2026-12-26 07:56:30 UTC`  
+Last updated: `2026-12-26 09:22:28 UTC`  
 Disc 1 scope: **152 core binaries** (`main` + 151 stages from `MGS/STAGE.DAT`) + extra Disc 1 ELFs.
 
 ## Progress by Disc
@@ -16,7 +16,7 @@ Disc 1 scope: **152 core binaries** (`main` + 151 stages from `MGS/STAGE.DAT`) +
 | **Disc 2** | `SLES_820.43` (Persistence) | `SLES_820.43` (Launcher ELF) | Complete | Byte-identical to Disc 1 `SLES_820.42` (100.00%) |
 | **Disc 2** | `SLES_820.43` (Persistence) | `MGS/STAGE_2.DAT` (32 overlays) | Complete | **173,925 / 173,925** clean `src/` (100.00%, 0 unresolved) |
 | **Disc 2** | `SLES_820.43` (Persistence) | `MGS/NET/MGS3_N.ELF` (MGO Engine) | Complete | **3,690 / 3,690** clean `src/` (100.00%, 0 unresolved) |
-| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/NET/STAGE_N.DAT` (35 overlays) | In progress (29/35) | **61,274 / 61,274** clean `src/` (100.00%, 0 unresolved) |
+| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/NET/STAGE_N.DAT` (35 overlays) | Complete | **104,974 / 104,974** clean `src/` (100.00%, 0 unresolved) |
 | **Disc 3** | `SLES_820.50` (Existence) | `SLES_820.50` (Distinct Launcher ELF) | Pending | Not yet extracted |
 | **Disc 3** | `SLES_820.50` (Existence) | `MGS/STAGE_3.DAT` (4 menu stages) | Pending | `init`, `disc3menu`, `r_menu_3`, `select3` |
 
@@ -239,6 +239,12 @@ Disc 1 overall clean `src/`: **1,012,233 / 1,012,233 (100.00%)** — **0** unres
 | `STAGE_N.DAT` | `n011a` | 7,190 | 7,190 | 0 | 0 |
 | `STAGE_N.DAT` | `n012a` | 7,146 | 7,146 | 0 | 0 |
 | `STAGE_N.DAT` | `n013a` | 7,080 | 7,080 | 0 | 0 |
+| `STAGE_N.DAT` | `n021a` | 7,406 | 7,406 | 0 | 0 |
+| `STAGE_N.DAT` | `n022a` | 7,170 | 7,170 | 0 | 0 |
+| `STAGE_N.DAT` | `n024a` | 7,401 | 7,401 | 0 | 0 |
+| `STAGE_N.DAT` | `n031a` | 7,228 | 7,228 | 0 | 0 |
+| `STAGE_N.DAT` | `n032a` | 7,293 | 7,293 | 0 | 0 |
+| `STAGE_N.DAT` | `n033a` | 7,202 | 7,202 | 0 | 0 |
 | `STAGE_N.DAT` | `ntmenu2` | 11,065 | 11,065 | 0 | 0 |
 | `STAGE_N.DAT` | `ntmenu` | 17 | 17 | 0 | 0 |
 | `STAGE_N.DAT` | `r_death_n` | 6 | 6 | 0 | 0 |
