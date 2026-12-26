@@ -1,6 +1,6 @@
 # MGS3: Subsistence (`SLES_820.42` / `.43` / `.50`) Decompilation Progress
 
-Last updated: `2026-12-26 07:27:18 UTC`  
+Last updated: `2026-12-26 07:56:30 UTC`  
 Disc 1 scope: **152 core binaries** (`main` + 151 stages from `MGS/STAGE.DAT`) + extra Disc 1 ELFs.
 
 ## Progress by Disc
@@ -16,7 +16,7 @@ Disc 1 scope: **152 core binaries** (`main` + 151 stages from `MGS/STAGE.DAT`) +
 | **Disc 2** | `SLES_820.43` (Persistence) | `SLES_820.43` (Launcher ELF) | Complete | Byte-identical to Disc 1 `SLES_820.42` (100.00%) |
 | **Disc 2** | `SLES_820.43` (Persistence) | `MGS/STAGE_2.DAT` (32 overlays) | Complete | **173,925 / 173,925** clean `src/` (100.00%, 0 unresolved) |
 | **Disc 2** | `SLES_820.43` (Persistence) | `MGS/NET/MGS3_N.ELF` (MGO Engine) | Complete | **3,690 / 3,690** clean `src/` (100.00%, 0 unresolved) |
-| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/NET/STAGE_N.DAT` (35 overlays) | In progress (27/35) | **47,048 / 47,048** clean `src/` (100.00%, 0 unresolved) |
+| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/NET/STAGE_N.DAT` (35 overlays) | In progress (29/35) | **61,274 / 61,274** clean `src/` (100.00%, 0 unresolved) |
 | **Disc 3** | `SLES_820.50` (Existence) | `SLES_820.50` (Distinct Launcher ELF) | Pending | Not yet extracted |
 | **Disc 3** | `SLES_820.50` (Existence) | `MGS/STAGE_3.DAT` (4 menu stages) | Pending | `init`, `disc3menu`, `r_menu_3`, `select3` |
 
@@ -194,6 +194,73 @@ Disc 1 overall clean `src/`: **1,012,233 / 1,012,233 (100.00%)** — **0** unres
 | `s211a_3` | 5,917 | 5,486 | 431 | 0 | **92.72%** | 5,917 | 0 |
 | `s221a_0` | 5,669 | 5,253 | 416 | 0 | **92.66%** | 5,669 | 0 |
 | `s223a_0` | 5,523 | 5,123 | 400 | 0 | **92.76%** | 5,523 | 0 |
+
+## Disc 2 Detail
+
+| Category | Binary | Total Functions | Clean `src/` | Unresolved | Dups |
+|----------|--------|----------------:|-------------:|-----------:|-----:|
+| MGO Engine (`MGS3_N.ELF`) | `mgs3_n_main` | 3,690 | 3,690 | 0 | 0 |
+| `STAGE_2.DAT` | `init` | 4,972 | 4,972 | 0 | 0 |
+| `STAGE_2.DAT` | `m001a` | 6,010 | 6,010 | 0 | 0 |
+| `STAGE_2.DAT` | `m004a` | 6,005 | 6,005 | 0 | 0 |
+| `STAGE_2.DAT` | `m006a` | 6,160 | 6,160 | 0 | 0 |
+| `STAGE_2.DAT` | `m022a` | 6,145 | 6,145 | 0 | 0 |
+| `STAGE_2.DAT` | `m053a` | 8,179 | 8,179 | 0 | 0 |
+| `STAGE_2.DAT` | `m121a` | 5,982 | 5,982 | 0 | 0 |
+| `STAGE_2.DAT` | `m201a` | 5,948 | 5,948 | 0 | 0 |
+| `STAGE_2.DAT` | `mg1` | 6,317 | 6,317 | 0 | 0 |
+| `STAGE_2.DAT` | `mg2` | 6,317 | 6,317 | 0 | 0 |
+| `STAGE_2.DAT` | `mk_menu` | 5,480 | 5,480 | 0 | 0 |
+| `STAGE_2.DAT` | `r_menu_2` | 10 | 10 | 0 | 0 |
+| `STAGE_2.DAT` | `r_sna01_d2` | 10 | 10 | 0 | 0 |
+| `STAGE_2.DAT` | `r_sna02_d2` | 10 | 10 | 0 | 0 |
+| `STAGE_2.DAT` | `r_sna03` | 10 | 10 | 0 | 0 |
+| `STAGE_2.DAT` | `s006b_d` | 8,258 | 8,258 | 0 | 0 |
+| `STAGE_2.DAT` | `s023a_d` | 6,521 | 6,521 | 0 | 0 |
+| `STAGE_2.DAT` | `s032b_d` | 6,433 | 6,433 | 0 | 0 |
+| `STAGE_2.DAT` | `s051b_d` | 6,637 | 6,637 | 0 | 0 |
+| `STAGE_2.DAT` | `s063a_d` | 6,705 | 6,705 | 0 | 0 |
+| `STAGE_2.DAT` | `s064a_d` | 6,586 | 6,586 | 0 | 0 |
+| `STAGE_2.DAT` | `s065a_d` | 6,495 | 6,495 | 0 | 0 |
+| `STAGE_2.DAT` | `s081a_d` | 6,197 | 6,197 | 0 | 0 |
+| `STAGE_2.DAT` | `s122a_d` | 6,521 | 6,521 | 0 | 0 |
+| `STAGE_2.DAT` | `s161a_d` | 7,847 | 7,847 | 0 | 0 |
+| `STAGE_2.DAT` | `s162a_d` | 7,812 | 7,812 | 0 | 0 |
+| `STAGE_2.DAT` | `s171b_d` | 6,520 | 6,520 | 0 | 0 |
+| `STAGE_2.DAT` | `s201a_d` | 6,318 | 6,318 | 0 | 0 |
+| `STAGE_2.DAT` | `secret_0` | 251 | 251 | 0 | 0 |
+| `STAGE_2.DAT` | `secret` | 5,623 | 5,623 | 0 | 0 |
+| `STAGE_2.DAT` | `select2` | 4,964 | 4,964 | 0 | 0 |
+| `STAGE_2.DAT` | `title_disc2` | 6,682 | 6,682 | 0 | 0 |
+| `STAGE_N.DAT` | `init_n` | 6,770 | 6,770 | 0 | 0 |
+| `STAGE_N.DAT` | `n001a` | 7,344 | 7,344 | 0 | 0 |
+| `STAGE_N.DAT` | `n002a` | 7,292 | 7,292 | 0 | 0 |
+| `STAGE_N.DAT` | `n003a` | 7,254 | 7,254 | 0 | 0 |
+| `STAGE_N.DAT` | `n011a` | 7,190 | 7,190 | 0 | 0 |
+| `STAGE_N.DAT` | `n012a` | 7,146 | 7,146 | 0 | 0 |
+| `STAGE_N.DAT` | `n013a` | 7,080 | 7,080 | 0 | 0 |
+| `STAGE_N.DAT` | `ntmenu2` | 11,065 | 11,065 | 0 | 0 |
+| `STAGE_N.DAT` | `ntmenu` | 17 | 17 | 0 | 0 |
+| `STAGE_N.DAT` | `r_death_n` | 6 | 6 | 0 | 0 |
+| `STAGE_N.DAT` | `r_menu_n` | 2 | 2 | 0 | 0 |
+| `STAGE_N.DAT` | `r_sna01_n` | 6 | 6 | 0 | 0 |
+| `STAGE_N.DAT` | `r_sna02_n` | 6 | 6 | 0 | 0 |
+| `STAGE_N.DAT` | `r_sna03_n` | 6 | 6 | 0 | 0 |
+| `STAGE_N.DAT` | `r_sneak_g1_n` | 6 | 6 | 0 | 0 |
+| `STAGE_N.DAT` | `r_sneak_g2_n` | 6 | 6 | 0 | 0 |
+| `STAGE_N.DAT` | `r_sneak_g3_n` | 6 | 6 | 0 | 0 |
+| `STAGE_N.DAT` | `r_sneak_k1_n` | 6 | 6 | 0 | 0 |
+| `STAGE_N.DAT` | `r_sneak_k2_n` | 6 | 6 | 0 | 0 |
+| `STAGE_N.DAT` | `r_sneak_k3_n` | 6 | 6 | 0 | 0 |
+| `STAGE_N.DAT` | `r_sneak_l1_n` | 6 | 6 | 0 | 0 |
+| `STAGE_N.DAT` | `r_sneak_l2_n` | 6 | 6 | 0 | 0 |
+| `STAGE_N.DAT` | `r_sneak_l3_n` | 6 | 6 | 0 | 0 |
+| `STAGE_N.DAT` | `r_team_gl1_n` | 6 | 6 | 0 | 0 |
+| `STAGE_N.DAT` | `r_team_gl2_n` | 6 | 6 | 0 | 0 |
+| `STAGE_N.DAT` | `r_team_kg1_n` | 6 | 6 | 0 | 0 |
+| `STAGE_N.DAT` | `r_team_kg2_n` | 6 | 6 | 0 | 0 |
+| `STAGE_N.DAT` | `r_team_kl1_n` | 6 | 6 | 0 | 0 |
+| `STAGE_N.DAT` | `r_team_kl2_n` | 6 | 6 | 0 | 0 |
 
 Refresh this index anytime without re-running radare2:
 
