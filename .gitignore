@@ -29,6 +29,8 @@
 /symbols/disc2/
 /symbols/disc2_stages/
 /symbols/disc2_net_stages/
+/symbols/disc3/
+/symbols/disc3_stages/
 
 __pycache__/
 *.pyc

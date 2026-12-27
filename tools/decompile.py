@@ -525,11 +525,17 @@ def scan_binary_progress(
         updated = dict(cache_entry)
         updated["category"] = category
         updated["clean_src_files"] = clean_src_funcs
+        total_f = updated["total_functions"]
         updated["unresolved_stubs"] = (
-            max(0, updated["total_functions"] - clean_src_funcs)
+            max(0, total_f - clean_src_funcs)
             if clean_src_funcs > 0
             else updated.get("empty_stubs", 0)
         )
+        raw_pct = round(100.0 * updated.get("decompiled_c", 0) / total_f, 2) if total_f > 0 else 0.0
+        clean_pct = round(100.0 * clean_src_funcs / total_f, 2) if total_f > 0 else 0.0
+        updated["raw_decompiled_pct"] = raw_pct
+        updated["clean_pct"] = clean_pct
+        updated["decompiled_pct"] = clean_pct if clean_src_funcs > 0 else raw_pct
         return updated
 
     if (
@@ -542,11 +548,17 @@ def scan_binary_progress(
         updated = dict(cache_entry)
         updated["category"] = category
         updated["clean_src_files"] = clean_src_funcs
+        total_f = updated["total_functions"]
         updated["unresolved_stubs"] = (
-            max(0, updated["total_functions"] - clean_src_funcs)
+            max(0, total_f - clean_src_funcs)
             if clean_src_funcs > 0
             else updated.get("empty_stubs", 0)
         )
+        raw_pct = round(100.0 * updated.get("decompiled_c", 0) / total_f, 2) if total_f > 0 else 0.0
+        clean_pct = round(100.0 * clean_src_funcs / total_f, 2) if total_f > 0 else 0.0
+        updated["raw_decompiled_pct"] = raw_pct
+        updated["clean_pct"] = clean_pct
+        updated["decompiled_pct"] = clean_pct if clean_src_funcs > 0 else raw_pct
         updated["dir_mtime"] = dir_mtime
         updated["file_count"] = file_count
         return updated
@@ -579,7 +591,8 @@ def scan_binary_progress(
     total_funcs = len(known_addrs | existing_addrs)
     remaining = max(0, total_funcs - decompiled_c - empty_stubs)
     unresolved_stubs = max(0, total_funcs - clean_src_funcs) if clean_src_funcs > 0 else empty_stubs
-    pct = round(100.0 * decompiled_c / total_funcs, 2) if total_funcs > 0 else 0.0
+    raw_pct = round(100.0 * decompiled_c / total_funcs, 2) if total_funcs > 0 else 0.0
+    clean_pct = round(100.0 * clean_src_funcs / total_funcs, 2) if total_funcs > 0 else 0.0
     return {
         "name": name,
         "category": category,
@@ -588,7 +601,9 @@ def scan_binary_progress(
         "empty_stubs": empty_stubs,
         "remaining": remaining,
         "unresolved_stubs": unresolved_stubs,
-        "decompiled_pct": pct,
+        "raw_decompiled_pct": raw_pct,
+        "clean_pct": clean_pct,
+        "decompiled_pct": clean_pct if clean_src_funcs > 0 else raw_pct,
         "clean_src_files": clean_src_funcs,
         "out_dir": out_dir.as_posix(),
         "dir_mtime": dir_mtime,
@@ -657,7 +672,9 @@ def write_progress_index(recomp_root: Path = DEFAULT_RECOMP_ROOT, use_cache: boo
     tot_rem = sum(e["remaining"] for e in entries)
     tot_clean = sum(e["clean_src_files"] for e in entries)
     tot_unres = sum(e.get("unresolved_stubs", e["empty_stubs"]) for e in entries)
-    tot_pct = round(100.0 * tot_dec / tot_funcs, 2) if tot_funcs > 0 else 0.0
+    tot_raw_pct = round(100.0 * tot_dec / tot_funcs, 2) if tot_funcs > 0 else 0.0
+    tot_clean_pct = round(100.0 * tot_clean / tot_funcs, 2) if tot_funcs > 0 else 0.0
+    tot_pct = tot_clean_pct if tot_clean > 0 else tot_raw_pct
     updated_at = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
 
     payload = {
@@ -670,6 +687,8 @@ def write_progress_index(recomp_root: Path = DEFAULT_RECOMP_ROOT, use_cache: boo
             "empty_stubs": tot_empty,
             "remaining": tot_rem,
             "unresolved_stubs": tot_unres,
+            "raw_decompiled_pct": tot_raw_pct,
+            "clean_pct": tot_clean_pct,
             "decompiled_pct": tot_pct,
             "clean_src_files": tot_clean,
         },
@@ -723,14 +742,37 @@ def write_progress_index(recomp_root: Path = DEFAULT_RECOMP_ROOT, use_cache: boo
     d2_stn_st, d2_stn_prog, d2_stn_rows = _summarize_prefix(
         Path("symbols/disc2_net_stages"), d2_stagen_cnt, "Extracted", "Queued for decompilation"
     )
+
+    d3_stage3_cnt = 4
+    d3_header_note = ""
+    d3_manifest = Path("symbols/disc3_manifest.json")
+    if d3_manifest.exists():
+        try:
+            d3 = json.loads(d3_manifest.read_text(encoding="utf-8"))
+            d3_stage3_cnt = len(d3.get("stage_3", {}).get("extracted", [])) or 4
+            sm = d3.get("sles_820_50_main", {})
+            if sm.get("diff_bytes_vs_disc1") == 2 and sm.get("code_identical_from_0x100008"):
+                d3_header_note = " (code identical to Disc 1; 2-byte header timestamp diff)"
+        except Exception:
+            pass
+    d3_main_st, d3_main_prog, d3_main_rows = _summarize_prefix(
+        Path("symbols/disc3"), 1, "Pending", "Not yet extracted"
+    )
+    if d3_header_note and d3_main_rows:
+        d3_main_prog = d3_main_prog + d3_header_note
+    d3_st3_st, d3_st3_prog, d3_st3_rows = _summarize_prefix(
+        Path("symbols/disc3_stages"), d3_stage3_cnt, "Pending", "`init`, `disc3menu`, `r_menu_3`, `select3`"
+    )
+
     main_ent = next((e for e in entries if e["name"] == "main"), None)
     main_clean = main_ent["clean_src_files"] if main_ent else 0
     main_total = main_ent["total_functions"] if main_ent else 2039
+    main_unres = main_ent.get("unresolved_stubs", 0) if main_ent else 0
+    main_pct = round(100.0 * main_clean / main_total, 2) if main_total > 0 else 0.0
     st_clean = tot_clean - main_clean
     st_total = tot_funcs - main_total
-    st_unres = tot_unres - (main_ent.get("unresolved_stubs", 0) if main_ent else 0)
+    st_unres = tot_unres - main_unres
     st_pct = round(100.0 * st_clean / st_total, 2) if st_total > 0 else 0.0
-    tot_clean_pct = round(100.0 * tot_clean / tot_funcs, 2) if tot_funcs > 0 else 0.0
 
     d1_extra_rows = []
     d1_extra_dir = Path("symbols/disc1_extra")
@@ -771,7 +813,7 @@ def write_progress_index(recomp_root: Path = DEFAULT_RECOMP_ROOT, use_cache: boo
         "",
         "| Disc | Serial & Title | Component | Status | Progress |",
         "|------|----------------|-----------|--------|----------|",
-        f"| **Disc 1** | `SLES_820.42` (Subsistence) | `main_00100000.elf` (Resident Engine) | Complete | **{main_clean:,} / {main_total:,}** clean `src/` (100.00%, 0 unresolved) |",
+        f"| **Disc 1** | `SLES_820.42` (Subsistence) | `main_00100000.elf` (Resident Engine) | {'Complete' if main_unres == 0 else 'In progress'} | **{main_clean:,} / {main_total:,}** clean `src/` ({main_pct:.2f}%, {main_unres:,} unresolved) |",
         f"| **Disc 1** | `SLES_820.42` (Subsistence) | `MGS/STAGE.DAT` (150 overlays + 1 `net` stub) | {'Complete' if st_unres == 0 else 'In progress'} | **{st_clean:,} / {st_total:,}** clean `src/` ({st_pct:.2f}%, {st_unres:,} unresolved) |",
         *d1_extra_rows,
         "| **Disc 1** | `SLES_820.42` (Subsistence) | `ABC/STAGE.DAT` (`init`, `mgs00`) | Data/Alt Format | 12-byte table format (no type-1 overlay) |",
@@ -779,15 +821,15 @@ def write_progress_index(recomp_root: Path = DEFAULT_RECOMP_ROOT, use_cache: boo
         f"| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/STAGE_2.DAT` ({d2_stage2_cnt} overlays) | {d2_st2_st} | {d2_st2_prog} |",
         f"| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/NET/MGS3_N.ELF` (MGO Engine) | {d2_mgo_st} | {d2_mgo_prog} |",
         f"| **Disc 2** | `SLES_820.43` (Persistence) | `MGS/NET/STAGE_N.DAT` ({d2_stagen_cnt} overlays) | {d2_stn_st} | {d2_stn_prog} |",
-        "| **Disc 3** | `SLES_820.50` (Existence) | `SLES_820.50` (Distinct Launcher ELF) | Pending | Not yet extracted |",
-        "| **Disc 3** | `SLES_820.50` (Existence) | `MGS/STAGE_3.DAT` (4 menu stages) | Pending | `init`, `disc3menu`, `r_menu_3`, `select3` |",
+        f"| **Disc 3** | `SLES_820.50` (Existence) | `SLES_820.50` (Launcher ELF) | {d3_main_st} | {d3_main_prog} |",
+        f"| **Disc 3** | `SLES_820.50` (Existence) | `MGS/STAGE_3.DAT` ({d3_stage3_cnt} menu stages) | {d3_st3_st} | {d3_st3_prog} |",
         "",
         f"Disc 1 overall clean `src/`: **{tot_clean:,} / {tot_funcs:,} ({tot_clean_pct:.2f}%)** — **{tot_unres:,}** unresolved stubs remaining.",
         "",
         "## Disc 1 Category Summary",
         "",
-        "| Category | Binaries | Total Functions | Decompiled C | Empty Stubs | Remaining | Decompiled % | Clean `src/` | Unresolved |",
-        "|----------|---------:|----------------:|-------------:|------------:|----------:|-------------:|-------------:|-----------:|",
+        "| Category | Binaries | Total Functions | Raw Ghidra C | Raw Stubs | Remaining | Clean `src/` | Unresolved | Complete % |",
+        "|----------|---------:|----------------:|-------------:|----------:|----------:|-------------:|-----------:|-----------:|",
     ]
     for category, names in groups:
         sub = [e for e in entries if e["category"] == category]
@@ -797,13 +839,13 @@ def write_progress_index(recomp_root: Path = DEFAULT_RECOMP_ROOT, use_cache: boo
         sr = sum(e["remaining"] for e in sub)
         sc = sum(e["clean_src_files"] for e in sub)
         su = sum(e.get("unresolved_stubs", e["empty_stubs"]) for e in sub)
-        sp = round(100.0 * sd / sf, 2) if sf > 0 else 0.0
+        sp = round(100.0 * sc / sf, 2) if sf > 0 else 0.0
         md_lines.append(
-            f"| {category} | {len(sub)} | {sf:,} | {sd:,} | {se:,} | {sr:,} | **{sp:.2f}%** | {sc:,} | {su:,} |"
+            f"| {category} | {len(sub)} | {sf:,} | {sd:,} | {se:,} | {sr:,} | {sc:,} | {su:,} | **{sp:.2f}%** |"
         )
     md_lines.append(
         f"| **TOTAL** | **{len(entries)}** | **{tot_funcs:,}** | **{tot_dec:,}** | **{tot_empty:,}** | "
-        f"**{tot_rem:,}** | **{tot_pct:.2f}%** | **{tot_clean:,}** | **{tot_unres:,}** |"
+        f"**{tot_rem:,}** | **{tot_clean:,}** | **{tot_unres:,}** | **{tot_clean_pct:.2f}%** |"
     )
 
     md_lines.extend(
@@ -811,17 +853,18 @@ def write_progress_index(recomp_root: Path = DEFAULT_RECOMP_ROOT, use_cache: boo
             "",
             "## Milestone 1 Detail (Title through Start of Operation Snake Eater)",
             "",
-            "| Category | Binary | Total Functions | Decompiled C | Empty Stubs | Remaining | Decompiled % | Clean `src/` | Unresolved |",
-            "|----------|--------|----------------:|-------------:|------------:|----------:|-------------:|-------------:|-----------:|",
+            "| Category | Binary | Total Functions | Raw Ghidra C | Raw Stubs | Remaining | Clean `src/` | Unresolved | Complete % |",
+            "|----------|--------|----------------:|-------------:|----------:|----------:|-------------:|-----------:|-----------:|",
         ]
     )
     for e in entries:
         if e["category"].startswith("Phase 2"):
             continue
+        pct_str = f"**{e.get('clean_pct', e['decompiled_pct']):.2f}%**" if e["total_functions"] > 0 else "**—**"
         md_lines.append(
             f"| {e['category']} | `{e['name']}` | {e['total_functions']:,} | {e['decompiled_c']:,} | "
-            f"{e['empty_stubs']:,} | {e['remaining']:,} | **{e['decompiled_pct']:.2f}%** | "
-            f"{e['clean_src_files']:,} | {e.get('unresolved_stubs', e['empty_stubs']):,} |"
+            f"{e['empty_stubs']:,} | {e['remaining']:,} | {e['clean_src_files']:,} | "
+            f"{e.get('unresolved_stubs', e['empty_stubs']):,} | {pct_str} |"
         )
 
     p2_entries = [e for e in entries if e["category"].startswith("Phase 2")]
@@ -832,15 +875,16 @@ def write_progress_index(recomp_root: Path = DEFAULT_RECOMP_ROOT, use_cache: boo
                 "",
                 f"## Phase 2 Detail ({p2_done}/{len(p2_entries)} complete)",
                 "",
-                "| Binary | Total Functions | Decompiled C | Empty Stubs | Remaining | Decompiled % | Clean `src/` | Unresolved |",
-                "|--------|----------------:|-------------:|------------:|----------:|-------------:|-------------:|-----------:|",
+                "| Binary | Total Functions | Raw Ghidra C | Raw Stubs | Remaining | Clean `src/` | Unresolved | Complete % |",
+                "|--------|----------------:|-------------:|----------:|----------:|-------------:|-----------:|-----------:|",
             ]
         )
         for e in p2_entries:
+            pct_str = f"**{e.get('clean_pct', e['decompiled_pct']):.2f}%**" if e["total_functions"] > 0 else "**—**"
             md_lines.append(
                 f"| `{e['name']}` | {e['total_functions']:,} | {e['decompiled_c']:,} | "
-                f"{e['empty_stubs']:,} | {e['remaining']:,} | **{e['decompiled_pct']:.2f}%** | "
-                f"{e['clean_src_files']:,} | {e.get('unresolved_stubs', e['empty_stubs']):,} |"
+                f"{e['empty_stubs']:,} | {e['remaining']:,} | {e['clean_src_files']:,} | "
+                f"{e.get('unresolved_stubs', e['empty_stubs']):,} | {pct_str} |"
             )
 
     if d2_mgo_rows or d2_st2_rows or d2_stn_rows:
@@ -849,8 +893,8 @@ def write_progress_index(recomp_root: Path = DEFAULT_RECOMP_ROOT, use_cache: boo
                 "",
                 "## Disc 2 Detail",
                 "",
-                "| Category | Binary | Total Functions | Clean `src/` | Unresolved | Dups |",
-                "|----------|--------|----------------:|-------------:|-----------:|-----:|",
+                "| Category | Binary | Total Functions | Clean `src/` | Unresolved | Dups | Complete % |",
+                "|----------|--------|----------------:|-------------:|-----------:|-----:|-----------:|",
             ]
         )
         for cat, rows in (
@@ -859,9 +903,31 @@ def write_progress_index(recomp_root: Path = DEFAULT_RECOMP_ROOT, use_cache: boo
             ("`STAGE_N.DAT`", d2_stn_rows),
         ):
             for r in rows:
+                rp = round(100.0 * r["clean_src_files"] / r["total_functions"], 2) if r["total_functions"] > 0 else 0.0
                 md_lines.append(
                     f"| {cat} | `{r['name']}` | {r['total_functions']:,} | "
-                    f"{r['clean_src_files']:,} | {r['unresolved_stubs']:,} | {r.get('dups', 0):,} |"
+                    f"{r['clean_src_files']:,} | {r['unresolved_stubs']:,} | {r.get('dups', 0):,} | **{rp:.2f}%** |"
+                )
+
+    if d3_main_rows or d3_st3_rows:
+        md_lines.extend(
+            [
+                "",
+                "## Disc 3 Detail",
+                "",
+                "| Category | Binary | Total Functions | Clean `src/` | Unresolved | Dups | Complete % |",
+                "|----------|--------|----------------:|-------------:|-----------:|-----:|-----------:|",
+            ]
+        )
+        for cat, rows in (
+            ("Launcher Engine (`SLES_820.50`)", d3_main_rows),
+            ("`STAGE_3.DAT`", d3_st3_rows),
+        ):
+            for r in rows:
+                rp = round(100.0 * r["clean_src_files"] / r["total_functions"], 2) if r["total_functions"] > 0 else 0.0
+                md_lines.append(
+                    f"| {cat} | `{r['name']}` | {r['total_functions']:,} | "
+                    f"{r['clean_src_files']:,} | {r['unresolved_stubs']:,} | {r.get('dups', 0):,} | **{rp:.2f}%** |"
                 )
 
     md_lines.extend(
@@ -876,7 +942,11 @@ def write_progress_index(recomp_root: Path = DEFAULT_RECOMP_ROOT, use_cache: boo
         ]
     )
     Path("PROGRESS.md").write_text("\n".join(md_lines), encoding="utf-8")
-    log(f"Updated PROGRESS.md & decompiled/progress.json: {tot_dec:,}/{tot_funcs:,} ({tot_pct:.2f}%)")
+    log(
+        f"Updated PROGRESS.md & decompiled/progress.json: "
+        f"{tot_clean:,}/{tot_funcs:,} clean src/ ({tot_clean_pct:.2f}%), "
+        f"raw Ghidra {tot_dec:,}/{tot_funcs:,} ({tot_raw_pct:.2f}%)"
+    )
     return payload
 
 

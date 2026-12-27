@@ -1,0 +1,52 @@
+{
+  "disc3_iso": "<DISC3_ISO>",
+  "sles_820_50": {
+    "size": 356556,
+    "sha256_16": "d37fabdf81d6ce54",
+    "path": "orig/disc3/SLES_820.50"
+  },
+  "sles_820_50_main": {
+    "name": "sles_820_50_main",
+    "base_vaddr": "0x00100000",
+    "entry_vaddr": "0x00100008",
+    "bin_bytes": 1084340,
+    "elf_bytes": 1088712,
+    "sha256_16": "86db4bd0b56b838b",
+    "elf_path": "orig/disc3/sles_820_50_main.elf",
+    "diff_bytes_vs_disc1": 2,
+    "code_identical_from_0x100008": true
+  },
+  "stage_3": {
+    "extracted": [
+      {
+        "name": "init",
+        "bin_bytes": 2121728,
+        "elf_bytes": 2125964,
+        "sha256_16": "9aea1ab2ec3b872c",
+        "elf_path": "orig/disc3/stages/init.elf"
+      },
+      {
+        "name": "disc3menu",
+        "bin_bytes": 282624,
+        "elf_bytes": 286860,
+        "sha256_16": "80a013c5221bafff",
+        "elf_path": "orig/disc3/stages/disc3menu.elf"
+      },
+      {
+        "name": "r_menu_3",
+        "bin_bytes": 4096,
+        "elf_bytes": 8332,
+        "sha256_16": "82564aac0c3af59b",
+        "elf_path": "orig/disc3/stages/r_menu_3.elf"
+      },
+      {
+        "name": "select3",
+        "bin_bytes": 4096,
+        "elf_bytes": 8332,
+        "sha256_16": "fcad9215c3372c34",
+        "elf_path": "orig/disc3/stages/select3.elf"
+      }
+    ],
+    "skipped": []
+  }
+}
