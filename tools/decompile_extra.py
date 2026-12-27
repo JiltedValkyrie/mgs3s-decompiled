@@ -77,6 +77,7 @@ def run_pipeline(elf_path: Path, name: str, out_prefix: str, workers: int, chunk
     )
 
     print(f"[{name}] Stage 2: clean into src/{out_prefix}/{name}/auto/ ...", flush=True)
+    target_addrs = {a for a, _ in targets}
     grouped: dict[str, list[tuple[int, str]]] = defaultdict(list)
     catalog: list[dict] = []
     clean_cnt = empty_cnt = halt_cnt = 0
@@ -85,6 +86,8 @@ def run_pipeline(elf_path: Path, name: str, out_prefix: str, workers: int, chunk
         if not m:
             continue
         addr = int(m.group(1), 16)
+        if addr not in target_addrs:
+            continue
         raw = p.read_text(encoding="utf-8", errors="replace")
         nm = NAME_HDR_RE.search(raw[:400])
         fname = nm.group(1) if nm else p.stem

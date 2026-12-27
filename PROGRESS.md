@@ -1,6 +1,6 @@
 # MGS3: Subsistence (`SLES_820.42` / `.43` / `.50`) Decompilation Progress
 
-Last updated: `2026-12-27 19:22:12 UTC`  
+Last updated: `2026-12-27 20:34:32 UTC`  
 Disc 1 scope: **152 core binaries** (`main` + 151 stages from `MGS/STAGE.DAT`) + extra Disc 1 ELFs.
 
 ## Progress by Disc
@@ -11,7 +11,7 @@ Disc 1 scope: **152 core binaries** (`main` + 151 stages from `MGS/STAGE.DAT`) +
 | **Disc 1** | `SLES_820.42` (Subsistence) | `MGS/STAGE.DAT` (150 overlays + 1 `net` stub) | Complete | **1,010,194 / 1,010,194** clean `src/` (100.00%, 0 unresolved) |
 | **Disc 1** | `SLES_820.42` (Subsistence) | `ABC/ABC.DAT (Guy Savage)` | Complete | **1,924 / 1,924** clean `src/` (100.00%, 0 unresolved) |
 | **Disc 1** | `SLES_820.42` (Subsistence) | `NETDOWN.ELF (Download Utility)` | Complete | **1,578 / 1,578** clean `src/` (100.00%, 0 unresolved) |
-| **Disc 1** | `SLES_820.42` (Subsistence) | `NTCNF/MAIN.ELF (Network Config)` | In progress | **3,029 / 3,120** clean `src/` (97.08%, 91 unresolved) |
+| **Disc 1** | `SLES_820.42` (Subsistence) | `NTCNF/MAIN.ELF (Network Config)` | Complete | **3,035 / 3,035** clean `src/` (100.00%, 0 unresolved) |
 | **Disc 1** | `SLES_820.42` (Subsistence) | `ABC/STAGE.DAT` (`init`, `mgs00`) | Data/Alt Format | 12-byte table format (no type-1 overlay) |
 | **Disc 2** | `SLES_820.43` (Persistence) | `SLES_820.43` (Launcher ELF) | Complete | Byte-identical to Disc 1 `SLES_820.42` (100.00%) |
 | **Disc 2** | `SLES_820.43` (Persistence) | `MGS/STAGE_2.DAT` (32 overlays) | Complete | **173,925 / 173,925** clean `src/` (100.00%, 0 unresolved) |

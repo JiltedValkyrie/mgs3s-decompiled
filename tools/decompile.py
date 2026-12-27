@@ -409,59 +409,73 @@ def discover_mips_functions(elf_path: Path, cache_path: Path | None = None) -> l
     raw = elf_path.read_bytes()
     if raw[:4] != b"\x7fELF":
         return []
+    e_entry = struct.unpack_from("<I", raw, 24)[0]
     e_phoff, e_shoff, _, _, e_phentsize, e_phnum, e_shentsize, e_shnum, e_shstrndx = struct.unpack_from(
         "<II IHHHHHH", raw, 28
     )
 
-    base_vaddr = 0
-    img_off = 0
-    img_sz = 0
-    for i in range(e_phnum):
-        p_type, p_offset, p_vaddr, _, p_filesz = struct.unpack_from("<IIIII", raw, e_phoff + i * e_phentsize)
-        if p_type == 1:  # PT_LOAD
-            base_vaddr, img_off, img_sz = p_vaddr, p_offset, p_filesz
-            break
-    if img_sz == 0:
-        return []
-    end_vaddr = base_vaddr + img_sz
-
-    # Read .symtab / .strtab symbols
-    sym_names: dict[int, str] = {}
+    shdrs: list[tuple[int, ...]] = []
+    exec_ranges: list[tuple[int, int, int]] = []
     if e_shoff > 0 and e_shnum > 0:
         shdrs = [
             struct.unpack_from("<10I", raw, e_shoff + i * e_shentsize)
             for i in range(e_shnum)
         ]
-        for sh in shdrs:
-            if sh[1] == 2:  # SHT_SYMTAB
-                sym_off, sym_sz, str_idx, entsize = sh[4], sh[5], sh[6], sh[9] or 16
-                str_off = shdrs[str_idx][4]
-                for off in range(sym_off, sym_off + sym_sz, entsize):
-                    st_name, st_value = struct.unpack_from("<II", raw, off)
-                    if base_vaddr <= st_value < end_vaddr and st_name > 0:
-                        end = raw.find(b"\x00", str_off + st_name)
-                        name = raw[str_off + st_name : end].decode("ascii", "replace")
-                        if name and st_value % 4 == 0:
-                            sym_names.setdefault(st_value, name)
+        exec_ranges = [
+            (sh[3], sh[4], sh[5])
+            for sh in shdrs
+            if (sh[2] & 0x4) and sh[5] > 0  # SHF_EXECINSTR
+        ]
+
+    if not exec_ranges:
+        for i in range(e_phnum):
+            p_type, p_offset, p_vaddr, _, p_filesz = struct.unpack_from("<IIIII", raw, e_phoff + i * e_phentsize)
+            if p_type == 1 and p_filesz > 0:  # PT_LOAD
+                exec_ranges = [(p_vaddr, p_offset, p_filesz)]
+                break
+    if not exec_ranges:
+        return []
+
+    def in_exec(va: int) -> bool:
+        return any(base <= va < base + sz for base, _, sz in exec_ranges)
+
+    # Read .symtab / .strtab symbols
+    sym_names: dict[int, str] = {}
+    for sh in shdrs:
+        if sh[1] == 2:  # SHT_SYMTAB
+            sym_off, sym_sz, str_idx, entsize = sh[4], sh[5], sh[6], sh[9] or 16
+            str_off = shdrs[str_idx][4]
+            for off in range(sym_off, sym_off + sym_sz, entsize):
+                st_name, st_value = struct.unpack_from("<II", raw, off)
+                if in_exec(st_value) and st_name > 0:
+                    end = raw.find(b"\x00", str_off + st_name)
+                    name = raw[str_off + st_name : end].decode("ascii", "replace")
+                    if name and st_value % 4 == 0:
+                        sym_names.setdefault(st_value, name)
 
     discovered: set[int] = set(sym_names.keys())
-    img = raw[img_off : img_off + img_sz]
-    n_words = len(img) // 4
-    prev_jr_ra = -100
-    for idx in range(n_words):
-        w = struct.unpack_from("<I", img, idx * 4)[0]
-        va = base_vaddr + idx * 4
-        op = w >> 26
-        if op == 3:  # jal
-            tgt = (va & 0xF0000000) | ((w & 0x03FFFFFF) << 2)
-            if base_vaddr <= tgt < end_vaddr and (tgt % 4 == 0):
-                discovered.add(tgt)
-        elif w == 0x03E00008:  # jr $ra
-            prev_jr_ra = idx
-        elif (w >> 16) == 0x27BD and (w & 0x8000) != 0:  # addiu $sp, $sp, -N
-            # Count prologue if within 4 words of a previous jr $ra (skipping delay slot / nop padding)
-            if 2 <= (idx - prev_jr_ra) <= 5:
-                discovered.add(va)
+    if in_exec(e_entry) and (e_entry % 4 == 0):
+        discovered.add(e_entry)
+        sym_names.setdefault(e_entry, "_start")
+
+    for base_vaddr, img_off, img_sz in exec_ranges:
+        img = raw[img_off : img_off + img_sz]
+        n_words = len(img) // 4
+        prev_jr_ra = -100
+        for idx in range(n_words):
+            w = struct.unpack_from("<I", img, idx * 4)[0]
+            va = base_vaddr + idx * 4
+            op = w >> 26
+            if op == 3:  # jal
+                tgt = (va & 0xF0000000) | ((w & 0x03FFFFFF) << 2)
+                if in_exec(tgt) and (tgt % 4 == 0):
+                    discovered.add(tgt)
+            elif w == 0x03E00008:  # jr $ra
+                prev_jr_ra = idx
+            elif (w >> 16) == 0x27BD and (w & 0x8000) != 0:  # addiu $sp, $sp, -N
+                # Count prologue if within 4 words of a previous jr $ra (skipping delay slot / nop padding)
+                if 2 <= (idx - prev_jr_ra) <= 5:
+                    discovered.add(va)
 
     result = [(addr, sym_names.get(addr, f"sub_{addr:08X}")) for addr in sorted(discovered)]
     if cache_path is not None:
