@@ -183,3 +183,64 @@ three-word records, followed by zeros:
 The sender and full dispatch path for identifier `0x00750010` remain open.
 These field writes and table values do not by themselves establish a menu
 action or permit a gameplay name for the tested bit.
+
+## Session initializer callers in `ntmenu2`
+
+The payload of
+[`orig/disc2/net_stages/ntmenu2.elf`](../../orig/disc2/net_stages/ntmenu2.elf)
+starts at file offset `0x1000`, has length `0x367800`, and has MD5
+`3e28ae53a27c7ecd2908474846f6cddc`. Like `n001a`, its blob header specifies
+`0x002DC000`, while the ELF wrapper maps it at `0x00266C00`. Addresses below
+use the blob mapping.
+
+Two direct calls to resident initializer `0x00173A38` occur in this payload:
+
+| Blob address | ELF file offset | `a0` | `a1` | `a2` | `a3` |
+| --- | --- | --- | --- | --- | --- |
+| `0x00360A50` | `0x85A50` | 0 | -1 | 0 | 3 or 7 |
+| `0x0036E958` | `0x93958` | 0 | caller actor field `0x48` | caller actor field `0x44` | 2 |
+
+For the first call, `0x00360A14` initializes `s0` to 3. The signed byte read
+from caller actor offset `0xF7` selects 7 instead when nonzero, using `movn`
+at `0x00360A48`. The call's delay slot at `0x00360A54` copies `s0` to `a3`;
+it does not pass zero. The second call's delay slot explicitly sets `a3 = 2`.
+
+The resident initializer preserves incoming `a3` and stores it at actor-root
+offset `0x66C` at `0x00173AA4`. The root is `0x0028CEA0`, so this is the word
+at `0x0028D50C` tested by `0x00174850`. The first observed call therefore
+supplies bit 0 set; the second supplies it clear. This does not assign a
+gameplay name to that bit.
+
+Immediately after the first initializer call, `0x00360A6C` calls resident
+member constructor `0x00174270` with `a0 = 0`, `a1 = sp + 0x44`, `a2 = 0`,
+`a3 = 3`, `t0 = sp + 0x10`, and `t1 = 0`. The caller zeroes the word at
+`sp + 0x44` at `0x00360A20`. The member constructor stores its incoming `a3`
+to record offset `0x08` at `0x0017439C`. Thus successful creation through
+this call supplies member id 0 with flag word 3, whose bit 0 is set. The
+activation path into this caller and the subsequent transition into `n001a`
+remain open; the existence of this producer alone does not establish a full
+startup path.
+
+## Player model word selection
+
+In `n001a`, helper `0x0040BC38` reads option `-m`. If absent it clears actor
+byte `0xB62`; if present it stores the low byte of the parsed value there.
+At `0x0040BC74` it calls `0x004103F8`, which uses that unsigned byte as an
+index into the word table at `0x002F2C20`. Its first nine words are:
+
+| Index | Word |
+| --- | --- |
+| 0 | `0x00994F35` |
+| 1 | `0x009940A8` |
+| 2 | `0x00997058` |
+| 3 | `0x00BF3331` |
+| 4 | `0x00A2330A` |
+| 5 | `0x00393320` |
+| 6 | `0x007D332C` |
+| 7 | `0x007D78C7` |
+| 8 | `0x00953331` |
+
+At `0x0040BCA8` the caller invokes `0x0046A050` with `actor + 0x200`, the
+selected word, and `0x10`. These instruction and table facts establish the
+selection chain; they do not by themselves establish decoded asset identity
+or the visible player result.
