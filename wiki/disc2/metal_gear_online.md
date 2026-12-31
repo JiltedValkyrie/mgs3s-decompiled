@@ -232,8 +232,32 @@ In sender state 0, the update tests masks `0x02`, `0x04`, and `0x10` before
 `0x003CE8D4` reaches `0x003CF160(5)` via `0x003CE8F0`. Helper `0x003CF160`
 stores 5 in sender halfword `0xEC`, establishing entry to the state that later
 sends `0x00750010`. The `0x20` bit must subsequently clear for that response
-to be emitted, as described above; the complete interaction that clears it
-and chooses the response payload remains open.
+to be emitted, as described above.
+
+### Response payload and clearing mask `0x20`
+
+Function `0x003D2B10` indexes table `0x0055D3EC` using the sender state. State
+5 selects `0x003D2C78`, which sets its controller's halfword `0x326` to 3
+and clears halfword `0x328`. The controller dispatcher at `0x003DA4A0`
+indexes table `0x0055D954` by field `0x326`; entry 3 reaches the call of
+`0x003D38F0` at `0x003DA534`.
+
+That handler uses controller field `0x328` as a substate. Substate 0 initializes
+it to 1 and clears selection halfword `0x32A`. In substate 1, helpers
+`0x003D08F8` and `0x003D0970` control decrement and increment with wraparound
+over values 0 through 3. A nonzero result from
+`u32(0x002C77BC) & 0x2008` accepts the current selection. The handler copies
+its low byte to sender field `0xF4`, preserving values 0, 1, and 2 and mapping
+3 to `0xFE`, then sets controller substate `0x328` to 2. No button names are
+assigned to the helper results or mask here.
+
+In substate 2, the handler waits for
+`0x0048BC98(controller field 0x48, 0x000E863D)` to return zero, clears
+controller field `0x326`, and checks the sender state. If the sender state
+is not 2, it tail-calls `0x003CF1D8(0x20)` at `0x003D3AE0`, clearing that
+mask in sender halfword `0xEE`. For the state-5 path, this satisfies the
+`0x20`-clear condition for emitting `0x00750010`. The additional `0x02`-clear
+condition still applies. The visible controls and presentation remain open.
 
 ## Session initializer callers in `ntmenu2`
 
@@ -278,7 +302,9 @@ path. At `0x00174448` it loads the new record's flag word, masks bit 1 with
 Otherwise `0x0017445C` stores the new id as a byte at root offset `0x88`,
 which is `0x0028CF28`. The call with id 0 and flag word 3 therefore sets the
 current member id to 0 when allocation succeeds. This proves the assignment,
-not the still-open activation and stage-transition path.
+not the still-open activation and stage-transition path. The separate bit-0
+branch, tested at `0x0017441C`, also stores the new id at root offset `0x89`
+(`0x0028CF29`) at `0x00174444`. Its field meaning is not assigned here.
 
 ## Player model word selection
 
