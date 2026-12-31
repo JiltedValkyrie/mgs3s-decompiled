@@ -216,7 +216,24 @@ propagation continues, this identifier reaches the linked `NewSuperPlayer` table
 `0x400` bit and field `0x74`.
 
 The sender's state and field tests are established here; their visible
-interaction and the full transition into sender state 5 remain open.
+interaction remains open.
+
+### Request and entry into sender state 5
+
+The `NewSuperPlayer` state-3 path sends identifier `0x0075000F` with payload
+zero at `0x003F6E9C`, using the sender handle returned by `0x003CF108`.
+The sender's wildcard handler is `0x003CE2C8`, listed in its table at
+`0x002F2480`. Its `0x0075000F` case at `0x003CE3B8` branches to the call of
+`0x003CF1B8` with mask `0x20`. That helper ORs the mask into sender halfword
+`0xEE`.
+
+In sender state 0, the update tests masks `0x02`, `0x04`, and `0x10` before
+`0x20`. When the first three are clear and `0x20` is set, the branch at
+`0x003CE8D4` reaches `0x003CF160(5)` via `0x003CE8F0`. Helper `0x003CF160`
+stores 5 in sender halfword `0xEC`, establishing entry to the state that later
+sends `0x00750010`. The `0x20` bit must subsequently clear for that response
+to be emitted, as described above; the complete interaction that clears it
+and chooses the response payload remains open.
 
 ## Session initializer callers in `ntmenu2`
 
