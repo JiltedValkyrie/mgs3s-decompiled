@@ -386,6 +386,23 @@ resident session and member constructors. These instruction-level transitions
 connect the property producer to the later callback path, without proving
 the initial actor-array contents or preservation across stage loading.
 
+### Later selection-index writer in `n001a`
+
+The `n001a` path at `0x003F55C4` reads the current session byte at offset
+`0x36`. The unsigned comparison at `0x003F55C8` checks that it is less than
+15. If so, `0x003F55DC` reads the next pair's first byte at session offset
+`0x04 + 2 * current_index`. When that byte is nonzero, the call at
+`0x003F5608` writes `current_index + 1` to property `0x36` with length 1.
+If the index check or next-pair test fails, the branch through `0x003F5654`
+uses the same write path with value zero.
+
+The scalar wrapper `0x003F7E90` places its value on the stack and passes its
+address to resident setter `0x00179310`. This known increment-or-reset path
+keeps the selection within 0 through 15 when entered with a valid index.
+A separate call at `0x003F4904` republishes the current byte unchanged.
+This is not a complete catalog of property writers or proof of validity
+after every possible update.
+
 ## Player model word selection
 
 In `n001a`, helper `0x0040BC38` reads option `-m`. If absent it clears actor
