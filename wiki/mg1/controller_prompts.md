@@ -45,3 +45,30 @@ SH4 gate: output148B, unchanged prefix/suffix, neighboring rows16/18 unchanged,
 small-buffer rejection without output mutation, and raw-payload alias rejection.
 No dialogue event is injected or forced into gameplay for this check. The full
 original radio message's natural gameplay render remains unproved.
+
+## Primary bitmap instruction guide
+
+Child76/record1 begins at payload0x222C12, length651266B. Native2D1830
+state7 resolves2C4E30(4DEDB8,1) and sets285638;3F4F90 copies its first
+651264 RGB bytes into the512x424 composed plane. The final two bytes are
+trailing data, not a prefix. A direct decoded view proves the original image
+contains a PlayStation controller diagram and these instructions:
+
+| Native image label | Native function text | Current MG1 port status |
+|---|---|---|
+| L2 | Open Equipment Select | Physical MG1 equipment-window mapping unimplemented |
+| R2 | Open Weapon Select | Physical MG1 weapon-window mapping unimplemented |
+| Square | Use equipped weapon | Physical MG1 fire mapping unimplemented |
+| Circle | Throw punch | Saved CA_GRAB/CQC, defaultB |
+| Directional button/left analog | Move player | Saved directional/axis path implemented |
+| SELECT | Enter Radio Mode | Manual MG1 radio mapping unimplemented |
+| START | Pause/open menu | Saved CA_PAUSE, defaultStart |
+| Cross | Return | Saved menu/radio CA_GRAB, defaultB |
+
+This is separate from the Boss Survival result background in child76/record0.
+The current port has not implemented Instructions state7 and does not expose
+this PlayStation guide. Original asset and wording remain intact in the source
+reference. A final Dreamcast instruction page must follow the actual saved
+bindings after fire/equipment/radio paths exist; no provisional guide or guessed
+physical labels are substituted. Decoded evidence artifact:
+`mg1-native-instructions-child76-record1.png` (512x424, actual source pixels).

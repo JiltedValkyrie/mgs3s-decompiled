@@ -8,6 +8,6 @@ not expose a definitive initialized flag, so initialization is not claimed.
 There is no evidence that missing access to the main public repository caused it.
 
 No wiki initialization, commit, push or external write has been attempted. The
-Markdown catalog pages and index are prepared locally under `docs/retro_reference/mg1`.
+Markdown catalog pages and index are prepared locally under `wiki/mg1`.
 Publication requires approved human Git author/committer checks and outgoing text
 review; no assistant identity or co-author trailer is permitted.

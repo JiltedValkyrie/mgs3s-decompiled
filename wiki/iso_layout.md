@@ -17,7 +17,7 @@ filename scan alone exhaustively identifies every archived resource.
 
 The extracted Disc 2 `secret.elf` contains `SECRET THEATER` at file offset
 `0x2245F8`, `NewSecretTheaterScreen` at `0x229980`; `secret_0.elf` contains
-`NewMpegPssMovieStrProg`. [PROGRESS.md](../../PROGRESS.md) maps both to STAGE_2.
+`NewMpegPssMovieStrProg`. [PROGRESS.md](../PROGRESS.md) maps both to STAGE_2.
 Disc 3 shared menu/init ELF strings also contain SECRET THEATER; such string
 presence alone is not used to assign a content category.
 

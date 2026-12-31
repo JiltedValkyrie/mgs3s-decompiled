@@ -1,7 +1,8 @@
 # MG1 challenge mode0x16 implementation dependency matrix
 
-Status: source trace; runtime challenge mode is not implemented. Ordinary pickup
-must not be used as fallback. No schema expansion has landed for these owners.
+Status: source trace and unactivated runtime work. Ordinary pickup must not be
+used as fallback. Persistent owner fields are under save-schema review; complete
+Boss Survival execution has not passed a consolidated runtime gate.
 
 ## Owned state and lifetime
 
@@ -11,6 +12,77 @@ must not be used as fallback. No schema expansion has landed for these owners.
 | 4DEB64 | 0x24 | 2D2250 state1 | VM callbacks2C/2D challenge result words | 2D2250 state6 |
 | 4DEB68 | 0x24 | 2D2250 state1 | VM callbacks2C/2D comparison words | 2D2250 state6 |
 | 4DEB6C | 0x28 | 2D2250 state1 | 2D24D8 resolves; item context word0 indexes indicator | 2D2250 state6 |
+| 4DEDC0 + actor*0xC0 | Six 0x20 image descriptors | 2D2BB0, child41+actor | Descriptor word0 owns indexed pixel allocation | 2D2B50 releases six pixel handles |
+
+### Conditional actor-image lifetime
+
+`2D2758` reads child72/record2 six-byte selector rows. Its constructor words
+`+0x28/+0x2C` track an actor-image index and pending image import, not a sound
+job. For an unset progress flag greater than zero, the selected image actor is
+`flag+6`. Actor6 is part of the initial resident image set.
+Before replacing a nonzero prior index, it calls `2D2B50`.
+
+The ELF at `2D2B50..2D2BAC` multiplies the actor index by `0xC0`, adds
+`4DEDC0`, and walks six descriptors with stride `0x20`, calling `3F4B40`
+for each nonzero first-word pixel handle. `2D2BB0` imports each image from
+child`41+actor`, with two little-endian dimension words followed by
+`width*height` indexed bytes. These owners are separate from audio binding
+selection. Audible Boss Survival playback remains unresolved.
+
+The port adds nine banks of six typed pixel owners plus nine part counts
+(1116 bytes of fields). Import/release/rebind tests use the supplied records.
+The consolidated normal runtime host and SH4 gates pass; this does not establish
+complete Boss Survival execution. Runtime ABI is measured separately for host
+and SH4 rather than inferred from this field total.
+
+The complete selector table also includes room15/screen7 row
+`00 0F 07 FF FF 08` and room15/screen6 row `00 0F 06 FF 07 09`.
+Their positive flag bytes select actors14 and15 respectively, even though a
+state/mode byte is negative. Both banks use the same implemented ownership
+contract; a seven-bank implementation alone would not cover the complete table.
+
+The actual nine-bank import test reads every imported pixel byte from the
+authorized payload, compacts/rebinds the arena, then releases all owners:
+
+| Native image actor | Parts | Indexed pixel bytes |
+|---|---:|---:|
+| 7 | 3 | 10368 |
+| 8 | 3 | 5580 |
+| 9 | 3 | 8640 |
+| 10 | 3 | 6768 |
+| 11 | 6 | 65472 |
+| 12 | 3 | 11136 |
+| 13 | 3 | 5208 |
+| 14 | 3 | 11520 |
+| 15 | 6 | 36864 |
+
+`2C6CD0` consumes constructor `+0x2C` at mode7 entry, imports the image actor
+named at `+0x28`, then clears the pending word. The native room selector is
+wired at mode6 and the deferred import at this transition boundary. A controlled
+real-payload regression checks all fourteen selector rows, including signed
+state/mode bytes and the progress-cleared release path. Normal room/radio/ration
+regressions and SH4 object checks pass with schema13 (host12168 bytes;
+SH412156 bytes). Complete challenge entry, boss updates and result flow remain
+unactivated.
+
+The selector regression now also calls the production `mg1_runtime_tick` with
+pending mode7 for each of the fourteen rows. It checks that this transition
+consumes the pending image import and clears constructor `+0x2C`. The tick then
+refuses the unsupported boss-room entry. This verifies the real deferred-import
+call path, not successful boss-room gameplay. The consolidated host/SH4 rerun
+passes with this additional tick coverage. The repository beauty gate currently
+reports separate MG2 runtime formatting failures; no MG1 violation was reported.
+
+Candidate image validation reparses each selected child record and checks the
+exact part count, dimensions, pixel byte count, live span, one native pixel
+reference and unique ownership across resident and conditional title images.
+Unused parts must be zero. Controlled regressions reject a forged width, a
+duplicate pixel owner and an unexpected extra retained reference before restore
+can commit. This gate covers these image owners; it is not a claim that every
+possible malformed runtime image has been proven safe.
+
+These are storage measurements, not frame-time measurements. Complete challenge
+controller execution and boss AI remain open.
 
 2C5580 mode0x16 calls2D2250. State0 writes1 and calls2C6680; state1
 allocates the three owners, starts script3D/group2, and writes3. State3

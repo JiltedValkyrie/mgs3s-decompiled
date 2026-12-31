@@ -35,7 +35,9 @@ separate in a save image.
 - Canvas, palette, action graphics, rows, active state, and script globals stay
   in the image until their source write/rebuild proof is complete.
 
-Full MG2 A/B VMU size and restore proof are open.
+Current schema 6 stores the mutable placement-root actor binding with the pointer-free runtime image.
+The real KOS/Flycast proof writes A and B, then reads and matches the saved runtime state. Corrupt-newest
+fallback is host-tested; physical durability and normal gameplay UI service remain open.
 
 The current-build pointer-free image and shared A/B VMU wrapper are coded in
 `src/retro/mg2_state_image.*` and `src/retro/mg2_state_vmu.*`. Host tests prove
@@ -43,12 +45,12 @@ newest-slot restore and corrupt-newest fallback. Compact size, physical card
 durability, and full gameplay coverage remain open. The `0x26E1EC` table stores
 supplied actor context handles: type 0 uses the active `0xE0` owner and type 2
 uses a temporary `0x14` owner. The action request fields at `0x26DFD0` and
-request id `0x5F` and live collision cell fields `0x26DD8C/90` are part of image schema
-version 5.
+request id `0x5F`, live collision cell fields `0x26DD8C/90`, and the mutable placement-root
+binding for `0x26E0EC` are part of image schema 6.
 Current Dreamcast compact path note: the pointer-free MG2 image rebuilds only bytes that match
 the verified mode-five, display, map, and action-row source records. Real `871c98.raw` measured
 `3,054,772` raw bytes and `15,088` codec-4 bytes. The complete package is `15,760` bytes
 (`31` blocks), so two A/B slots are `62` package blocks. This is a current-build proof, not
 physical-card durability or full gameplay coverage.
-The live room-owner Flycast proof encoded `15,927` and `15,931` bytes on its two writes;
+The live room-owner Flycast proof encoded `15,930` and `15,933` bytes on its two writes;
 including the `672` bytes of VMU-large and package overhead, each package was `33` blocks.

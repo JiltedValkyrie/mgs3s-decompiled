@@ -33,7 +33,7 @@ def table(path, title, columns, rows, note):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("payload", type=Path)
-    parser.add_argument("--output", type=Path, default=Path("docs/retro_reference/mg1"))
+    parser.add_argument("--output", type=Path, default=Path("wiki/mg1"))
     args = parser.parse_args()
     data = args.payload.read_bytes()
     root = records(data, 0, 4)

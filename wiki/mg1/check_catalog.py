@@ -77,7 +77,7 @@ def check(payload, root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("payload", type=Path)
-    parser.add_argument("--root", type=Path, default=Path("docs/retro_reference/mg1"))
+    parser.add_argument("--root", type=Path, default=Path("wiki/mg1"))
     args = parser.parse_args()
     check(args.payload, args.root)
 
