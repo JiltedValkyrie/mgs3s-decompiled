@@ -1,0 +1,10 @@
+{
+  "payload_bytes": 2890784,
+  "sha256": "cf2841530ecca6be60c9eec30af1a9c324c507d5b07a0434ba2e88220e05ae16",
+  "root_children": 80,
+  "actor_descriptors": 101,
+  "screens": 936,
+  "portals": 597,
+  "spawns": 242,
+  "scripts": 91
+}

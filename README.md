@@ -4,6 +4,9 @@ Private decompilation workspace for **Metal Gear Solid 3: Subsistence** (PAL, 3-
 
 See [PROGRESS.md](PROGRESS.md) for the live per-binary breakdown and [SUBSYSTEMS.md](SUBSYSTEMS.md) for the subsystem map.
 
+See the [retro game reference wiki](docs/retro_reference/README.md) for MG1/MG2 IDs,
+resource catalogs, source behavior and unresolved port dependencies.
+
 ## Progress by Disc
 
 | Disc | Serial & Edition | Component | Status |

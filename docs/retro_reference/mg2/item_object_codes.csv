@@ -1,0 +1,7 @@
+code,source_va,condition_or_effect,name_link,live_count_limit,status
+0x00..0x13,0x002B3F10,overlap saves code and slot in persistent +0x80/+0x84,OPEN,OPEN,branch proved
+0x14,0x002B3F10,2B59C0 and persistent +0x18=2 and numeric 2BACF0(0x69),OPEN,OPEN,branch proved
+0x15,0x002B3F10,2B59C0 and persistent +0x18=2 and numeric 2BACF0(0x6A),OPEN,OPEN,branch proved
+0x16,0x002B3F10,persistent +0x0C!=3 permits +0xCC/+0xD0 writes,OPEN,OPEN,branch proved
+0x17,0x002B3F10,numeric 2BACD8(0xA1) and persistent +0x18=2,OPEN,OPEN,branch proved
+0x24,0x002B3F10,2B4AD8 in mode 5 or 2B4938 in modes 7/10,OPEN,OPEN,branch proved
