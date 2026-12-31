@@ -180,9 +180,43 @@ three-word records, followed by zeros:
 | `0x002F2738` | `0x00750010` | `0x003F7C40` | 0 |
 | `0x002F2744` | `0x0075000A` | `0x003F7C70` | 0 |
 
-The sender and full dispatch path for identifier `0x00750010` remain open.
-These field writes and table values do not by themselves establish a menu
-action or permit a gameplay name for the tested bit.
+The sender and forwarding path for identifier `0x00750010` are described
+below. These field writes and table values do not by themselves establish a
+menu action or permit a gameplay name for the tested bit.
+
+## Identifier `0x00750010` sender and forwarding
+
+The actor updated by `0x003CE830` is stored at `0x002F2498`. The update reads
+its unsigned halfword at offset `0xEC` through helper `0x003CF1A8` and indexes
+the eight-entry table at `0x0055CEA0`. State 5 dispatches to `0x003CEAD0`.
+That branch tests bits `0x02` and `0x20` of the unsigned halfword at actor
+offset `0xEE` through helper `0x003CF1F8`; both must be clear to send.
+
+The branch loads the unsigned byte at actor offset `0xF4` as its payload,
+replacing value 3 with `0xFE`. Instructions `0x003CEB04` and `0x003CEB10`
+construct identifier `0x00750010`, then branch back to the call of
+`0x003CF310` at `0x003CEA64`. Helper `0x003CF310` takes the actor handle stored
+at sender offset `0x48` and tail-calls resident dispatcher `0x00122778` with
+that handle, identifier, and payload.
+
+Sender initialization calls `0x003F5D58` at `0x003CECCC` and stores its result
+at offset `0x48`. That helper reads supervisor pointer `0x002F2650` and returns
+its handle at offset `0x18`, or zero when the supervisor pointer is null.
+The supervisor links the newly created `NewSuperPlayer` as a child using
+`0x00122A28` at `0x003F2BF8`.
+
+Resident dispatcher `0x00122778` validates the handle and delegates to
+`0x001225B0`. That function scans the three-word table at actor offset `0x2C`
+and invokes matching handlers with the identifier and payload. Unless a
+handler return prevents propagation, it forwards through `0x001226E0`, which
+walks child offset `0x20` and sibling offset `0x28`. The supervisor's table
+at `0x002F2658` contains neither `0x00750010` nor a wildcard entry. When
+propagation continues, this identifier reaches the linked `NewSuperPlayer` table entry at
+`0x002F2738`, which invokes `0x003F7C40` and sets the previously described
+`0x400` bit and field `0x74`.
+
+The sender's state and field tests are established here; their visible
+interaction and the full transition into sender state 5 remain open.
 
 ## Session initializer callers in `ntmenu2`
 
