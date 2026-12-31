@@ -322,9 +322,44 @@ nonzero and `0x001979A0(actor field 0x40)` to return zero. The former tail-calls
 with the same second argument. These are raw resident instruction facts,
 not names for the operation or its state.
 
-The transition into dispatcher state 7 and the later stage transition into
-`n001a` remain open. A local member-producing branch is present, but its
-existence does not establish an unconditional startup route.
+The transition into dispatcher state 7 remains open. A local member-producing
+branch is present, but its existence does not establish an unconditional
+startup route. The later script dispatch is described below.
+
+### State 8 callback and stage selection
+
+The `ntmenu2` script `180720.gcx` is 79,552 bytes with MD5
+`e11613cb9b4d3960329a8e240583610b`. In the provided Disc 2 archive it belongs
+to zero-based stage-index entry 20, whose `STAGE_N.DAT` byte range is
+`[0x056B1000, 0x05A5B800)`. Script instructions and native addresses below
+refer to this script and the `ntmenu2` payload, respectively.
+
+The script's main block creates actor hash `0xCCBEFE` with option `-p = 13`.
+The native table maps that hash to constructor `0x0034B138`. Initialization
+reads `-p` at `0x0034A8F4` and stores the parsed procedure number at actor
+offset `0x60` at `0x0034A914`.
+
+State-8 handler `0x00360B58` calls `0x0034B248(3)` at `0x00360B90`, then
+sets its actor field `0x38E` to 11 and requests actor destruction. Helper
+`0x0034B248` reads the root actor pointer at `0x002DC0F0`, loads procedure
+number `root + 0x60`, and calls resident executor `0x00125968` with one
+argument containing 3. Procedure 13's case 3 calls procedure 12.
+
+Procedure 12 obtains two values through native hashes `0x1E226C` and
+`0x0F3D40`, then calls procedure 9 with those values and `(-1, -1)`.
+Procedure 9 contains conditional reuse branches and a call to procedure 6
+for stage selection. In procedure 6, case 1 issues the stage command with
+literal `n001a`; its `-r` option receives the value returned by procedure 8.
+Other explicit cases select other stage names, so the callback argument 3
+does not itself mean `n001a`.
+
+The two getters read resident session data through `0x00179668(0)` and
+`0x001794A0`. They fetch property `0x02` as 32 bytes and property `0x36` as
+one byte. Hash `0x0F3D40`, mapped to `0x003817F0`, returns byte
+`property02[2 * property36]`. Hash `0x1E226C`, mapped to `0x00381790`, returns
+the next byte. Thus the `n001a` case requires a selected stage byte of 1;
+the runtime property values, complete callback branch execution, and state
+preservation across the actual stage load remain unverified.
 
 ## Player model word selection
 
