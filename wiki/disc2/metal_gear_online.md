@@ -306,6 +306,26 @@ not the still-open activation and stage-transition path. The separate bit-0
 branch, tested at `0x0017441C`, also stores the new id at root offset `0x89`
 (`0x0028CF29`) at `0x00174444`. Its field meaning is not assigned here.
 
+### Activation gates for the local member producer
+
+The first `ntmenu2` initializer call belongs to function `0x003608F8`.
+The dispatcher indexes the 11-entry table at `0x0061178C` using its actor's
+unsigned halfword at offset `0x38E`. Entry 7 selects `0x00360E5C`, whose
+tail jump at `0x00360E68` reaches `0x003608F8`.
+
+Before reaching the initializer, `0x003608F8` adds the word at `0x0023A414`
+to actor field `0x388`. The unsigned comparison at `0x00360938` requires
+the sum to be less than `0x1771`; otherwise execution takes a separate path
+through `0x0035F828`. It then requires `0x00197988(actor field 0x40)` to return
+nonzero and `0x001979A0(actor field 0x40)` to return zero. The former tail-calls
+`0x0018F510` with second argument `0x19`; the latter tail-calls `0x0018F558`
+with the same second argument. These are raw resident instruction facts,
+not names for the operation or its state.
+
+The transition into dispatcher state 7 and the later stage transition into
+`n001a` remain open. A local member-producing branch is present, but its
+existence does not establish an unconditional startup route.
+
 ## Player model word selection
 
 In `n001a`, helper `0x0040BC38` reads option `-m`. If absent it clears actor
