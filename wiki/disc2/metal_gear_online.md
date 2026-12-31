@@ -65,6 +65,44 @@ does not match the raw instruction width. The
 has an inconsistent internal function name and `halt_baddata`; the helper
 behavior above comes from the overlay instructions instead.
 
-Open source questions are the activation path into procedure 101 and the
-semantic names of record fields `0x02` and `0x08`. These guard and lookup facts
-alone do not establish the complete player-spawn or model-selection path.
+The semantic names of record fields `0x02` and `0x08` remain open. These guard
+and lookup facts alone do not establish the complete player-spawn or
+model-selection path.
+
+## Procedure 101 registration and native invocation
+
+Although no direct script call to procedure 101 is present, the `n001a` main
+block passes literals `(101, 102, 86)` to procedure 40. Procedure 40 passes
+`(argument 1, 42, argument 2, argument 3)` to procedure 41. Its six explicit
+mode cases create actor hash `0xC8E303` with these callback options:
+
+| Option | Procedure number |
+| --- | --- |
+| `-s` | 30 |
+| `-i` | 44 |
+| `-e` | 42 |
+| `-n` | 51 |
+| `-m` | 101 |
+| `-j` | 86 |
+
+The overlay table entry at file offset `0x350` maps `0xC8E303` to constructor
+`0x003F27D8`. Its debug name at `0x0055EA20` is `NewOnlineGameSupervisor`.
+Initializer `0x003F28D8` reads `-s`, `-m`, and `-j`, then calls constructor
+`0x003F6600` at `0x003F2BEC` with those three values as arguments. That
+constructor's debug name at `0x0055EAC0` is `NewSuperPlayer`. Its initializer
+`0x003F6720` stores the three procedure numbers at actor offsets `0x40`,
+`0x44`, and `0x48`, respectively. Thus this script path stores 101 at `0x44`.
+
+Function `0x003F74C8` checks that the procedure number at actor offset `0x44`
+is nonnegative. It constructs a two-argument procedure call:
+
+- Argument 1 is the unsigned byte at offset zero of its second pointer argument.
+- Argument 2 is the word at actor offset `0x74`. If that word equals `0xFF`,
+  the argument is replaced by the unsigned byte at offset `0x01` of the pointer
+  returned by `0x003F7DF0(0)`.
+
+At `0x003F7518` it loads the procedure number from actor offset `0x44`; at
+`0x003F751C` it calls resident procedure executor `0x00125968` with the
+two-argument block. Direct native calls to `0x003F74C8` occur at `0x003F72C8`
+and `0x003F73DC`. These facts establish callback registration and invocation;
+the complete state conditions leading to those two native callers remain open.
