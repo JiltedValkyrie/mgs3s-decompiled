@@ -13,6 +13,8 @@ sizes below are from the native source and ELF.
 | action counts `26E0E4` | 0x7C | L `2B19B0` | mutable |
 | action rows `26E0E8` | 403 | L `2B19B0` | source copy |
 | action graphics `26E1CC` | 0x300 | L `2B19B0` | mutable |
+| map-effect queue `26E0E0` | 0x304 | ELF `2B9124..2B9140` | mutable |
+| map tile gate `26F1F0` | 3 x 3 words | L `2B99E8` | mutable |
 | script actor pool `273730` | 20 x 0x170 | A `2BE1D0`, `2BE3B8` | mutable VM state |
 | script source handles `273780` | 20 words | A `2BE1D0` | resource references |
 | script secondary handles `2737D0` | 20 words | L `2BEAD4` | resource references |
@@ -22,6 +24,13 @@ sizes below are from the native source and ELF.
 | scripted input `26DFE4/EC/F0/F4` | four words | L `2B7E50`, F(`2B7518`) | mutable |
 | indexed canvas | 256 x 212 | A `2A16C0` | mutable drawing |
 | palette lookup | 256 x 4 | A `2B96C8` | source-derived |
+
+`2B90E0` registers the callback at `2B9108`; its ELF tail allocates
+the `0x304`-byte queue at `26E0E0`. `2B9E40` clears the queue count.
+`2B9E70` appends map effects only where a word in the `26F1F0` gate
+is nonzero. `2B99E8` writes the 3 by 3 gate after `2B96C8` sees
+`26DD9C` set.
+
 ## Actor update globals under audit
 
 | VA | Static ELF word | Proven write | Reader and open link |
