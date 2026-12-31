@@ -403,6 +403,33 @@ A separate call at `0x003F4904` republishes the current byte unchanged.
 This is not a complete catalog of property writers or proof of validity
 after every possible update.
 
+### Runtime masks and a conditional stage-array initializer
+
+The `ntmenu2` main block calls procedure 11 before creating actor `0xCCBEFE`.
+Both branches of procedure 11 invoke native hash `0x27B5EE`, mapped to
+`0x0034A278`. Its `-m` option contains 12, a resource reference, and the five
+integers `(4095, 4095, 4095, 4095, 2503)`. Instructions `0x0034A3BC` through
+`0x0034A3D8` write those five integers to the word table at `0x006431C8`.
+The table's zero-filled file bytes therefore do not describe its state after
+this script initialization.
+
+Helper `0x0034A470(index)` counts set bits in a selected table word.
+Helper `0x0034A4C0(index, 0)` returns the zero-based position of its first set
+bit, or `0xFFFF` if none exists. Function `0x0035F8B0` clears actor bytes
+`[0x50, 0x304)`, then considers mask indices 4, 3, and 2 in that order.
+For each nonempty mask it appends the index to actor array `0x284` and
+`first_set_bit + 1` to actor array `0x294`. With the five script-supplied
+masks, this particular initializer produces the first three pairs
+`(stage byte 1, second byte 4)`, `(1, 3)`, and `(1, 2)`.
+
+This is a conditional initialization path, not a universal first-stage
+choice. The observed call at `0x0036028C` is reached when
+`0x001977B8(actor field 0x40)` returns `0xFFFFFE06` (-506), following a
+nonzero result from `0x001977A0(actor field 0x40)`. Other results follow
+different paths. The meaning of that result code and the actual path taken
+in a session remain open; the stage-selection facts above do not establish
+that this reset branch executes.
+
 ## Player model word selection
 
 In `n001a`, helper `0x0040BC38` reads option `-m`. If absent it clears actor
