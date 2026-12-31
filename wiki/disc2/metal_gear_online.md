@@ -155,3 +155,31 @@ not establish the same callback invocation.
 These two observed invocation paths both depend on bit 0 at `0x0028D50C`.
 The origin of that bit, initial member population, and the full member-state
 transition sequence remain open.
+
+## Transition into callback state 4
+
+State 3 dispatches to `0x003F6DC0`. When actor field `0x5C` equals 1, the
+handler requires bit `0x400` in actor field `0x64` before progressing. It
+resolves actor field `0x74`, copies its low byte to `0x00239530`, and tail-calls
+`0x003F65E0(actor, 4)` at `0x003F6E3C`. Helper `0x003F65E0` writes the new state
+to actor offset `0x58` and clears offsets `0x5C` and `0x60`. An alternate path
+for field `0x5C == 0` checks other source fields; its complete transition
+conditions remain to be cataloged.
+
+Function `0x003F7C40` is a producer of the `0x400` bit: it ORs that bit into
+actor field `0x64` and stores its third argument in field `0x74` when the
+signed argument is less than 9; otherwise it stores `0xFF`. The signed
+comparison does not itself exclude negative arguments. The initializer stores
+table address `0x002F2720` at actor offset `0x2C`. The table contains these
+three-word records, followed by zeros:
+
+| Table address | Identifier | Function pointer | Third word |
+| --- | --- | --- | --- |
+| `0x002F2720` | `0x0075000E` | `0x003F7BE8` | 0 |
+| `0x002F272C` | `0x00750008` | `0x003F7C00` | 0 |
+| `0x002F2738` | `0x00750010` | `0x003F7C40` | 0 |
+| `0x002F2744` | `0x0075000A` | `0x003F7C70` | 0 |
+
+The sender and full dispatch path for identifier `0x00750010` remain open.
+These field writes and table values do not by themselves establish a menu
+action or permit a gameplay name for the tested bit.
