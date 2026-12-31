@@ -361,6 +361,31 @@ the next byte. Thus the `n001a` case requires a selected stage byte of 1;
 the runtime property values, complete callback branch execution, and state
 preservation across the actual stage load remain unverified.
 
+### Session selection property producer
+
+In `ntmenu2`, function `0x0035FDB0` obtains session 0 through
+`0x00179668(0)` and clears a 32-byte stack buffer. Its loop at `0x0035FDF0`
+copies at most 16 pairs into that buffer. Pair `i` contains caller actor byte
+`0x294 + i` followed by byte `0x284 + i`. The loop stops at the first zero
+byte in the `0x294` array, leaving the remainder of the cleared buffer zero.
+At `0x0035FFAC`, it calls `0x00179310(session, 0x02, 32, buffer)`.
+
+The same function zeroes stack byte `0x22` at `0x0035FF9C` and passes that
+byte to `0x00179310(session, 0x36, 1, ...)` at `0x00360024`. Consequently,
+this producer initializes the selection index to zero, which is within the
+16-pair buffer. It does not force the first stage byte to 1: that byte comes
+from actor offset `0x294`. Later updates to either property remain to be
+cataloged before asserting that the index is always valid.
+
+The call to `0x0035FDB0` occurs at `0x003607FC`, before the caller sets state
+6. State-6 handler `0x00360880` calls `0x001978E8(actor field 0x40)`; a zero
+result clears actor accumulator `0x388` and writes 7 to state field `0x38E`
+at `0x003608C0`. The previously described state-7 path, after passing its
+two helper checks, writes state 8 at `0x003609A4` before invoking the
+resident session and member constructors. These instruction-level transitions
+connect the property producer to the later callback path, without proving
+the initial actor-array contents or preservation across stage loading.
+
 ## Player model word selection
 
 In `n001a`, helper `0x0040BC38` reads option `-m`. If absent it clears actor
