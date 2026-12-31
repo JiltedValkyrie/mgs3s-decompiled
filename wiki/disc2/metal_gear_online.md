@@ -272,6 +272,14 @@ activation path into this caller and the subsequent transition into `n001a`
 remain open; the existence of this producer alone does not establish a full
 startup path.
 
+The member constructor also establishes the current id on this successful
+path. At `0x00174448` it loads the new record's flag word, masks bit 1 with
+`andi ..., 2` at `0x0017444C`, and branches away when the result is zero.
+Otherwise `0x0017445C` stores the new id as a byte at root offset `0x88`,
+which is `0x0028CF28`. The call with id 0 and flag word 3 therefore sets the
+current member id to 0 when allocation succeeds. This proves the assignment,
+not the still-open activation and stage-transition path.
+
 ## Player model word selection
 
 In `n001a`, helper `0x0040BC38` reads option `-m`. If absent it clears actor
