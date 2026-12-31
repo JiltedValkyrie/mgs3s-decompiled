@@ -8,44 +8,44 @@ record boundary. `L:2BB968` selects a record and an entry index; `L:2C1138`
 uses that reader for script text. A call that links the live inventory ID
 to this index is still OPEN. Names below are short labels from real bytes.
 
-| Text index | Record 0 item label | Header offset | Text bytes | Numeric default/max | Runtime effect proof |
-| ---: | --- | ---: | ---: | --- | --- |
-| 0 | Nothing there!! | 241659 | 15 | OPEN | empty text only |
-| 1 | Cigarettes | 241676 | 88 | OPEN | OPEN |
-| 2 | Bandana | 241766 | 63 | OPEN | OPEN |
-| 3 | Binoculars | 241831 | 89 | OPEN | OPEN |
-| 4 | Night-Vision Goggles | 241922 | 99 | OPEN | OPEN |
-| 5 | Infrared Goggles | 242023 | 114 | OPEN | OPEN |
-| 6 | Gas Mask | 242139 | 122 | OPEN | OPEN |
-| 7 | Body Armor | 242263 | 129 | OPEN | OPEN |
-| 8 | Oxygen Tank | 242394 | 129 | OPEN | OPEN |
-| 9 | Mine Detector | 242525 | 111 | OPEN | OPEN |
-| 10 | Hang Glider | 242638 | 63 | OPEN | OPEN |
-| 11 | Cardboard Box | 242703 | 114 | OPEN | OPEN |
-| 12 | Bucket | 242819 | 90 | OPEN | OPEN |
-| 13 | Cold Medicine | 242911 | 131 | OPEN | OPEN |
-| 14 | Cassette Tape | 243044 | 115 | OPEN | OPEN |
-| 15 | Egg | 243161 | 75 | OPEN | OPEN |
-| 16 | Egg | 243238 | 75 | OPEN | OPEN |
-| 17 | Brooch | 243315 | 114 | OPEN | OPEN |
-| 18 | Card 1 | 243431 | 52 | OPEN | OPEN |
-| 19 | Card 2 | 243485 | 52 | OPEN | OPEN |
-| 20 | Card 3 | 243539 | 52 | OPEN | OPEN |
-| 21 | Card 4 | 243593 | 52 | OPEN | OPEN |
-| 22 | Card 5 | 243647 | 52 | OPEN | OPEN |
-| 23 | Card 6 | 243701 | 52 | OPEN | OPEN |
-| 24 | Card 7 | 243755 | 52 | OPEN | OPEN |
-| 25 | Card 8 | 243809 | 52 | OPEN | OPEN |
-| 26 | Card 9 | 243863 | 52 | OPEN | OPEN |
-| 27 | Red Card | 243917 | 55 | OPEN | OPEN |
-| 28 | Blue Card | 243974 | 56 | OPEN | OPEN |
-| 29 | Green Card | 244032 | 57 | OPEN | OPEN |
-| 30 | Spray | 244091 | 127 | OPEN | OPEN |
-| 31 | Cartridge | 244220 | 91 | OPEN | OPEN |
-| 32 | Ration B1 | 244313 | 124 | OPEN | OPEN |
-| 33 | Ration B2 | 244439 | 124 | OPEN | OPEN |
-| 34 | Ration B3 | 244565 | 125 | OPEN | OPEN |
-| 35 | - | 244692 | 1 | OPEN | end text only |
+| Text index | Record 0 item label | Header offset | Text bytes |
+| ---: | --- | ---: | ---: |
+| 0 | Nothing there!! | 241659 | 15 |
+| 1 | Cigarettes | 241676 | 88 |
+| 2 | Bandana | 241766 | 63 |
+| 3 | Binoculars | 241831 | 89 |
+| 4 | Night-Vision Goggles | 241922 | 99 |
+| 5 | Infrared Goggles | 242023 | 114 |
+| 6 | Gas Mask | 242139 | 122 |
+| 7 | Body Armor | 242263 | 129 |
+| 8 | Oxygen Tank | 242394 | 129 |
+| 9 | Mine Detector | 242525 | 111 |
+| 10 | Hang Glider | 242638 | 63 |
+| 11 | Cardboard Box | 242703 | 114 |
+| 12 | Bucket | 242819 | 90 |
+| 13 | Cold Medicine | 242911 | 131 |
+| 14 | Cassette Tape | 243044 | 115 |
+| 15 | Egg | 243161 | 75 |
+| 16 | Egg | 243238 | 75 |
+| 17 | Brooch | 243315 | 114 |
+| 18 | Card 1 | 243431 | 52 |
+| 19 | Card 2 | 243485 | 52 |
+| 20 | Card 3 | 243539 | 52 |
+| 21 | Card 4 | 243593 | 52 |
+| 22 | Card 5 | 243647 | 52 |
+| 23 | Card 6 | 243701 | 52 |
+| 24 | Card 7 | 243755 | 52 |
+| 25 | Card 8 | 243809 | 52 |
+| 26 | Card 9 | 243863 | 52 |
+| 27 | Red Card | 243917 | 55 |
+| 28 | Blue Card | 243974 | 56 |
+| 29 | Green Card | 244032 | 57 |
+| 30 | Spray | 244091 | 127 |
+| 31 | Cartridge | 244220 | 91 |
+| 32 | Ration B1 | 244313 | 124 |
+| 33 | Ration B2 | 244439 | 124 |
+| 34 | Ration B3 | 244565 | 125 |
+| 35 | - | 244692 | 1 |
 
 The payload descriptions claim effects for some entries, including a
 one-screen binocular view, bullet damage reduction from armor, and ration
@@ -87,22 +87,22 @@ indexed by its numeric argument; `A:2BADB8` sets that bit. Source
 Those bit numbers are proven, but their item names and acquisition
 rules are OPEN. They must not be treated as item counts.
 
-| Text index | Record 1 weapon label | Header offset | Text bytes | Numeric default/max | Action proof |
-| ---: | --- | ---: | ---: | --- | --- |
-| 0 | Nothing equipped!! | 244699 | 18 | OPEN | `L:2B7158` branch 0 |
-| 1 | Handgun | 244719 | 138 | OPEN | `L:2B7158` branch 1 |
-| 2 | Submachine Gun | 244859 | 142 | OPEN | `L:2B7158` branch 2 |
-| 3 | Grenade | 245003 | 107 | OPEN | branch link OPEN |
-| 4 | Stinger Missile | 245112 | 136 | OPEN | `L:2B7158` branch 4 |
-| 5 | RC Missile | 245250 | 130 | OPEN | `L:2B7158` branch 5 |
-| 6 | Plastic Explosive | 245382 | 121 | OPEN | `L:2B7158` branch 6 |
-| 7 | Mine | 245505 | 131 | OPEN | `L:2B7158` branch 7 |
-| 8 | Camouflage Mat | 245638 | 115 | OPEN | `L:2B7158` branch 8 |
-| 9 | Gas Grenade | 245755 | 100 | OPEN | `L:2B7158` branch 9 |
-| 10 | Mouse | 245857 | 76 | OPEN | `L:2B7158` branch 10 |
-| 11 | Lighter | 245935 | 61 | OPEN | `L:2B7158` branch 11 |
-| 12 | Handgun | 245998 | 138 | OPEN | second text entry; branch OPEN |
-| 13 | - | 246138 | 1 | OPEN | end text only |
+| Text index | Record 1 weapon label | Header offset | Text bytes |
+| ---: | --- | ---: | ---: |
+| 0 | Nothing equipped!! | 244699 | 18 |
+| 1 | Handgun | 244719 | 138 |
+| 2 | Submachine Gun | 244859 | 142 |
+| 3 | Grenade | 245003 | 107 |
+| 4 | Stinger Missile | 245112 | 136 |
+| 5 | RC Missile | 245250 | 130 |
+| 6 | Plastic Explosive | 245382 | 121 |
+| 7 | Mine | 245505 | 131 |
+| 8 | Camouflage Mat | 245638 | 115 |
+| 9 | Gas Grenade | 245755 | 100 |
+| 10 | Mouse | 245857 | 76 |
+| 11 | Lighter | 245935 | 61 |
+| 12 | Handgun | 245998 | 138 |
+| 13 | - | 246138 | 1 |
 
 Record 1 text says at most 16 mines can be set. This is a text claim, not
 a proven inventory count cap. `L:2B19B0` copies a separate action table:

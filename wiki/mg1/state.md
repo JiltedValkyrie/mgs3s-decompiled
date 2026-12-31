@@ -20,10 +20,3 @@ Source2C4420 returns274F00;2C4430 returns274F38. Source2C4440 clears working
 | 190 | Human kill count | 2CB354 lethal path | Normal guard path covered |
 | 198 | Set when selected1B avoids ammo decrement | 2C9DA8 | Item use OPEN |
 | 1A0 | Incremented on gameover mode14 entry | 2C6CD0 | Gameover OPEN |
-
-Native DATA SAVE schema is CB bytes:38-byte header plus93 packed progress;
-91 low bytes from backup words, then56 raw bytes at backup+16C. Inverse source
-2C46D8. This is distinct from the current-build arbitrary native runtime/arena
-image, which also needs input, mutable owner graph and renderer reconstruction.
-The native implementation tracker owns current ABI version, VMU codec/storage
-and real-device validation. No schema version or hardware pass is inferred here.

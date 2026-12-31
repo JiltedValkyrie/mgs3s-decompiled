@@ -16,16 +16,16 @@ has its exact payload offset. Types 6 and 14 carry byte 4 value 6; all
 other rows carry 0. No per-type health, movement, or spawn limit is
 derived from those five bytes alone.
 
-| Type ID | Handler source VA | Exact owner/field | Meaning proved | Port |
-| --- | --- | --- | --- | --- |
-| 0 | L `2B4DF0` | root0x6C, graphics0x44C, active0xE0 | player-like state handler | state0/2/4/10 prefix only |
-| 1 | L `2A9D30` | live root/graphics | handler target only | OPEN |
-| 2 | L `2B1A48`; L `2B2860` | live root/graphics | spawned action root | OPEN |
-| 3 | L `2B2FE0` | live root/graphics | handler target only | OPEN |
-| 4 | L `2B3F10` | live root/graphics | handler target only | OPEN |
-| 5 | L `2B34D8` | live root/graphics | handler target only | OPEN |
-| 6..0x10 | L `2A3EA0` | live root/graphics | grouped handler target | OPEN |
-| 0x11..0x17 | L `2B0238` | live root/graphics | grouped handler target | OPEN |
+| Type ID | Handler source VA | Exact owner/field | Meaning proved |
+| --- | --- | --- | --- |
+| 0 | L `2B4DF0` | root0x6C, graphics0x44C, active0xE0 | player-like state handler |
+| 1 | L `2A9D30` | live root/graphics | handler target only |
+| 2 | L `2B1A48`; L `2B2860` | live root/graphics | spawned action root |
+| 3 | L `2B2FE0` | live root/graphics | handler target only |
+| 4 | L `2B3F10` | live root/graphics | handler target only |
+| 5 | L `2B34D8` | live root/graphics | handler target only |
+| 6..0x10 | L `2A3EA0` | live root/graphics | grouped handler target |
+| 0x11..0x17 | L `2B0238` | live root/graphics | grouped handler target |
 
 `L:2B19B0` creates a `0x7C` zeroed count table at `0x26E0E4`, copies
 `403 = 31 * 13` bytes from source child 1 record 1 into `0x26E0E8`,
@@ -34,8 +34,7 @@ record body begins at payload offset `238259`. `F(2B2DE8)` reads one byte
 at `13 * action_id + field_index`. `L:2B2860` tests count against row 0,
 uses row fields `5+2*direction` and `6+2*direction` for position offsets,
 and calls `2B7C78` with root type 2. Full action ID meanings, owner cleanup,
-and numeric count changes are OPEN. The real port copies all 403 bytes
-and tests both zeroed blocks, but does not run the spawn path yet.
+and numeric count changes remain untraced.
 The real MG2 ELF proves `2B2DE8` loads each row byte with signed `lb`
 at VA `0x2B2E24`. `2B2860` calls it at `0x2B2974/0x2B2990`, then
 passes the signed result to Q16 converter `2C13D0`. Thus a row byte
@@ -62,23 +61,22 @@ These are source allocation sizes and gates, not default enemy counts.
 
 `F(2B8FC8)` uses word `0x26DF10` modulo a bounded spread width.
 `A:2A16C0` increments that word in one case-`0x12` branch. It is a
-mutable event counter, not a random seed. The runtime does not own it yet.
+mutable event counter, not a random seed.
 
 `L:2B4DF0` state switch inventory:
 
-| Root state | Source action | Port state | Dependency |
-| ---: | --- | --- | --- |
-| 0 | `2B5FD8` collision/state boundary | bounded prefix | common tail |
-| 1 | `2B7158` action, `2B60D8` motion | OPEN | action owner and effects |
-| 2 | graphics flag `0x10` completion | bounded prefix | common tail |
-| 3 | turn/placement and input | OPEN | `2B91F8`, `2B6CE0` |
-| 4 | clear active+8; active state8 | bounded prefix | later conditional branch |
-| 5 | clear active+8; active state9 | OPEN | later conditional branch |
-| 6 | resource animation completion | OPEN | `2BD7F0` |
-| 7 | action transition | OPEN | action and animation |
-| 8 | edge `0x400` and collision | OPEN | `2B8208` |
-| 9 | edge `0x400` and collision | OPEN | `2B8208` |
-| 10 | shared state4 prefix | bounded prefix | later conditional branch |
+| Root state | Source action | Source dependency |
+| ---: | --- | --- |
+| 0 | `2B5FD8` collision/state boundary | common tail |
+| 1 | `2B7158` action, `2B60D8` motion | action owner and effects |
+| 2 | graphics flag `0x10` completion | common tail |
+| 3 | turn/placement and input | `2B91F8`, `2B6CE0` |
+| 4 | clear active+8; active state8 | later conditional branch |
+| 5 | clear active+8; active state9 | later conditional branch |
+| 6 | resource animation completion | `2BD7F0` |
+| 7 | action transition | action and animation |
+| 8 | edge `0x400` and collision | `2B8208` |
+| 9 | edge `0x400` and collision | `2B8208` |
+| 10 | shared state4 prefix | later conditional branch |
 
-The `2B4DF0` function calls a common tail after these cases. The tail
-must be ported before any prefix can claim a playable frame.
+The `2B4DF0` function calls a common tail after these cases.

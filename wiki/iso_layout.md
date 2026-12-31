@@ -11,10 +11,6 @@ local DiscImageCreator image set. No external soundtrack or game resource is fet
 | 2 MGO | /MGS/NET/MGS3_N.ELF 567588B | /MGS/NET/STAGE_N.DAT 154841088B; SLOT_N.DAT 161327104B | ISO records verified |
 | 3 | /SLES_820.50 | /MGS/STAGE_3.DAT 3604480B; /MGS/MOVIE_3.DAT 1464748032B | ISO records verified; movie category |
 
-VR Missions is not established as original included content by these records.
-It is kept solely under Planned Dreamcast Extras. This does not claim that a
-filename scan alone exhaustively identifies every archived resource.
-
 The extracted Disc 2 `secret.elf` contains `SECRET THEATER` at file offset
 `0x2245F8`, `NewSecretTheaterScreen` at `0x229980`; `secret_0.elf` contains
 `NewMpegPssMovieStrProg`. [PROGRESS.md](../PROGRESS.md) maps both to STAGE_2.

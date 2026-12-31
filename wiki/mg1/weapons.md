@@ -10,14 +10,14 @@ Menu order is exact ELF words at VA4BFDD8 (file offset25A1D8):
 
 | Weapon ID | Ownership flag | Count owner | Cap | Pickup effect | Menu icon | Status |
 |---|---|---|---|---|---|---|
-| 0x12 | 0x13 | game+0x16C | (C+1)*D*5 | Special actor3A/3B/3C adds5 | gfx10 animation0x12 | Mine; runtime OPEN |
-| 0x13 | 0x14 | game+0x170 | (C+1)*D*5 | Special actor3A/3B/3C adds5 | gfx10 animation0x13 | Plastic Explosive; runtime OPEN |
-| 0x14 | 0x15 | game+0x174 | (C+1)*D*5 | Special actor3A/3B/3C adds5 | gfx10 animation0x14 | RC Missile; runtime OPEN |
-| 0x15 | 0x16 | game+0x178 | C0:D*50; else C*D*100 | Actor39 adds20 when progress(ID+1) set | gfx10 animation0x15 | Handgun; runtime OPEN |
-| 0x16 | 0x17 | game+0x17C | C0:D*50; else C*D*100 | Actor39 adds20 when progress(ID+1) set | gfx10 animation0x16 | Submachine Gun; runtime OPEN |
-| 0x17 | 0x18 | game+0x180 | C0:D*5; else C*D*10 | Actor39 adds2 when progress18 set | gfx10 animation0x17 | Rocket Launcher; runtime OPEN |
-| 0x18 | 0x19 | game+0x184 | C0:D*15; else C*D*30 | Actor39 adds6 when progress19 set | gfx10 animation0x18 | Grenade Launcher; runtime OPEN |
-| 0x19 | 0x1A | game+0x188 | Accessory: no count printed | Source generic ownership/progress; use OPEN | gfx10 animation0x19 | Suppressor; runtime OPEN |
+| 0x12 | 0x13 | game+0x16C | (C+1)*D*5 | Special actor3A/3B/3C adds5 | gfx10 animation0x12 | Mine |
+| 0x13 | 0x14 | game+0x170 | (C+1)*D*5 | Special actor3A/3B/3C adds5 | gfx10 animation0x13 | Plastic Explosive |
+| 0x14 | 0x15 | game+0x174 | (C+1)*D*5 | Special actor3A/3B/3C adds5 | gfx10 animation0x14 | RC Missile |
+| 0x15 | 0x16 | game+0x178 | C0:D*50; else C*D*100 | Actor39 adds20 when progress(ID+1) set | gfx10 animation0x15 | Handgun |
+| 0x16 | 0x17 | game+0x17C | C0:D*50; else C*D*100 | Actor39 adds20 when progress(ID+1) set | gfx10 animation0x16 | Submachine Gun |
+| 0x17 | 0x18 | game+0x180 | C0:D*5; else C*D*10 | Actor39 adds2 when progress18 set | gfx10 animation0x17 | Rocket Launcher |
+| 0x18 | 0x19 | game+0x184 | C0:D*15; else C*D*30 | Actor39 adds6 when progress19 set | gfx10 animation0x18 | Grenade Launcher |
+| 0x19 | 0x1A | game+0x188 | Accessory: no count printed | Source generic ownership/progress; use OPEN | gfx10 animation0x19 | Suppressor |
 
 Exact scalar store windows are in [item_cap_elf.md](item_cap_elf.md).
 

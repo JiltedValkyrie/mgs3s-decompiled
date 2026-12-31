@@ -5,8 +5,8 @@ canvas. The `0x002B9248` loader maps native mode `m` to source child
 `m+4` for map records and child `m+26` for images. The table below is
 from the authorized `871c98.raw` child headers. Offsets are payload
 body starts, sizes are declared child body bytes. Record count and
-collision record values are from the source mode table and the bounded
-runtime loader. The `Records` column is the source loader count; child 19
+collision record values are from the source mode table. The `Records` column is the
+source loader count; child 19
 has 27 bounded payload records while that loader count is 26. These
 numbers do not name a room or prove exits.
 
@@ -109,10 +109,7 @@ record 6 row 22 byte 49 is zero (payload offset 241338), so source
 actor's **graphics** `+0x10`. This is not the active player context.
 Mode-0 record 7 is a 1152-byte 24x24 little-endian tile grid. Image
 child 26 record 0 body starts at `1616063`, is `26632` bytes including
-its 8-byte width/height header, and measures 256x104. The port's real
-payload test checks its pixels; the full 640x480 Flycast picture is at
-`D:/scratch/mgs3dc-tmp/pvr-shots/mg2-initial-map-full480-native.png`.
-Flycast proves a functional picture only. Hardware frame time is OPEN.
+its 8-byte width/height header, and measures 256x104.
 
 Mode transitions, room names, entrance coordinates, collision triggers,
 enemy placement and later-map pictures remain OPEN as a complete table.

@@ -1,8 +1,4 @@
-# MG1 challenge mode0x16 implementation dependency matrix
-
-Status: source trace and unactivated runtime work. Ordinary pickup must not be
-used as fallback. Persistent owner fields are under save-schema review; complete
-Boss Survival execution has not passed a consolidated runtime gate.
+# MG1 Boss Survival source behavior
 
 ## Owned state and lifetime
 
@@ -29,20 +25,7 @@ child`41+actor`, with two little-endian dimension words followed by
 `width*height` indexed bytes. These owners are separate from audio binding
 selection. Audible Boss Survival playback remains unresolved.
 
-The port adds nine banks of six typed pixel owners plus nine part counts
-(1116 bytes of fields). Import/release/rebind tests use the supplied records.
-The consolidated normal runtime host and SH4 gates pass; this does not establish
-complete Boss Survival execution. Runtime ABI is measured separately for host
-and SH4 rather than inferred from this field total.
-
-The complete selector table also includes room15/screen7 row
-`00 0F 07 FF FF 08` and room15/screen6 row `00 0F 06 FF 07 09`.
-Their positive flag bytes select actors14 and15 respectively, even though a
-state/mode byte is negative. Both banks use the same implemented ownership
-contract; a seven-bank implementation alone would not cover the complete table.
-
-The actual nine-bank import test reads every imported pixel byte from the
-authorized payload, compacts/rebinds the arena, then releases all owners:
+The supplied actor image records have these part counts and indexed byte sizes:
 
 | Native image actor | Parts | Indexed pixel bytes |
 |---|---:|---:|
@@ -56,33 +39,7 @@ authorized payload, compacts/rebinds the arena, then releases all owners:
 | 14 | 3 | 11520 |
 | 15 | 6 | 36864 |
 
-`2C6CD0` consumes constructor `+0x2C` at mode7 entry, imports the image actor
-named at `+0x28`, then clears the pending word. The native room selector is
-wired at mode6 and the deferred import at this transition boundary. A controlled
-real-payload regression checks all fourteen selector rows, including signed
-state/mode bytes and the progress-cleared release path. Normal room/radio/ration
-regressions and SH4 object checks pass with schema13 (host12168 bytes;
-SH412156 bytes). Complete challenge entry, boss updates and result flow remain
-unactivated.
 
-The selector regression now also calls the production `mg1_runtime_tick` with
-pending mode7 for each of the fourteen rows. It checks that this transition
-consumes the pending image import and clears constructor `+0x2C`. The tick then
-refuses the unsupported boss-room entry. This verifies the real deferred-import
-call path, not successful boss-room gameplay. The consolidated host/SH4 rerun
-passes with this additional tick coverage. The repository beauty gate currently
-reports separate MG2 runtime formatting failures; no MG1 violation was reported.
-
-Candidate image validation reparses each selected child record and checks the
-exact part count, dimensions, pixel byte count, live span, one native pixel
-reference and unique ownership across resident and conditional title images.
-Unused parts must be zero. Controlled regressions reject a forged width, a
-duplicate pixel owner and an unexpected extra retained reference before restore
-can commit. This gate covers these image owners; it is not a claim that every
-possible malformed runtime image has been proven safe.
-
-These are storage measurements, not frame-time measurements. Complete challenge
-controller execution and boss AI remain open.
 
 2C5580 mode0x16 calls2D2250. State0 writes1 and calls2C6680; state1
 allocates the three owners, starts script3D/group2, and writes3. State3
@@ -90,6 +47,11 @@ checks2757D0 (moves4 via2C66E8) and2757DC (moves6). State6 clears275870,
 releases all three owners, clears the root0x0C state and requests mode0x13.
 State4/5 graphics/menu actions and their actual completion remain a required
 part of the coherent mode port, not optional pickup scaffolding.
+
+The complete selector table includes room15/screen7 row `00 0F 07 FF FF 08`
+and room15/screen6 row `00 0F 06 FF 07 09`. Their positive final bytes select
+image actors14 and15, despite negative state/mode bytes. At mode7 entry,
+`2C6CD0` consumes constructor `+0x2C`, imports actor `+0x28`, then clears `+0x2C`.
 
 ## Pickup profile
 
@@ -195,17 +157,17 @@ script group3A, progress3B and challenge selection3E remain trace dependencies.
 
 ## Callback effect trace
 
-| Callback | Exact source contract | Owner/dependency | Runtime batch status |
-|---|---|---|---|
-| 3A | 2D2008(scriptID): first-free2D3930 actor,2D3908 reset, actor+4=5; no-op on full pool | Existing ten-slot event pool; real script4E/51 assets | Source proved; must test same-frame later-slot spawn |
-| 17 | Drop previous4DEB50/54; allocate arg6*4 context; OR arg8 into context0; spawn arg0 at Q16(arg1,arg2), direction arg3/4,speedQ16(arg5); if ID0 retain dispatch as4DEB78; arg7 selects visibility unless99 | Temporary dispatch/context roots plus canonical player alias | Full EE arg/control-flow trace required before implementation |
-| 30 | Only arg0==1 resets game/backup; sets health48,class3, flags16/17/1A,game+C=1,17C/178=100,selectedFFFFFFFF,weapon0,list0FFFFFFFF | Working1A4 and backup1A4; no-op for actual script3D literal0 | Literal0 branch proved no-op; reset1 later coverage |
-| 1C | Service flag in_t0==1 calls2C7AC0(arg0); otherwise deselects game+30 and calls2C7930(arg0,arg1) | Room transition/cleanup and requested-screen ownership | Fifth callback parameter is decoded argument count: count1 normal reload; count2 room/screen change |
-| 3E | 2C6B00 clears275778,275600,2755F0/FC/F8/F4,275770/77C/784/780/788/774 | Native input history, current masks and action words; external adapter reconciliation | Must synchronize bridge history, not just zero runtime masks |
-| 3B | 2757AC/B0/B4/B8 = owned flags16/17/18/19 AND ammo178/17C/180/184 equals0; 2757BC/C4/C0 test ammo174/170/16C equals0 | Existing game progress/ammo and script globals77..7D | All source offsets proved; grouped script test pending |
+| Callback | Exact source contract |
+|---|---|
+| 3A | 2D2008(scriptID): first-free2D3930 actor,2D3908 reset, actor+4=5; no-op on full pool |
+| 17 | Drop previous4DEB50/54; allocate arg6*4 context; OR arg8 into context0; spawn arg0 at Q16(arg1,arg2), direction arg3/4,speedQ16(arg5); if ID0 retain dispatch as4DEB78; arg7 overrides animation unless99 |
+| 30 | Only arg0==1 resets game/backup; sets health48,class3, flags16/17/1A,game+C=1,17C/178=100,selectedFFFFFFFF,weapon0,list0FFFFFFFF |
+| 1C | Decoded argument count1 calls2C7AC0(arg0); count2 deselects game+30 and calls2C7930(arg0,arg1) |
+| 3E | 2C6B00 clears275778,275600,2755F0/FC/F8/F4,275770/77C/784/780/788/774 |
+| 3B | 2757AC/B0/B4/B8 = owned flags16/17/18/19 AND ammo178/17C/180/184 equals0; 2757BC/C4/C0 test ammo174/170/16C equals0 |
 
 The script callback decoder does not prove these callbacks alone cover all dynamic
-branches. Script4E/51 child actors and source1C control flag remain dependencies.
+branches. Script4E/51 child actors and dynamic source branches require separate source verification.
 No sound clip or arbitrary wait is assigned to fill an unresolved effect.
 
 Callback1C ambiguity resolved: source2D3BC8 passes decoded `iVar2` argument count

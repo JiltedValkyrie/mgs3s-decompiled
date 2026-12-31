@@ -2,15 +2,6 @@
 
 [Metal Gear index](README.md)
 
-All91 supplied child71 records were passed through the existing native MG1
-instruction decoder. These are **linear decoded prefixes**, not execution traces;
-branches/waits can skip or repeat instructions. A prefix stop is recorded below
-and is not interpreted as a valid instruction. Operand notation is
-`kind:hexvalue`:0literal,1token,2value-stack,3result-stack,4string (value field plus `[str@relativeOffset+bytes]` metadata).
-No stack/token operand is replaced by a guessed runtime value.
-Callbacks44..49 occur in actual scripts but are missing from the currently
-recovered68-case source target table; their meaning is explicitly OPEN.
-
 | Script ID | Relative PC | Payload instruction offset | Callback ID hex | Exact decoded operands |
 |---|---|---|---|---|
 | 0 | 023 | 0x150cdc | d |  |

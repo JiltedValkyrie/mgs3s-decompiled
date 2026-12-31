@@ -1,10 +1,5 @@
 # MG1 pickup cap ELF evidence
 
-Original `orig/disc2/stages/mg1.elf`; PT_LOAD base266C00/file1000.
-These are exact scalar instruction windows around source inventory/ammo stores,
-not a replacement runtime implementation. Cap formulas in items/weapons must be
-reviewed against both these instructions and recovered function2CD2B0.
-
 ```text
 002CD368: sll $t6, $t7, 1
 002CD36C: bnez $t2, 0x2cd39c

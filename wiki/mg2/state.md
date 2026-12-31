@@ -1,30 +1,27 @@
-# MG2 owned state and save gaps
+# MG2 native mutable owners
 
-This is an ownership map, not a ready save format. Source paths use the
-key in [INDEX.md](INDEX.md). All pointers below must be rebuilt from
-handles or payload offsets after restore.
+Source paths use the key in [INDEX.md](INDEX.md). Owner addresses and
+sizes below are from the native source and ELF.
 
-| Native address/owner | Size or count | Source VA | Mutability | Port/save status |
-| --- | ---: | --- | --- | --- |
-| root handle table `26E8C0` | 192 x 0x6C live slots | F(`2C1758`) | root state | ported; MG2 image OPEN |
-| graphics table `272E18` | 192 x 0x44C live slots | F(`2BD420`) | graphics state | ported; image OPEN |
-| active state `26E0F0` | 0xE0 | F(`2B5DE8`) | player state | ported owner; image OPEN |
-| root sort arrays `26EBC0/26EEC0` | 2 x 192 words | L `2B77E8` | derived from roots | sort tested; rebuild proof OPEN |
-| mode startup owners | 0x140, 0x14, 0xA4, 0x78, 7 x 0x14 | A `2A16C0` | mixed | ported allocations; image OPEN |
-| action counts `26E0E4` | 0x7C | L `2B19B0` | mutable | ported zero owner; image OPEN |
-| action rows `26E0E8` | 403 | L `2B19B0` | source copy | ported; omit only after byte comparison |
-| action graphics `26E1CC` | 0x300 | L `2B19B0` | mutable | ported zero owner; image OPEN |
-| event word `26DF10` | 4 | A `2A16C0`, F(`2B8FC8`) | mutable | not owned yet |
-| scripted input `26DFE4/EC/F0/F4` | four words | L `2B7E50`, F(`2B7518`) | mutable | not owned yet |
-| indexed canvas | 256 x 212 | A `2A16C0` | mutable drawing | ported; image OPEN |
-| palette lookup | 256 x 4 | A `2B96C8` | source-derived | ported; exact rebuild needed |
-| payload and arena host pointers | two pointers | host runtime | pointer-only | exclude and rebind |
-
-The local port currently has no full MG2 transactional image. A save
-must include control history and all mutable action, map, actor and
-script words for each supported phase. Bytes copied from the authorized
-payload may be omitted only after exact capture-time comparison and
-same-handle rebuild. VMU capacity and menu return need their own proof.
+| Native address/owner | Size or count | Source VA | Mutability |
+| --- | ---: | --- | --- |
+| root handle table `26E8C0` | 192 x 0x6C live slots | F(`2C1758`) | root state |
+| graphics table `272E18` | 192 x 0x44C live slots | F(`2BD420`) | graphics state |
+| active state `26E0F0` | 0xE0 | F(`2B5DE8`) | player state |
+| root sort arrays `26EBC0/26EEC0` | 2 x 192 words | L `2B77E8` | derived from roots |
+| mode startup owners | 0x140, 0x14, 0xA4, 0x78, 7 x 0x14 | A `2A16C0` | mixed |
+| action counts `26E0E4` | 0x7C | L `2B19B0` | mutable |
+| action rows `26E0E8` | 403 | L `2B19B0` | source copy |
+| action graphics `26E1CC` | 0x300 | L `2B19B0` | mutable |
+| script actor pool `273730` | 20 x 0x170 | A `2BE1D0`, `2BE3B8` | mutable VM state |
+| script source handles `273780` | 20 words | A `2BE1D0` | resource references |
+| script secondary handles `2737D0` | 20 words | L `2BEAD4` | resource references |
+| script globals `26DCC8` | 0x408 | A `2A16C0`, `2BEDD0` | mutable |
+| mode control `26E1C0` | 0x38 | A `2A09B0` | mutable |
+| event word `26DF10` | 4 | A `2A16C0`, F(`2B8FC8`) | mutable |
+| scripted input `26DFE4/EC/F0/F4` | four words | L `2B7E50`, F(`2B7518`) | mutable |
+| indexed canvas | 256 x 212 | A `2A16C0` | mutable drawing |
+| palette lookup | 256 x 4 | A `2B96C8` | source-derived |
 ## Actor update globals under audit
 
 | VA | Static ELF word | Proven write | Reader and open link |
@@ -47,8 +44,7 @@ Its type-2 action cases are `2`, `3`, `4`, `9`, `0x15`, `0x1B`, and
 Mode-zero type-1 classes `0x1B` and `0x1C` use ELF jump table
 `0x4BECE4` entries `27` and `28`; both reach `0x2A9FB8` and call
 `0x2AB080`. That handler first calls `0x2ADB08`, whose return controls
-whether the rest of the update runs. These are call graph facts, not a
-complete port of the state effects.
+whether the rest of the update runs. These are call graph facts.
 
 ### Type-2 common tail dependencies
 
@@ -65,5 +61,4 @@ complete port of the state effects.
 
 The same `0x2B1A48` tail increments `0x26DCE0`, increments an action
 count in the mutable `0x26E0E4` table, and can queue numeric effects,
-spawn another actor, or mark one for release. Its collision scan
-`0x2B8518` still needs a bounded source port before a complete tick.
+spawn another actor, or mark one for release.
