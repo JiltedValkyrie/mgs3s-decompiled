@@ -6,7 +6,8 @@ This page records the outer frame handled by the Disc 2 resident code. It
 does not assign host, list, or join meaning to packet types or fields.
 
 Source: `src/disc2/mgs3_n_main/auto/stage_00180000.c`, functions
-`0x00199210`, `0x00199548`, `0x00199708`, `0x001BA4C0`, `0x001BCDF0`,
+`0x00189A80`, `0x00199210`, `0x00199548`, `0x00199708`, `0x001A3DD8`,
+`0x001A4810`, `0x001A5580`, `0x001A7C60`, `0x001BA4C0`, `0x001BCDF0`,
 `0x001BD070`, `0x001BD238`, `0x001BD500`, and `0x001BDEA8`;
 `src/disc2/mgs3_n_main/r5900/shimmed_00180000.c`, functions `0x0018E528`
 and `0x0018E9E8`; and `src/disc2/mgs3_n_main/auto/stage_001c0000.c`,
@@ -68,7 +69,7 @@ and `ent_smap.irx`. The `ent_smap.irx` payload contains `dev9`, `smap`, and
 DEV9/EENet/SMap stack is present.
 
 The decoded `ent_smap.irx` is 31,357 bytes. Its `.text` section occupies file
-offsets `0xA0–0x50A0`; the module is stripped and `objdump -t` exposes no
+offsets `0xA0-0x50A0`; the module is stripped and `objdump -t` exposes no
 symbols. The module has DEV9/SMap startup strings, but the checked IRX code
 does not identify an EE callback target or a writer for the provider's receive
 queue. This is an unresolved link, not evidence that the producer is absent.
@@ -90,9 +91,25 @@ is the queue consumer; the lower packet-arrival producer remains unknown.
 For transmit, `0x001E3CD8` operation 9 calls `0x001E3A90`, which builds the
 IPv4/UDP packet and routes it through `0x001BA4C0`. The route calls the
 selected interface object's function pointer at `+0xC0` with the packet and
-interface arguments. That indirect dispatch is proven, but the installed
-callback target is not identified in the resident source or the checked
-`ent_smap.irx` range.
+interface arguments. Two EE constructors install callbacks at that offset:
+`0x001A4810` stores `0x001A3DD8`, and `0x001A7C60` stores `0x001A7848`.
+The first constructor is called for an object set up by `0x00189A80`; the
+second is called for a separate object allocated by `0x001A5580`.
+
+The raw expanded resident image `orig/disc2/net/mgs3_n_main.elf` has `.text`
+at VA `0x00100000`, file offset `0x1000`, size `0x178320`. In that mapping,
+the `0x001A4810` callback store is at VA `0x001A4848`, file offset `0xA5848`;
+the value `0x001A3DD8` is formed at `0x001A482C`. The `0x001A7C60` callback
+store is at VA `0x001A7CE4`, file offset `0xA8CE4`; its value
+`0x001A7848` is formed at `0x001A7CC4`.
+
+`0x001BA4C0` selects an interface through route state (`iVar25` comes from
+`*(iVar24 + 0x48)` on one path and `*(iVar15 + 0x0C)` on another) before
+calling its `+0xC0` pointer. The selected object uses fields `+0x30` and
+`+0x40`, matching the first constructor's flags and MTU fields. No traced
+pointer assignment proves that either constructor's object is the object
+selected by `0x001BA4C0`. The route-pointer identity edge remains unresolved;
+neither callback is established as the selected transmit target.
 
 The traced open path at `0x0018E528` opens provider type 2, mode 1 for the
 supplied remote IPv4 endpoint and reaches operation 4 at `0x001D77C8`. No
