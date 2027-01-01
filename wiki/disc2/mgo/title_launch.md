@@ -1,8 +1,9 @@
 # MGO title launch path
 
-This page records the raw call path from title callback `fcn_00382DF8` into
-the resident `LoadExecPS2` call. It does not connect the `ONLINE MODE` label to
-activation of title GCX procedure 57.
+Confirming `ONLINE MODE` on controller row 0 dispatches title GCX procedure 57
+with row argument 0. Its callback `fcn_00382DF8` selects path index 2 for
+`MGS3_N.ELF`. The static trace establishes the route. The input event and
+completion of the resident `LoadExecPS2` guards still need runtime evidence.
 
 ## Title callback arguments
 
@@ -30,9 +31,9 @@ handler `cmd_082bc9` at `0x0011A958` reads the callback hash, resolves its
 title character function, and invokes it (`src/main/gcl_stage.c`). Therefore
 procedure 57's static command path passes index 2 to `fcn_00382DF8` if
 procedure 57 runs.
-The title GCL main block and all 72 procedure blocks contain no static
-`CALL 57`. No edge from the displayed `ONLINE MODE` row to procedure 57 has
-been established.
+The title actor reads the procedure ID from the selected controller row.
+This indirect call explains the absence of a static `CALL 57` in the main
+block and all 72 procedure blocks.
 
 Raw main code at `0x00100A90` returns the dword at
 `0x001C5F78 + 4 * index`. The table contents in
@@ -46,10 +47,6 @@ Raw main code at `0x00100A90` returns the dword at
 | 3 | `0x00205220` | `cdrom0:\NTCNF\MAIN.ELF;1` |
 | 4 | `0x0020CDC0` | Runtime contents unresolved |
 | 5 | `0x00000000` | Null |
-
-Index 2 resolves to the MGO ELF path when procedure 57 reaches the callback.
-The remaining title edge is the displayed `ONLINE MODE` row to activation of
-procedure 57; its label alone does not establish that route.
 
 ## Title label and callback evidence
 
@@ -65,26 +62,74 @@ table has 72 entries; the main-offset word at file offset `0xB3B0` is
 `0x729F`, so the main block starts at `0x12653`. Procedure 57 has table value
 `0x70C3` and starts at `0x12477`. Its two `cmd_082BC9` commands begin at
 `0x12479` and `0x12483`; the latter carries hash `0x00E7A1D7` and `Small(2)`.
-No main or procedure block contains `CALL 57`. The display-table row and this
-GCX command are both real data, but their activation edge is not established.
 
-## ONLINE MODE row dispatch boundary
+## ONLINE MODE label and selection
 
-The seven-row key table starts at title VA `0x00276888` (file offset
-`0x10C88`) with stride `0x1C`. `fcn_003B9AF8` compares each row's dword at
-`+0x04` and returns its zero-based row index. Row 3's key is `0x0055B182` at
-VA `0x002768E0` / file offset `0x10CE0`. The separate display table uses
-stride `0x20`; row 3 at VA `0x00276C80` / file offset `0x11080` points to
-`ONLINE MODE` at VA `0x004E0E10` / file offset `0x27B210`.
+The English display table at title VA `0x00276C20` (file offset `0x11020`)
+holds key and string-pointer pairs. The loop at VA `0x003BE3C4` (file offset
+`0x1587C4`) advances by eight bytes. Entry 14, counted from zero, holds key
+`0x008152D4` at VA `0x00276C90` (file offset `0x11090`) and the pointer to
+`ONLINE MODE` at `0x00276C94`. The seven controller rows use a separate
+table at VA `0x00276888` (file offset `0x10C88`) with stride `0x1C`.
+
+The title actor requests layout `0x00324D2E` at VA `0x003B9FE8` to
+`0x003B9FFC` (file offsets `0x1543E8` to `0x1543FC`). In `324d2e.la2`,
+the descriptor table at `0x38` begins with two 16-bit fields and a 40-byte
+header. Descriptors start at `0x64`. The loader adds `0x2C` to the
+table base and copies the key to node offset `+0x0C` at VAs `0x00437C00`
+to `0x00437C10` (file offsets `0x1D2000` to `0x1D2010`). It advances by
+`0x14` for each fixed descriptor at VA `0x00437CCC` (file offset `0x1D20CC`).
+
+- Descriptor `0x348` holds key `0x008152D4`, node 38 and parent 34.
+  Its text record at `0x10DC` contains `ONLINE MODE` at `0x1130`. Group 34
+  has its descriptor at `0x2F8`. The animation reader resolves track node
+  indices at VA `0x00440C54` (file offset `0x1DB054`) through the node table.
+- The selection routine reads `actor+0x100` and plays the row's `+0x08`
+  animation at VAs `0x003B9C58` to `0x003B9C70` (file offsets `0x154058`
+  to `0x154070`). Row 0 holds `0x00A6B9D0` at VA `0x00276890` (file offset
+  `0x10C90`). The LA2 entry at `0x4A00` points to animation `0x35E8`.
+  Tracks at `0x3610` and `0x3628` target group 34 and its child 35 with
+  keyframes `0x2850` and `0x28F8`. All six other rows use `0x2874` and
+  `0x291C` for that pair. Only row 0 selects the `ONLINE MODE` group.
+
+## Confirm dispatch
+
+Procedure 56 starts at `180720.gcx` offset `0x1239A`. Both branches supply
+option `O` with integer 57 at `0x123BE` and `0x12407`. The character-table
+pair at title VA `0x00266D10` (file offset `0x1110`) maps hash `0x008C301C`
+to `fcn_003BA1B0`. Its option `O` handler stores the first integer at VA
+`0x003BA1DC` (file offset `0x1545DC`) into row 0's `+0x14` slot at VA
+`0x0027689C` (file offset `0x10C9C`).
+
+1. The selection loop stores the row at `actor+0x100` at VA `0x003B9E18`
+   (file offset `0x154218`). With the selection steady, the input test at
+   VA `0x003B9E44` (file offset `0x154244`) calls `fcn_003ACB58` with
+   action 0. Success sets `actor+0x110` and `actor+0x108` at VAs
+   `0x003B9E60` and `0x003B9E68` (file offsets `0x154260` and `0x154268`).
+2. The actor registers its destructor at VAs `0x003BA128` to `0x003BA12C`
+   (file offsets `0x154528` to `0x15452C`). After the animation finishes,
+   the actor calls `actor_destroy` (`0x00121A08`) at VA `0x003B9D20` (file offset
+   `0x154120`). The destructor at VA `0x003B9F18` (file offset `0x154318`) tests
+   `actor+0x108` at VA `0x003B9F44` (file offset `0x154344`). On confirm,
+   VA `0x003B9F50` (file offset `0x154350`) loads the row into `a1`.
+   The call at VA `0x003B9F68` (file offset `0x154368`) loads `a0` in its
+   delay slot at VA `0x003B9F6C` (file offset `0x15436C`) from
+   `0x00276888 + 0x1C * row + 0x14`. For `ONLINE MODE`, the helper receives
+   `a0=57` and `a1=0`.
+3. At VAs `0x003B9A30` to `0x003B9A58` (file offsets `0x153E30` to
+   `0x153E58`), the helper stores the row at `sp+0x10`, sets the argument
+   count to one and points `a1` at the frame on the stack. It calls
+   `gcl_call_proc` at `0x00124A50` with procedure 57 and one argument, 0.
+
+## Other title calls
 
 The title GCX main block's `0x000D86` command begins at file offset `0x1268D`.
 Its branch block for GCL bit-variable `0x14070DCE` contains `CALL 50` at
 `0x126F3`. Procedure 50's table entry is file offset `0xC8`, value `0x6F22`;
 its block starts at `0x122D6`. The command at `0x122D8` sets option `U` to
 `0x0055B182`, then the block calls procedure 54 at `0x122E9`. That key matches
-row 3 of the seven-row table. This proves the GCX row-3 branch and its
-procedure-54 follow-up. It does not establish that the bit is a confirm input
-or that this branch launches procedure 57.
+controller row 3 at VA `0x002768E0` (file offset `0x10CE0`). Option `U`
+sets the initial selection. The input test runs later in the title actor.
 
 The title has a separate dynamic procedure call site. `fcn_003BA0C0` calls
 `fcn_003B9FB8` at VA `0x003BA150` / file offset `0x154550`. At VA
@@ -114,9 +159,7 @@ Shared-main handler `cmd_082bc9` at `0x0011A958` resolves the next character
 hash through the registered title character table and invokes the result.
 Title character-table setup registers the `0x00E7A1D7` / `0x00382DF8` pair;
 the registration and command-table evidence is recorded in
-[`startup.md`](startup.md). Hash resolution is proven. The remaining edge is
-the missing source value/activation trace for the dynamic procedure call and
-the title input condition that would connect `ONLINE MODE` to procedure 57.
+[`startup.md`](startup.md).
 
 ## Raw launch helper and guards
 
@@ -138,9 +181,9 @@ checks have these results:
 | `0x00103D3C` | Second argument is null | False; use the supplied stack string |
 | `0x00103D78` | `func_001163F8()` returned zero | Poll again after the `0x800` delay |
 | `0x00103D88` | `strstr(path, "CMD")` | No match; request the path through `0x00171650` |
-| `0x00103DB0` | Request result is non-positive | Error and sleep path at `0x001041B8`; a positive result continues |
+| `0x00103DB0` | Request result ≤ 0 | Error and sleep at `0x001041B8`. Positive results continue |
 | `0x00104074` | `strstr(path, "host0:")` | No match; branch to the `"CMD"` test at `0x00104108` |
-| `0x00104110` | `strstr(path, "CMD")` | No match; branch through `0x001041AC` and `0x001041A4` to `0x001040E8` |
+| `0x00104110` | `strstr(path, "CMD")` | No match. Follow `0x001041AC`, `0x001041A4`, `0x001040E8` |
 
 `func_001163F8()` returns ready only when resident words at `0x001D6540` and
 `0x001D654C` are both zero; otherwise the code repeats the poll. Before the
@@ -159,8 +202,9 @@ On the index-2 `cdrom0:` lane, the `LoadExecPS2` call receives:
 | `a2` | `0x0020CF10` | Address of the resident argument pointer cell |
 
 The title stack string is copied into the resident argument buffer before this
-call. The selected path and register values are statically established for
-index 2; whether `ONLINE MODE` selects index 2 remains open.
+call. The static trace connects `ONLINE MODE` to index 2. A runtime trace
+would need to show the confirm event, completed waits and successful hand-off
+to `MGS3_N.ELF`.
 
 ## Sources checked
 
@@ -176,6 +220,8 @@ index 2; whether `ONLINE MODE` selects index 2 remains open.
   `gcl_parse_value`).
 - `decompiled/disc3/sles_820_50_main/sub_001246B8_001246b8.c`.
 - `orig/disc2/stages/title_disc2.elf`.
+- Disc 2 title page extracts `324d2e.la2` and `180720.gcx`.
+- `src/main/actor_list.c` (`actor_destroy` at `0x00121A08`).
 - `decompiled/disc2_stages/title_disc2/sub_003B9A70_003b9a70.c`.
 - `src/disc2_stages/title_disc2/auto/stage_00380000.c` (`fcn_00382DF8` and
   `fcn_003B9AF8`, `fcn_003B9FB8`, `fcn_003BA0C0`, and title display-table
