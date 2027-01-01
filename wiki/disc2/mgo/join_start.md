@@ -2,12 +2,12 @@
 
 [Metal Gear Online index](../metal_gear_online.md)
 
-This page follows the resident endpoint-record path and the separate
-`ntmenu2` stage-selection path. The source shows a conditional remote IPv4
-endpoint setup path and a conditional stage request. The initialised registry
-contains a static `(node key 2, record key 1)` match to callback `0x001E2790`.
-Runtime reachability and endpoint role remain unproven, as does whether the
-stage request starts a playable match.
+Resident source shows a conditional remote IPv4 endpoint setup path. Raw
+`ntmenu2.elf` bytes contain a statically mapped overlay stage-selection path.
+The initialised registry contains a static `(node key 2, record key 1)` match
+to callback `0x001E2790`. Runtime loading and execution of the overlay path,
+endpoint role, and whether the stage request starts a playable match remain
+unproven.
 
 ## Slot-0 endpoint records
 
@@ -450,80 +450,124 @@ requests use slot 2. The resident response handlers parse `0x4301` and
 response layout is documented in
 [`request_response.md`](request_response.md).
 
-The `ntmenu2` overlay callback at address `0x00360300` copies the `0x4305`
-response buffer into its actor at `+0x50`. That copy includes actor arrays
-at offsets `0x284` and `0x294`, the same arrays read by the stage-selection
-property producer. Procedure 6, case 1, issues the stage command with literal
-`n001a` when the selected stage byte is 1. The full stage-selection trace and
-its conditional gates are in
+Raw image code at file offset `0x85300` (header-declared overlay VA
+`0x00360300`) copies the `0x4305` response buffer into its actor at `+0x50`.
+That copy includes actor arrays at offsets `0x284` and `0x294`, the same arrays
+read by the stage-selection property producer. Procedure 6, case 1, issues the
+stage command with literal `n001a` when the selected stage byte is 1. The full
+stage-selection trace and its conditional gates are in
 [`stage_selection.md`](stage_selection.md).
 
-The data-layout path from the `0x4305` response into these actor arrays is
-proven. The following static overlay-source callback chain extends that
-result through `0x4310`/`0x4311`, `0x4316`/`0x4317`, and the state-8 procedure
-call. This proves conditional state mechanics, not that the retail dispatcher
-re-enters each state for the same actor.
+This establishes the response-to-array layout in the static image. The raw
+image also contains conditional callback paths through `0x4310`/`0x4311`,
+`0x4316`/`0x4317`, and the state-8 procedure call. It does not prove that the
+runtime dispatcher re-enters each state for the same actor.
 
 ### Conditional `ntmenu2` state chain
 
-The overlay source accesses a callback table through address `0x0061178C` and
-dispatches from the actor's halfword at `+0x38E`. Callback values and code
-addresses below are scoped to the `ntmenu2` overlay-source address space. The
-inner ELF `ntmenu2.elf` has a `PT_LOAD` with `p_offset = 0x1000` and
-`p_vaddr = 0x00266C00`, but no verified loader path ties that ELF address
-space to the `0x0034...` overlay-source addresses. No raw ELF file offsets are
-assigned to these overlay-source addresses here. The table has entries for
-states 2 through 8, but no outer caller edge proves re-dispatch of this actor
-after a state write.
+The code and callback addresses below are in the stage-overlay address space
+specified by the raw `ntmenu2.elf` stage header. The header starts at file
+offset `0x1000`; its first word is `load_addr = 0x002DC000`. The ELF has a
+separate `PT_LOAD` mapping from file offset `0x1000` to VA `0x00266C00`. For
+file offset `F`, the header-declared overlay address is
+`0x002DC000 + (F - 0x1000)`; the ELF `PT_LOAD` VA is
+`0x00266C00 + (F - 0x1000)`. For example, file offset `0x85D78` maps to overlay
+VA `0x00360D78` and `PT_LOAD` VA `0x002EB978`. These are two address spaces
+for the same bytes. The overlay values below are not `PT_LOAD` VAs.
 
-| State transition | Overlay-source call/state flow | Required condition |
+At file offset `0x85D78` (overlay VA `0x00360D78`), the raw dispatcher reads
+the actor state halfword at `+0x38E`, rejects values at or above 11, loads a
+pointer from `0x0061178C + state * 4`, then jumps through that pointer. The
+11-entry table is at file offset `0x33678C` (overlay VA `0x0061178C`). Each
+entry points to a thunk, and each thunk jumps to a callback. The verified
+state-index, thunk, and callback mapping is:
+
+| State index | Thunk overlay VA / file offset | Callback overlay VA / file offset |
+| ---: | --- | --- |
+| 0 | `0x00360DD0` / `0x85DD0` | `0x00360168` / `0x85168` |
+| 1 | `0x00360DE4` / `0x85DE4` | `0x003601E0` / `0x851E0` |
+| 2 | `0x00360DF8` / `0x85DF8` | `0x00360368` / `0x85368` |
+| 3 | `0x00360E0C` / `0x85E0C` | `0x003605A8` / `0x855A8` |
+| 4 | `0x00360E20` / `0x85E20` | `0x003606B8` / `0x856B8` |
+| 5 | `0x00360E34` / `0x85E34` | `0x00360738` / `0x85738` |
+| 6 | `0x00360E48` / `0x85E48` | `0x00360880` / `0x85880` |
+| 7 | `0x00360E5C` / `0x85E5C` | `0x003608F8` / `0x858F8` |
+| 8 | `0x00360E70` / `0x85E70` | `0x00360B58` / `0x85B58` |
+| 9 | `0x00360E84` / `0x85E84` | `0x00360BB8` / `0x85BB8` |
+| 10 | `0x00360E98` / `0x85E98` | `0x00360BD8` / `0x85BD8` |
+
+This proves the dispatcher-to-table-to-thunk-to-callback relation in the
+static image. The recovered loader source reads the stage header but does not
+show the copy or rebase call path that makes this overlay address space live.
+A same-actor runtime caller that re-enters the dispatcher after state writes
+is also unproven.
+
+The callback bodies contain these conditional state mechanics. File offsets
+and overlay VAs identify raw image bytes; they do not claim recovered C bodies
+or runtime execution.
+
+| State transition | Callback entry (overlay VA / file offset) | Conditional raw-image flow |
 | --- | --- | --- |
-| 2 → 3 | State-2 callback value `0x00360368`; the overlay-source code writes 3 at `0x003604A4` or `0x003605A0`. | These are conditional callback branches. The callback can instead write 9 or 10 on other paths; same-actor outer re-entry is unproven. |
-| 3 → 4 | State-3 callback value `0x003605A8`; the overlay-source code writes 4 at `0x003606A4`. | Actor `+0x304 != 0`. When it is zero, this callback writes state 2 at `0x0036060C`. The source of `+0x304` is not established. |
-| 4 → 5 | State-4 callback value `0x003606B8` calls `0x00194498` at `0x003606E4` (raw word `0x0C065126`). | It passes `*(actor + 0x40)` in `a0`, `actor + 0x50` in `a1`, and stack words from globals `0x00611718` and `0x0061171C`. A zero return clears actor `+0x388` and writes 5 at `0x003606FC`. The globals' argument roles are not named. |
-| 5 → 6 | State-5 callback value `0x00360738` polls `0x001977D0` at `0x003607D8` and `0x001977E8` at `0x003607E8`; result zero calls `0x0035FDB0` at `0x003607FC` and writes 6 at `0x00360824`. | Accumulated actor `+0x388` must remain below `0x1771`; operation `0x17` must complete with result zero. The wrappers query state and result for operation `0x17` using the actor handle at `+0x40`. |
-| 6 → 7 | State-6 callback value `0x00360880` calls `0x001978E8` at `0x003608A8` and writes 7 at `0x003608C0`. | The call passes the handle at actor `+0x40`. Resident `0x001978E8` sends `0x4316` on slot 2 and sets operation `0x19` to state 1 only when submission succeeds. |
-| 7 → 8 | State-7 callback value `0x003608F8` polls `0x00197988` at `0x00360980` and `0x001979A0` at `0x00360990`; it writes 8 at `0x003609A4`. | The accumulated actor `+0x388` must remain below `0x1771`; operation `0x19` must complete with result zero. `0x4317` handler `0x00194E68` sets operation `0x19` state 2 and stores its result. |
+| 2 to 3 | `0x00360368` / `0x85368` | Writes state 3 at overlay `0x003604A4` / file `0x854A4` or overlay `0x003605A0` / file `0x855A0`. Other branches can write 9 or 10. |
+| 3 to 4 | `0x003605A8` / `0x855A8` | If actor `+0x304 != 0`, writes state 4 at `0x003606A4` / file `0x856A4`; when zero, writes state 2 at `0x0036060C` / file `0x8560C`. The producer of `+0x304` is unknown. |
+| 4 to 5 | `0x003606B8` / `0x856B8` | Calls `0x00194498` at `0x003606E4` / file `0x856E4` with `a0 = *(actor + 0x40)`, `a1 = actor + 0x50`, and stack words from globals `0x00611718` and `0x0061171C`. On zero return, clears actor `+0x388` and writes state 5 at `0x003606FC` / file `0x856FC`. |
+| 5 to 6 | `0x00360738` / `0x85738` | Polls `0x001977D0` at `0x003607D8` / file `0x857D8` and `0x001977E8` at `0x003607E8` / file `0x857E8`. If actor `+0x388 < 0x1771` and operation `0x17` completes with result zero, calls `0x0035FDB0` at `0x003607FC` / file `0x857FC` and writes state 6 at `0x00360824` / file `0x85824`. |
+| 6 to 7 | `0x00360880` / `0x85880` | Calls `0x001978E8` at `0x003608A8` / file `0x858A8` with the handle at actor `+0x40`, then writes state 7 at `0x003608C0` / file `0x858C0`. Resident `0x001978E8` sends `0x4316` on slot 2 and sets operation `0x19` to state 1 only on successful submission. |
+| 7 to 8 | `0x003608F8` / `0x858F8` | Polls `0x00197988` at `0x00360980` / file `0x85980` and `0x001979A0` at `0x00360990` / file `0x85990`. If actor `+0x388 < 0x1771` and operation `0x19` completes with result zero, writes state 8 at `0x003609A4` / file `0x859A4`. |
 
-State 4 is therefore the overlay-source caller edge for the operation-`0x17`
-sender: it passes the same actor's `+0x50` response data to `0x00194498`, and
-state 5 polls operation `0x17` through that actor's `+0x40` handle. The resident
-sender `0x00194498` serialises that payload as `0x4310` and sets operation `0x17`
-state 1 after successful submission (`stage_00180000.c`, file offset
-`0x95498`); response handler `0x00194838` accepts `0x4311`, writes operation
-`0x17` state 2, and stores its result (file offset `0x95838`). These code
-edges do not name the messages as join-ready or match-start events.
+State 4 is the static raw-image caller of resident sender `0x00194498`.
+That sender serialises actor data as `0x4310` and sets operation `0x17` state
+1 after successful submission (`stage_00180000.c`, VA `0x00194498`, file
+offset `0x95498`). Resident response handler `0x00194838` accepts `0x4311`,
+writes operation `0x17` state 2, and stores its result (file offset
+`0x95838`). The callback at state 5 polls that operation. These code edges do
+not name the messages as join-ready or match-start events.
 
-The next static request is `0x4316`, sent by `0x001978E8` (main ELF file
-offset `0x988E8`) with operation index `0x19`. Handler `0x00194E68` receives
-`0x4317`, sets operation `0x19` state 2, and stores its result (file offset
-`0x95E68`). A zero result lets the state-7 callback write state 8. The
-overlay state-8 callback value `0x00360B58` calls `0x0034B248(3)` only when
-actor `+0x38C != 0`; the helper reads the procedure number at the root actor's
-`+0x60` before calling the resident executor. In the
-`180720.gcx` procedure-13 path, case 3 reaches procedures 12, 9, and 6. The
-`n001a` command remains conditional on the selected stage byte being 1, as
-described above.
+The state-6 callback reaches resident `0x001978E8`, which sends `0x4316`
+(main ELF file offset `0x988E8`) with operation index `0x19`. Handler
+`0x00194E68` receives `0x4317`, sets operation `0x19` state 2, and stores its
+result (file offset `0x95E68`). A zero result lets the state-7 callback write
+state 8.
 
-The exact unresolved runtime edge is the caller that re-enters the overlay
-dispatcher value `0x00360D78` with this same actor after the writes to states
-3 through 8. The loader mapping from this overlay address space to the inner
-ELF `PT_LOAD` remains unproven.
-The state-3 gate field `actor + 0x304` also has no proven producer. Therefore
-the static chain does not establish that the `0x4310` request is reached in a
-live MGO flow, that a `0x4311` reply reaches the same actor's state-5 poll, or
-that the procedure's stage request reaches the map loader. No source edge
-links the slot-2 `0x430x` flow to the slot-0 `0x2003` records or to
-`0x00190290`. The `n001a` request does not establish that a selected endpoint
-connected or that a playable match began.
+At state 8, callback `0x00360B58` (file offset `0x85B58`) reads actor `+0x38C`.
+If zero, it increments that field and returns. If nonzero, it calls
+`0x0034B248(3)` at overlay VA `0x00360B90` (file offset `0x85B90`), writes
+state 11 at `0x00360BA0` (file offset `0x85BA0`), and requests actor
+destruction. The helper reads the root actor pointer from `0x002DC0F0`, reads
+its procedure number at `+0x60`, and calls resident executor `0x00125968` with
+argument 3. In `180720.gcx`, procedure 13 case 3 reaches procedures 12, 9, and
+6. Procedure 6 issues the stage command with literal `n001a` only when the
+selected stage byte is 1. This is the strongest static state-8-to-script edge;
+its runtime actor dispatch and selected property values remain unproven. See
+[`stage_selection.md`](stage_selection.md).
+
+The `ntmenu2` GCX contains token `0x37C884`. The MGO resident parser table maps
+that token to handler `0x0011B720` (`src/disc2/mgs3_n_main/auto/stage_00100000.c`,
+static table at VA `0x0023A340`, raw main-ELF file offset `0x13B340`). That
+handler conditionally copies its parsed stage string to the MGO context at
+`*(0x0023A4B8) + 0x24` and sets bit 1 in `0x002C6B78`. In a later registered
+callback pass, `0x001049D0` can call stage-request creator `0x00106F40` when
+its state checks pass and bit `0x40` is clear. The request starts an
+asynchronous `STGDEC` load. The exact MGO evidence and loader queue are in
+[`startup.md`](startup.md).
+
+This stops at a conditional stage-request creation. No runtime path proves
+that a live `0x4311` completion supplies token `0x37C884`, that its handler
+runs before a later `0x001049D0` pass, or that the stage decoder completion
+activates the loaded overlay. The separate outer caller that re-enters
+dispatcher `0x00360D78` with the same actor after earlier state writes is also
+unproven. The state-3 callback reads actor `+0x304`, but no producer for that
+field has been established; no parent-actor writer is claimed here. The static
+state chain does not prove that a selected endpoint connected or that a
+playable match began.
 
 ## Open edges
 
 - `0x2003` record to remote IPv4 endpoint setup: setup primitive proven;
   caller and record role remain open.
 - Same-actor state-dispatch re-entry after response copy and through states
-  3 → 8: the conditional overlay-source mechanics and operation callbacks are
-  proven; the outer caller edge and state-3 field producer remain open.
+  3 → 8: conditional raw overlay-image mechanics and resident operation
+  callbacks are proven; the outer caller edge and state-3 field producer remain open.
 - Procedure-6 `n001a` request to map loading and playable gameplay: command
   gates are proven; the loader-completion handoff remains open.
 - Endpoint setup to match start: no source edge proven.
