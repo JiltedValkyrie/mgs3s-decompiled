@@ -282,6 +282,15 @@ selection that callback is `0x001E2790`; its guarded operation-4 branch calls
 to `6` (TCP). On success, `0x0018E528` stores the already-created endpoint
 handle through the selected output slot.
 
+The operation-4 branch sets `iVar8 + 0x18` to `2` and reaches the
+`0x001DF728` transmitter at call site VA `0x001E2AE8` (file offset
+`0xE3AE8`). `0x001DF728` uses that value to index the TCP control-byte table
+at VA `0x00242270`; raw ELF byte `0x00242272` (file offset `0x143272`) is
+`0x02`, and the transmitter writes it to the TCP flags byte. This is SYN, so
+this selected endpoint path initiates TCP to the supplied IPv4 address. The
+source does not identify that address as a matchmaker or player host, and this
+setup contains no local listen or accept path.
+
 The outbound transfer wrapper `0x001BD070` resolves that endpoint handle and
 calls its `+0xC4` method, initialised to `0x001D1CF0` by `0x001D1540`. On the
 branch where its internal flag `piVar16[6]` is zero, `0x001D1CF0` dispatches
