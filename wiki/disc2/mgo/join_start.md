@@ -601,7 +601,7 @@ or runtime execution.
 | State transition | Callback entry (overlay VA / file offset) | Conditional raw-image flow |
 | --- | --- | --- |
 | 2 to 3 | `0x00360368` / `0x85368` | Writes state 3 at overlay `0x003604A4` / file `0x854A4` or overlay `0x003605A0` / file `0x855A0`. Other branches can write 9 or 10. |
-| 3 to 4 | `0x003605A8` / `0x855A8` | If actor `+0x304 != 0`, writes state 4 at `0x003606A4` / file `0x856A4`; when zero, writes state 2 at `0x0036060C` / file `0x8560C`. The producer of `+0x304` is unknown. |
+| 3 to 4 | `0x003605A8` / `0x855A8` | If actor `+0x304 != 0`, writes state 4 at `0x003606A4` / file `0x856A4`; when zero, writes state 2 at `0x0036060C` / file `0x8560C`. The [child result](match_creation.md) comes through the pointer at child `+0x48`. |
 | 4 to 5 | `0x003606B8` / `0x856B8` | Calls `0x00194498` at `0x003606E4` / file `0x856E4` with `a0 = *(actor + 0x40)`, `a1 = actor + 0x50`, and stack words from globals `0x00611718` and `0x0061171C`. On zero return, clears actor `+0x388` and writes state 5 at `0x003606FC` / file `0x856FC`. |
 | 5 to 6 | `0x00360738` / `0x85738` | Polls `0x001977D0` at `0x003607D8` / file `0x857D8` and `0x001977E8` at `0x003607E8` / file `0x857E8`. If actor `+0x388 < 0x1771` and operation `0x17` completes with result zero, calls `0x0035FDB0` at `0x003607FC` / file `0x857FC` and writes state 6 at `0x00360824` / file `0x85824`. |
 | 6 to 7 | `0x00360880` / `0x85880` | Calls `0x001978E8` at `0x003608A8` / file `0x858A8` with the handle at actor `+0x40`, then writes state 7 at `0x003608C0` / file `0x858C0`. Resident `0x001978E8` sends `0x4316` on slot 2 and sets operation `0x19` to state 1 only on successful submission. |
@@ -648,10 +648,7 @@ that a live `0x4311` completion supplies token `0x37C884`, that its handler
 runs before a later `0x001049D0` pass, or that the stage decoder completion
 activates the loaded overlay. The factory-to-scheduler callback edge is
 statically proven, but the live caller path and state advancement through
-network replies remain open. The state-3 callback reads actor `+0x304`, but
-no producer for that field has been established; no parent-actor writer is
-claimed here. The static state chain does not prove that a selected endpoint
-connected or that a playable match began.
+network replies remain open.
 
 ## Open edges
 
@@ -662,7 +659,7 @@ connected or that a playable match began.
   caller and record role remain open.
 - Same-actor state-dispatch re-entry after response copy and through states
   3 → 8: conditional raw overlay-image mechanics and resident operation
-  callbacks are proven; the outer caller edge and state-3 field producer remain open.
+  callbacks are proven; the live caller and repeated dispatch remain open.
 - Procedure-6 `n001a` request to map loading and playable gameplay: command
   gates are proven; the loader-completion handoff remains open.
 - Endpoint setup to match start: no source edge proven.
