@@ -1,0 +1,94 @@
+# MGO join and start path
+
+[Metal Gear Online index](../metal_gear_online.md)
+
+This page follows the resident endpoint-record path and the separate
+`ntmenu2` stage-selection path. The source proves remote IPv4 endpoint setup
+and a conditional stage request. It does not prove how the endpoint record
+is selected at runtime, what role it serves, or that the stage request starts
+a playable match.
+
+## Slot-0 endpoint records
+
+The slot-0 handler `0x00190878` in
+[`stage_00180000.c`](../../../src/disc2/mgs3_n_main/auto/stage_00180000.c)
+routes message type `0x2002` to `0x001909D0`, `0x2003` to `0x00190A58`, and
+`0x2004` to `0x00190BE0`.
+
+- `0x2002` begins a batch when the active flag is clear. It sets
+  `handle + 0x1370` to 1 and resets count `handle + 0x1374` to 0.
+- `0x2003` reads and stores 0x30-byte records at
+  `handle + 0x1378 + index * 0x30`. Each record has a 15-byte field at
+  `+0x19` and a 16-bit field at `+0x2A`.
+- `0x2004` ends a batch when the active flag is set. It calls
+  `0x0018EE50(handle, 10, 2)`, then clears `handle + 0x1370`. This writes
+  state-array entry 10; it is not named as an event.
+
+The `0x2003` parser is at `0x00190A58` in
+[`shimmed_00180000.c`](../../../src/disc2/mgs3_n_main/r5900/shimmed_00180000.c).
+It accepts record indices 0 through 199. It does not check the active flag.
+The source does not give the record fields a semantic name. A resident
+outgoing builder for types `0x2002`, `0x2003`, or `0x2004` was not found;
+the generic sender takes its type from the message object.
+
+## Remote endpoint setup
+
+The selector at `0x001907C8` obtains `handle + 0x1370` as the batch base
+through `0x001911C8`. Records start at `handle + 0x1378` and use stride
+`0x30`. The selector compares the dword at `handle + 0x137C + index * 0x30`
+(batch-base `+0x0C`, record `+0x04`) with a key, then returns the requested
+ordinal match. The function at `0x00190290` passes that record index to
+`0x0018F288`.
+
+`0x0018F288` in `shimmed_00180000.c` passes the selected record's field at
+`handle + 0x1391 + index * 0x30` and its 16-bit field at
+`handle + 0x13A2 + index * 0x30` to `0x0018E7B0`. The latter queues worker
+`0x00190170`, which calls `0x0018E528`. That setup opens provider type 2,
+mode 1 and builds a family-2 IPv4 address from the supplied host and port.
+The traced operation path reaches `0x001D77C8`. This proves a remote endpoint
+setup path. It does not prove a listen or accept path.
+
+After `0x0018F288` returns zero, `0x00190290` calls `0x0018ECF8`. The visible
+generated C for that helper calls `0x0018EE50(handle, 0, 0)` and writes
+`0xFFFFFF80` at `handle + 0x11AC`; it does not show an update at the selected
+slot. The generated function has PIC and unreachable-block warnings. Mode 2
+also calls `0x0018EE98`, which clears 18 connection-state records. These
+operations do not name the selected endpoint's role.
+
+An exact address search across the Disc 2 resident, `ntmenu2`, and `m001a`
+source found no direct caller of `0x00190290` beyond its definition. Its
+runtime or script caller, the key value, the record's role, and any handoff
+from endpoint setup to a match remain unproven.
+
+## Slot-2 response and stage selection
+
+The `ntmenu2` callers at `0x002E4968` and `0x002E6EB8` submit empty
+`0x4300` requests; `0x002EAD68` submits an empty `0x4304` request. Those
+requests use slot 2. The resident response handlers parse `0x4301` and
+`0x4305`; the latter fills a `0x2B4`-byte response buffer. The request and
+response layout is documented in
+[`request_response.md`](request_response.md).
+
+The `ntmenu2` callback at blob address `0x00360300` copies the `0x4305`
+response buffer into its actor at `+0x50`. That copy includes actor arrays
+at offsets `0x284` and `0x294`, the same arrays read by the stage-selection
+property producer. Procedure 6, case 1, issues the stage command with literal
+`n001a` when the selected stage byte is 1. The full stage-selection trace and
+its conditional gates are in
+[`stage_selection.md`](stage_selection.md).
+
+The data-layout path from the `0x4305` response into these actor arrays is
+proven. The script's conditional `n001a` request is also proven. The source
+does not prove that a live `0x4305` response is followed by execution of that
+stage-selection procedure. No source edge links the slot-2 `0x430x` flow to
+the slot-0 `0x2003` records or to `0x00190290`. The `n001a` request does not
+establish that a selected endpoint connected or that a playable match began.
+
+## Open edges
+
+- `0x2003` record to remote IPv4 endpoint setup: setup primitive proven;
+  caller and record role remain open.
+- Slot-2 `0x4305` data to `n001a`: shared actor-array layout and conditional
+  stage-selection procedure are proven; live execution sequence remains open.
+- Endpoint setup to match start: no source edge proven.
+- MGO host/listen path: no listen or accept path proven.

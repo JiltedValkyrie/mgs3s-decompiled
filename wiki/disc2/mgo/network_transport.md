@@ -148,20 +148,26 @@ count; it does not check the active flag. So the `0x2003` handler does not
 require records to fall between those state transitions. The code assigns no
 semantic role to the records.
 
-When batch flag at `handle + 0x1370` is clear, `0x001911C8` returns the batch
-base. Selector `0x001907C8` walks stored records at `base + 0x0C` with stride
-`0x30`, matching the first dword to its key argument and returning the
-requested ordinal match. It does not inspect the host string or port.
+When batch flag at `handle + 0x1370` is clear, `0x001911C8` returns
+`handle + 0x1370` as the batch base. Records begin at `handle + 0x1378`.
+Selector `0x001907C8` walks them with stride `0x30` and matches the dword at
+`handle + 0x137C + index * 0x30` (batch-base `+0x0C`, record `+0x04`) to its
+key argument. It returns the requested ordinal match and does not inspect the
+host string or port.
 `0x00190290` passes the selected record index to `0x0018F288`. That helper
 passes the selected record's string at `handle + 0x1391 + index * 0x30` and
 16-bit value at `handle + 0x13A2 + index * 0x30` to `0x0018E7B0`. That helper
 stores the values in shared request fields used by resident worker
-`0x00190170`, which calls `0x0018E528`. On successful connect setup,
-`0x00190290` calls `0x0018ECF8` to update per-slot state; when its mode
-argument is 2, it also calls `0x0018EE98` to clear 18 connection state slots.
-No semantic role for the key, record, or mode is established. No
-direct C or raw `n001a` reference to `0x00190290` was found; its runtime or
-script caller remains unresolved.
+`0x00190170`, which calls `0x0018E528`. After `0x0018F288` returns zero,
+`0x00190290` calls `0x0018ECF8(handle, mode)`. The visible generated C for
+`0x0018ECF8` calls `0x0018EE50(handle, 0, 0)` and writes `0xFFFFFF80` at
+`handle + 0x11AC`; it does not show an update at the selected slot `mode`.
+The generated function carries PIC and unreachable-block warnings, so these
+operations do not establish a stronger state meaning. When `mode` is 2,
+`0x00190290` also calls `0x0018EE98` to clear 18 connection state slots.
+No semantic role for the key, record, or mode is established. No direct
+C or raw `n001a` reference to `0x00190290` was found; its runtime or script
+caller remains unresolved.
 
 `0x0018E528` opens provider type 2, mode 1 with `0x001BC7B0(2, 1, 0)`,
 builds a family-2 IPv4 address from those values, and submits it through
