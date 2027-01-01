@@ -670,6 +670,27 @@ The following overlay addresses use the payload base `0x002DC000` in
 `src/disc2_net_stages/ntmenu2/auto/stage_002c0000.c` uses wrapper base
 `0x00266C00`. Its `fcn_002d53f8` corresponds to payload `0x0034A7F8`.
 
+The [agreement and account handoff](startup.md#agreement-and-account-handoff)
+identifies one incoming path to the connection actor. The following branches
+are conditional on menu input, successful actor creation and update guards.
+
+- `NewOLMAccount` calls `0x00354EF0` at `0x00355330`. One initialisation
+  branch selects state 0 at `0x0035523C`. In state 0, a positive return
+  from `0x00375B60` with selection `+0x8460` equal to zero enters the
+  input path at `0x0035279C`. It sets state 3 at `0x003527F8`.
+- State 3 calls `0x00377B20` at `0x00352EDC`. With return 2 and field
+  `+0x848C` equal to 3, the calls at `0x00352F54` and `0x00352F90` check
+  the lengths of the strings at root `+0x6C` and `+0x7C`. Lengths of
+  3-15 and 6-15 bytes respectively lead to state 21 at `0x00352FC8`.
+- Table `0x00610DD0[21]` leads through `0x00354E88` to `0x00354858`.
+  This is the call path to `NewOLMConnectServer(0)` in step 2 below.
+  The other direct calls in this overlay at `0x0034B060` and `0x0035973C`
+  pass 2 and 1 respectively. Neither takes the initial state-0 branch
+  at `0x0035869C`. The
+  [lobby menu path](join_start.md#static-reachability-from-the-script-to-the-lobby-menu)
+  has separate resident checks. Its existence does not establish that
+  a failed DNAS attempt can start a new slot 0 request.
+
 1. Command `0x6592A7` maps to `0x0011B800` at resident `0x0023A350`.
    It resolves the actor through `0x00104C70` and calls the result at
    `0x0011B844`. The overlay pair at payload `+0xA8` maps `0xCCBEFE` to

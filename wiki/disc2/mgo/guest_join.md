@@ -6,9 +6,12 @@ A guest can reach the same stage-selection procedure as a host. The guest needs
 a peer connection, a completed member update and a received selection index.
 A successful lobby reply alone does not select the map.
 
-Addresses refer to two ELF files extracted locally from PAL Disc 2.
+The [PAL Disc 2 extractor](../../../tools/extract_disc2.py) reads
+`MGS/NET/MGS3_N.ELF` and `MGS/NET/STAGE_N.DAT`. Addresses refer to local
+files after extraction and resident unpacking.
 The resident image is `orig/disc2/net/mgs3_n_main.elf` and the menu
-overlay is `orig/disc2/net_stages/ntmenu2.elf`.
+overlay is `orig/disc2/net_stages/ntmenu2.elf`. The later `n001a` trace
+uses `orig/disc2/net_stages/n001a.elf` with the same overlay mapping.
 Subtract `0xFF000` and `0x2DB000` respectively for file offsets.
 The resident sources are `src/disc2/mgs3_n_main/auto/stage_00180000.c`
 for the lobby and `stage_00140000.c` for peer and property handling.
@@ -94,6 +97,8 @@ is 1 or 2, and up to 16 values from `0x00370A70` against `0x00370720`.
 
 ## Host address and port
 
+Operation `0x1A` pairs `0x4320` with `0x4321` on slot 2.
+
 List row byte `+0x15` selects the password input path through state `0x19`
 or direct state `0x1A`. At `0x0035E638–0x0035E6D4` the actor passes the
 selected game ID and either `actor+0x200E` or null to `0x0036EDB8`.
@@ -107,7 +112,6 @@ State 0 calls `0x00194F08` at `0x0036E690`. A supplied password needs
 buffer and copies a supplied string. At `0x00194FCC–0x0019500C`, `0x4320`
 carries the four-byte game ID followed by 16 password bytes, even when empty.
 Mode 0 of `0x00199790` at `0x00195000` turns 20 logical bytes into 24 bytes.
-This is operation `0x1A`.
 
 At `0x001925A8` the dispatcher calls `0x00195050` for `0x4321`. The first
 word is the result. Zero leads to two address and port pairs, 40 bytes in all.
@@ -128,6 +132,46 @@ timer `0x1194` and clears bit 0. A successful address conversion at
 `0x0036E57C`. The five bytes are 3 if mask 2 is set or 2 otherwise,
 then four bytes from H + `0x6840`. The returned peer pointer goes to `+0x44`.
 
+## Host check of the guest key
+
+The [host callback](match_creation.md#accepting-an-incoming-peer) receives the
+four bytes following the flag byte. The guest path at `0x0036E564 to 0x0036E580`
+copies these bytes from H + `0x6840` without swapping them. For the rest of
+this section H refers to the **host's** network handle. Member state is the
+halfword at record `+2`. The peer pointer is at `+4`.
+
+The host update at `0x00173724` calls `0x00176B70` on each member record.
+State `0x201` requires length 4 at `+0x58`. It copies the bytes at `+0x48`
+to a local word and submits that key via `0x00195208` at `0x00176CBC`.
+A length mismatch or nonzero return calls `0x00174610` with the member ID.
+A zero return enters `0x202`.
+
+| Slot-2 message | Logical body in order | Code |
+| --- | --- | --- |
+| `0x4340` | Four-byte key, big-endian | `0x00195288 to 0x001952A8` |
+| `0x4341` | Four-byte result, then four-byte key, both big-endian | `0x00195354 to 0x00195370` |
+
+These messages use a separate table from the numbered lobby operations.
+`0x0018F5D8` searches 18 records of stride `0x10` starting at H + `0x1250`.
+Each contains four words in order, active flag, key, state and result.
+`0x00195208` checks slot 2 and rejects an existing key. It reserves a record
+through `0x0018F638` before sending and sets state 1 after a successful send.
+The dispatcher at `0x001925DC` calls `0x00195308`. That handler sets state 2
+for the returned key via `0x0018F7F8` and stores the result via `0x0018F878`.
+
+State `0x202` polls `0x00197B08` at `0x00176C0C`. The poll consumes state 2.
+`0x00197B20` then reads the result and releases the keyed record. On success
+the code writes `0x203`, stores the key in property `0xA0` of group `ID + 1`,
+sets mask `0x20` at member `+8`, writes `0x210` and calls `0x00172078(peer, 1)`.
+A nonzero result calls `0x00172078(peer, 0)` and also writes `0x210`. That
+member state alone cannot show whether the peer passed the check.
+
+`0x00172078` acts only on a peer in state 5. Acceptance changes the peer
+state to 2. Rejection changes it to 6 and sets mask `0x400` at peer `+0x10`.
+Both paths call `0x00170320`. In the subsequent receive path, `0x00171B70`
+checks the stream and the low two bits at peer `+0x10`. The branch at
+`0x00171C1C` requires both bits before the peer state 8 store at `0x00171C2C`.
+
 ## Peer and property waits
 
 State 2 at `0x0036E820` requires `0x00172008(peer) == 8`. This getter reads
@@ -145,6 +189,30 @@ A negative result skips these calls but still reaches state 3.
 The normal guest initialisation at `0x00173AC4–0x00173ACC` branches to
 `0x00173C18`. It registers peer commands 7 and 11 with `0x00176240`
 at `0x00173C34` and `0x00173C54`.
+
+### Member data on stream 1
+
+The guest writes a leading byte 2, a 12-byte block and string data at
+`0x0036E8B0 to 0x0036E948`. Within the block the halfword at offset 0 comes
+from H + `0x68F8`, the word at offset 4 from the halfword at H + `0x685A`,
+and byte 8 from `0x0036FE08(H, 1)`. The first string comes from group
+`0x11` property `0x60`. If the word at block offset 4 has bit 0 set,
+the sender appends a second string from H + `0x685C` after the first
+terminator. The transmitted length is 13 plus the first string length,
+plus one and the second string length when present.
+
+On the host, member state `0x210` calls `0x00176970`, which requires a
+peer in state 8. It enters `0x211` and opens stream 1 through `0x0016F938`.
+The type-2 branch at `0x00176D78 to 0x00176EC0` reads 12 bytes then up to 32
+string bytes. It routes block offsets 0, 8 and 4 to group `ID + 1` properties
+`0xC4`, `0xC6` and `0xB0` respectively. It writes the optional string or
+zeroes to `0xB4` and the first string to `0x02`. It sets member state `0x212`
+and calls `0x00174BC0(1)`. That helper builds a mask of members at or above
+`0x212` and excludes the current ID. Its later sends depend on the registered
+records. The connection test at `0x00176EDC` calls `0x001720E0(peer, 0x7530)`.
+A zero return leads to `0x00174610`.
+
+### Waiting for the selection index
 
 1. State 3 calls `0x00175158` at `0x0036EA34`. It waits for mask
    `0x100` in `0x0028D50C` to clear after `0x00175140` sets it.
@@ -197,5 +265,91 @@ Procedure 12 at `0x12E4F` reads mode and stage through hashes `0x1E226C`
 and `0x0F3D40` before calling procedure 9 at `0x12E83`. The
 [stage-selection branches](stage_selection.md) can reach procedure 6.
 Its case 1 at `0x12500` contains token `0x37C884` at `0x12508` and the
-literal `n001a`. Actual peer traffic, live property values, overlay activation
-and the first playable update remain unverified.
+literal `n001a`.
+
+## Session and member states on `n001a`
+
+If the overlay runs, procedure 41 creates `NewOnlineGameSupervisor` through
+hash `0xC8E303`. Its initialiser calls resident `0x001747D0` at `0x003F2BDC`.
+The state at `0x0028CF20` is independent of the peer and member states.
+
+| Path | Initial state from `0x00173A38` | State written at `0x001747F4` |
+| --- | --- | --- |
+| Host, `0x0028D50C & 1` set | `0x100` | `0x102` |
+| Guest, mask 1 clear | `0x200` | `0x202` |
+
+The setter chooses the value directly through `0x00174850`. It does not
+check for an intervening `0x101` or `0x201`. In `0x00173648` the two update
+paths at `0x00173938` and `0x00173A08` call `0x00173190` on the corresponding
+exact state. The host's [mode counts](match_creation.md#which-members-count)
+use the member table separately.
+
+### Matching the session byte
+
+The peer commands below carry a session byte from `0x00174980` at
+`0x0028D50B`. The host branch of `0x00174040` increments it and writes
+session 0 property `0x6B`. The guest branch reads that property. The menu
+call to `0x00174968` above jumps to this helper. For command IDs with the
+high bit set, `0x001749E0` puts the session byte after the ID and before
+the supplied data. These are peer stream commands, separate from the
+slot-2 lobby messages.
+
+| Command | Sender and reader |
+| --- | --- |
+| `0x81` | Guest `0x003F6C04` supplies the current ID. Host `0x00177394` checks the session. |
+| `0x82` | Guest `0x003F6FC4` sends two bytes or no data. Host checks at `0x00177288`. |
+| `0x83` | Host `0x003F7478` sends the session and a mask. Guest `0x003F7B70` reads both. |
+| `0x84` | Host `0x003F8AB8` sends the phase. Guest `0x003F4D30` checks the session. |
+
+Host member states `0x212` and `0x213` share the reader at `0x00177248`.
+On a matching session, `0x81` sets member mask `0x01000000` at `+8` and
+writes state `0x213`. Command `0x82` sets mask 4 and state `0x214`. If
+present, the next two bytes set member `+1` and `+0x12` and add masks
+8 and `0x100` respectively. A direct `0x82` can therefore reach `0x214`.
+
+The host scan at `0x003F7310` runs from `NewSuperPlayer` update `0x003F68F8`.
+It can inspect IDs 0 to 15, but handles at most one eligible record per update.
+Both branches set the loop index to `0x10`, at `0x003F7434` for state `0x213`
+and `0x003F73F8` for state `0x214`. After the increment at `0x003F7450` or
+`0x003F7368`, the loop exits at the branch at `0x003F7370`.
+
+The `0x213` branch requires mask `0x01000000`, clears it
+and sends `0x83` with mask 1. The `0x214` branch clears the same bit and calls
+`0x003F74C8` at `0x003F73DC`. This can invoke [procedure 101](member_callback.md).
+It then sets the member bit in actor `+0x68`, calls `0x00174BC0(2)`, sends
+`0x83` with mask 2 and writes member state `0x216` at `0x003F7418`.
+
+### Guest player gates
+
+The guest registers handlers for `0x85`, `0x86` and `0x83` at
+`0x003F6804 to 0x003F6834`. The supervisor registers `0x84` at `0x003F2CB0`.
+Here actor offsets refer to `NewSuperPlayer` and supervisor offsets to
+`NewOnlineGameSupervisor`.
+
+1. In state 0, `0x003F6AC4 to 0x003F6B08` waits for session 0 byte 0 in
+   1 to 4 and session mask `0x100` clear. Substate 1 can send `0x81` while
+   waiting. The path at `0x003F6B88 to 0x003F6C30` requires a nonzero
+   `actor[+0x64] & 0x30`, member byte `+1` other than `0x80`, actor mask 1
+   at `+0x64`, supervisor mask 1 at `+0x350` and mask `0x400` at `+0xE0`.
+   The timeout path through substate 3 calls `0x00173E60`.
+2. The [selection callbacks](player_model.md) lead to state 4. On the
+   guest branch at `0x003F6F44` the two optional bytes of `0x82` are the
+   low bytes of actor `+0x70` and `+0x74`. A word of -1 at `+0x70` omits
+   both. The `0x83` handler ORs the received mask into actor `+0x64`.
+   The guest needs mask 2 and current member byte `+1` other than `0xFF`.
+   Substate 1 then checks supervisor `+0xE0 & 0x400`. A matching `0x84`
+   sets that bit and can update supervisor phase `+0x3AC`.
+3. Entry to state 5 at `0x003F6F18` can invoke procedure 86 via `0x003F7540`.
+   The handler at `0x003F7018` checks for a positive phase via `0x003F5D90`.
+   While supervisor `+0x350` lacks mask 1, the guest can request subtype 6
+   via `0x003F7FE8`. The host dispatch at `0x003F82B0` can reply with
+   subtype 0 and 44 bytes via `0x003F85E0`. Guest handler `0x003F8680`
+   sets mask 1 and reads the block.
+4. To reach state 6 at `0x003F719C` the guest needs that mask and actor
+   `+0x64 & 0x800`. Local message `0x00750009` sets sender mask `0x40`
+   at `0x003CE3B0`. Sender state 6 waits for masks 2 and `0x40` to clear,
+   then emits `0x0075000A` at `0x003CEB80`. Handler `0x003F7C70` sets
+   actor mask `0x800`. The state-6 handler at `0x003F71E8` simply returns.
+
+These branches establish the checks around player creation. They leave
+packet delivery, script execution and control of a live player unverified.

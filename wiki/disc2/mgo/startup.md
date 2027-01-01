@@ -216,11 +216,81 @@ The check routine reads that word at `0x00350B6C`. Value 1 takes the
 pending branch. Zero selects check state 3 at `0x00350BD8`. Other
 results reach `0x00350C08` and select check state 1 at `0x00350C18`.
 
-The IOP loops establish image setup and readiness. The menu poll
-establishes a distinct result check. A successful authentication exchange
-and a continuous path from that result to the
-[slot 0 request](network_transport.md#slot-0-service-selection) remain
-unverified.
+### Connection result and port check
+
+These are static branches in the PAL Disc 2 overlay, with separate state fields
+for each actor. The [Disc 2 manifest](../../../symbols/disc2_manifest.json)
+identifies the local images. For `orig/disc2/net_stages/ntmenu2.elf`, use
+`file offset = 0x1000 + payload VA - 0x002DC000`.
+
+The ISO's `MODULES/DNAS300.IMG` starts at sector 5,002 and spans 282,513 bytes.
+Its ROMDIR lists the same 16 ELF module names as `MODULES/IOPRP300.IMG`.
+The sizes differ for `CDVDMAN`, `CDVDFSV` and `EESYNC`. No entry is named
+DNAS. The reboot and sync calls above do not identify a DNAS service or
+establish which module handles an authentication request.
+
+In the menu overlay, `NewDnasConnect` calls initialiser `0x0036BB80` at
+`0x0036BD50`. On the asynchronous path the calls at `0x0036BC68` and
+`0x0036BC78` target `0x0031BE38` and `0x0031C948`. A negative return ends
+the attempt in connection state 3. The constructor also has a path that
+takes an initial result from its caller. The active path depends on the
+root actor's configuration. A zero result alone cannot prove a live exchange.
+
+- Connection states 0 and 1 poll `0x0031C5F0`. This copies 16 bytes from
+  `0x003141F0`, restoring the caller's word at `+0x0C`. A negative return
+  ends the attempt in state 3. An unchanged block leaves the poll pending.
+- For a changed block, status 5 stores result zero. Status 6 or 7 copies
+  the word at `+4` into the result. Message 2 in state 0 calls `0x0031C4D8`
+  and selects state 1. Status 2 in that state stores `-601`. These three
+  terminal cases select state 2 at `0x0036BA54`, `0x0036BA7C` or `0x0036BAA0`.
+- State 2 calls `0x0031C1E0` at `0x0036BAE0`. A negative return replaces
+  the saved result before state 3 makes it available to query 1.
+
+The check actor handles the result separately. State 1 advances to 2 at
+`0x00350C50`. State 2 uses the error tables at `0x006105F8` and `0x00610700`
+or a range check to select a dialogue in state 13. For example, `-601` maps
+to 510 or 534. Entries 510 and 534 in the 58-entry dispatch table at `0x00610830` lead to
+state 5, which sets bit 0 at check actor `+0x4A`. On retry, state 6 then
+recreates `NewDnasConnect` at `0x0035130C` and returns to state 0.
+
+On result zero, check state 3 sends message 1 to `NewOLMPortCheck` at
+`0x00350E00`. The root created this actor at `0x0034AECC` and stored its
+handle at `+0x2A0`. State 4 polls message 4 at `0x00350E70`. Table
+`0x00612198` selects handler `0x0036E190`, which reports 1 while bit
+`0x100` at port actor `+0x30048` is set, then returns `+0x3004C`.
+
+| Port result | Check actor response |
+| --- | --- |
+| 1 | Wait in state 4. |
+| 0 | Select state 11 at `0x00350EA4`. |
+| 2 | Show dialogue 518 via `0x00610820` and state 13. |
+| 3 | Show dialogue 519 and select state 14 at `0x00350F38`. |
+
+State 14 can move to 11 after acknowledgement of 519 at `0x0035118C`.
+This warning belongs to the port check. The DNAS error tables do not
+contain 519.
+
+### Agreement and account handoff
+
+1. Check state 11 calls `NewOLMAgreement` at `0x00350F84`. Its initialiser
+   selects a policy path via `0x00351998`, including `text/policy_eu_en.txt`
+   at `0x00610970`. It calls `HTTP_GetdocStart` at `0x00352404` and saves
+   the handle at `+0x40`. The name at `0x00612650` identifies `0x00371B58`.
+2. Agreement table `0x00610A48` dispatches the state at `+0x12048`.
+   State 0 polls the handle at `0x00351A60`. Result `0x83000000` waits,
+   zero selects state 1 and other results enter error handling. In state 1,
+   a positive return from `0x00375408` with selection `+0x12050` equal to
+   zero selects state 6 at `0x00351C0C`.
+3. State 6 calls `NewOLMAccount` at `0x00351F54`. Its update at `0x00354C80`
+   dispatches the state at `+0x844E` through table `0x00610DD0`.
+   The [account and slot 0 path](network_transport.md#slot-0-service-selection)
+   can then reach request `0x2005` if the menu and connection checks succeed.
+
+The trace establishes conditional calls only. It does not establish a
+working DNAS endpoint, a compatible authentication service, the origin of
+any DNAS service keys, a successful policy download or a live slot 0 request.
+The [resident frame table](network_transport.md#xor-key-provenance) concerns
+MGO transport. Its contents do not identify DNAS authentication material.
 
 ## Worker startup
 
