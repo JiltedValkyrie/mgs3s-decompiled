@@ -404,11 +404,13 @@ output slot pointer from `session + 0x1050 + record[+0x04] * 0x10`, then
 opens `(node key 2, record key 1)` and stores the returned handle through the
 output pointer. In this setup path, key-1 TCP would be assigned to session
 slot 2 if the selected record's `+0x04` value is 2. No checked record value
-establishes that condition. Recovered resident MGO and `ntmenu2` sources have no
-direct caller of `0x00190290`, and raw direct-JAL scans of their ELFs found
-none. An indirect runtime caller and the actual slot-2 provider remain
-unresolved. The NTMenu request-context `+0x4C` handles remain unlinked to this
-session slot, so `0x4310` transport is unresolved.
+establishes that condition. Recovered source under `src/disc2`,
+`src/disc2_net_stages`, and `src/disc2_stages` has no direct caller of
+`0x00190290`. A raw scan of all 69 ELFs under `orig/disc2` found no direct
+JAL or little-endian 32-bit literal pointer to that address. This does not
+rule out a constructed indirect call. The runtime caller and actual slot-2
+provider remain unresolved. The NTMenu request-context `+0x4C` handles remain
+unlinked to this session slot, so `0x4310` transport is unresolved.
 
 ## Endpoint record and connection path
 
