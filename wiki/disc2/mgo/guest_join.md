@@ -132,6 +132,10 @@ timer `0x1194` and clears bit 0. A successful address conversion at
 `0x0036E57C`. The five bytes are 3 if mask 2 is set or 2 otherwise,
 then four bytes from H + `0x6840`. The returned peer pointer goes to `+0x44`.
 
+This call allocates a slot on the [peer UDP socket](network_transport.md#peer-udp-socket).
+The port from `0x4321` supplies the initial destination. The receive path can
+learn a different source port for the same IPv4 address.
+
 ## Host check of the guest key
 
 The [host callback](match_creation.md#accepting-an-incoming-peer) receives the

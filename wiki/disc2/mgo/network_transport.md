@@ -2,8 +2,9 @@
 
 [Metal Gear Online index](../metal_gear_online.md)
 
-This page records the outer frame handled by the Disc 2 resident code. It
-does not assign host, list, or join meaning to packet types or fields.
+The resident code uses TCP for the service messages described here and a
+separate [IPv4 UDP socket](#peer-udp-socket) for direct peer traffic.
+The outer frame and its length checks apply to the service path.
 
 Source: `src/disc2/mgs3_n_main/auto/stage_00180000.c`, functions
 `0x00189A80`, `0x00189C78`, `0x0018E528`, `0x0018E7B0`, `0x00190170`,
@@ -496,8 +497,8 @@ protocol byte to `0x11` and routes through `0x001BA4C0`. No source edge shows
 the handle selected by `0x0018E528` reaching that record-key-2 callback or its
 route-input object. Static provider selection and both callback bodies are
 proven; retail activation, successful connection, and the endpoint's MGO role
-remain unresolved. No listen or accept setup is proven in the checked MGO
-path.
+remain unresolved on this path. The [peer socket](#peer-udp-socket) has
+its own open and bind calls.
 
 The resident receive pump at `0x0018E9E8` watches three event slots. It reads
 event IDs from `handle + 0x1050 + slot * 0x10`, calls `0x001BDEA8` with the
@@ -510,6 +511,110 @@ After `0x00199210` accepts a frame, the pump increments the receive counter at
 number at message offset `+0x08`. A mismatch sets the pump's `-0x49` result.
 The pump calls its configured error callback when one exists; without that
 callback, the source falls through to the slot handler.
+
+## Peer UDP socket
+
+Each console uses one local IPv4 UDP socket for its peer slots.
+The session's TCP slot 2 carries lobby messages such as
+`0x4321` and `0x4700`. Its handle is separate from the UDP descriptor at
+`0x0023BDC0`. The outer frame above describes the service connection.
+
+The [PAL Disc 2 extractor](../../../tools/extract_disc2.py) reads `MGS/NET/MGS3_N.ELF`
+and `MGS/NET/STAGE_N.DAT`. For the local unpacked `orig/disc2/net/mgs3_n_main.elf`
+subtract `0xFF000` from resident addresses. For `orig/disc2/net_stages/ntmenu2.elf`
+subtract `0x2DB000` from overlay addresses. The socket names below describe
+observed operations. The trace does not establish SDK symbol names.
+
+### Endpoint data on slot 2
+
+The menu root comes from `0x0034B228`. At `0x0036D8D0 to 0x0036D944` the
+menu formats the local IPv4 address at root `+0x278` and copies it to `+0x288`.
+It reads two bytes from group `0x11` property `0x84` into `+0x298` and copies
+them to `+0x29A`. The port check can replace these initial values. Table
+`0x00612144` dispatches tags `0x2102` to `0x2106` at `0x0036DC8C to 0x0036DCB0`.
+Tag `0x2104` supplies `+0x288`, used for the guest's
+[choice of address](guest_join.md#host-address-and-port).
+
+The call at `0x00357964` passes the four fields below to `0x00199078`.
+It selects slot 2 at `0x001990F0` and builds type `0x4700`. The writes at
+`0x0019912C to 0x00199154` produce a 22-byte body. The halfword writer
+`0x00199A98` puts the high byte first. A successful send at `0x00199168`
+marks operation `0x28` pending at `0x00199184`.
+
+| Body bytes | Root offset | Port check tag | Value |
+| --- | --- | --- | --- |
+| 0 to 1 | `+0x29A` | `0x2106` | Port |
+| 2 to 17 | `+0x278` | `0x2103` | 16 bytes of IPv4 address text |
+| 18 to 19 | `+0x298` | `0x2105` | Local port argument |
+| 20 to 21 | `+0x29C` | `0x2102` | Port check flags |
+
+### Bind and close
+
+At `0x0036DD3C`, `0x0036D6E8` clears mask `0x300` from the flags for the
+test. Values 0 to 2 after masking skip the open call. Otherwise `0x0036DD70`
+passes root `+0x298` to `0x0016EF78`. The other arguments come from address
+text at `+0x233` and the port at `+0x276`. They supply a separate destination
+for the 20-byte send at `0x0016FE68`.
+
+1. Network state `0x0023BDA8` must be 5. At `0x0016EF84 to 0x0016EFB0`,
+   the port defaults to `0x2BAD` (11181) only when the 16-bit argument is
+   zero. At `0x0016EFC0`, `0x001BC7B0(2, 2, 0)` opens the socket through
+   `0x001D1540`.
+2. The 16-byte address has family byte 2 at `+1`, the port in network order
+   at `+2` via `0x0019CF38` and four local IPv4 bytes at `+4` from
+   `0x0016F1F0`. The query at `0x0016EF34` supplied those bytes at `0x0023BDBC`.
+   The bind at `0x0016F010` calls `0x001BC880`. Through `0x001D16E0`,
+   operation 2 reaches `0x001E3E20` and `0x001D7520`. Negative open and
+   bind results retry their respective calls at `0x0016EFC8` and `0x0016F018`.
+3. At `0x0016F040`, `0x001BD800` requests level `0xFFFF`, option `0x1009`,
+   with a four-byte value of 1. The branch at `0x001D333C` sets endpoint
+   `+6` bit `0x80` via `0x001D350C`. The caller proceeds to state 6 without
+   checking the option result.
+4. In state 6, `0x0016F190` closes the descriptor through `0x001BEB40`,
+   writes -1 at `0x0023BDC0` and restores state 5.
+
+### Datagram transfer and source matching
+
+`0x0016F218` calls `0x00170430` for each of 16 peer slots, stride `0xA0`.
+For a positive byte count, the `sendto` call at `0x0016F348` passes the
+destination IPv4 bytes from slot `+0x14` and the port from `+0x12` converted
+to network order. `0x001BCEA0` calls `0x001BD070` and endpoint method
+`+0xC4` reaches `0x001D1CF0`. Record `0x002413F0` selects `0x001E3CD8`.
+Operation 9 uses the supplied destination at `0x001E3EF0` and calls
+`0x001E3A90` at `0x001E3F20`. The builder writes protocol byte `0x11` at
+`0x001E3B94` and the UDP ports at packet offsets `0x14` and `0x16`.
+
+In `0x0016F450` the `recvfrom` call at `0x0016F550` requests at most
+`0x578` bytes with flags `0x80`. `0x001BD2E8` calls `0x001BD500` and endpoint
+method `+0xC8` reaches `0x001D23F8`. With an empty queue, either the endpoint bit or the
+call flag `0x80` selects non-blocking behaviour at `0x001D26BC to 0x001D26D0`.
+The internal error is 11. A non-positive receive count ends this pass.
+
+`0x0016F58C` converts the source port to native order. The check at
+`0x0016F594` skips packets from the auxiliary IPv4 address when configured.
+It compares the address alone. Peer initialisation clears slot `+0x10` at
+`0x00170A60` before setting any flags from the connection data.
+For slots in state 2 or higher, `0x0016F5F8 to 0x0016F644` compares all four
+address bytes. If mask `0x0004` is clear at slot `+0x10`, the branch at
+`0x0016F7EC` adopts the observed port if different and sets the mask.
+With the mask set, the port must match at `0x0016F630`.
+
+### Host and guest slots
+
+On the host, `0x00360A50` calls `0x00173A38`. The call at `0x00173AE0`
+registers `0x00173228`. At `0x00173AF8` the host calls
+`0x0016F800(0, 0, 2, 0, 0)`. Type 2 reserves slot 15 at array offset
+`0x960` if free (`0x0016F894`).
+For an unmatched source, `0x0016F654` requires that slot to have type 2
+and state at least 2. A successful parse can allocate a type-5 peer at
+`0x0016F6BC` and reach the [host callback](match_creation.md#accepting-an-incoming-peer)
+at `0x0016F780`. The guest requests a type-4 peer at `0x0036E57C`.
+Both paths use the bound socket. Neither calls TCP listen or accept.
+
+The menu can send a UPnP `M-SEARCH` to `239.255.255.250:1900`. See
+`0x005FD100 to 0x005FD134`, the text at `0x0063F5F8` and `0x0063F668`,
+and the send at `0x005FD464`. This is router discovery. The static trace
+does not prove LAN match discovery or identify a live server variant.
 
 ## Logical receive slots
 
@@ -627,8 +732,8 @@ come from this selector.
 These are raw overlay callsites, not proof that either wrapper runs at runtime.
 `ntmenu2.elf`'s `PT_LOAD` address relationship and its activation edge remain
 unresolved (see [`join_start.md`](join_start.md)). No recovered path here
-shows a local bind, listen, or accept operation. The record sender and host
-role remain unknown.
+shows a local bind, listen or accept operation on this TCP handle.
+The sender of the endpoint records remains unknown.
 
 ## Slot 0 service selection
 
@@ -791,15 +896,10 @@ those overlay routines remains unresolved.
 `0x0018E528` opens provider type 2, mode 1 with `0x001BC7B0(2, 1, 0)`,
 builds a family-2 IPv4 address from those values, and submits it through
 `0x001BCC80`. The traced type-2 operation path reaches `0x001D77C8`.
-The record-key-2 callback candidate `0x001E3CD8` has an operation-9 branch to
-`0x001E3A90`. That routine writes `0x11` at the IPv4 protocol field and routes
-the packet through `0x001BA4C0` and an interface callback at `+0xC0`. This is
-a packet-construction path; it does not establish socket transport semantics.
-The same callback candidate's operation `0xE` branch returns `0x5F`; it does
-not read an MGO frame.
-
-The inspected open and transmit path targets a remote IPv4 endpoint. It does
-not show a listen or accept path. A Disc 2 host/listen role remains unresolved.
+This TCP connection targets a remote IPv4 endpoint. The
+[peer socket](#peer-udp-socket) selects record key 2 separately. Its callback
+`0x001E3CD8` routes operation 9 through `0x001E3A90`, `0x001BA4C0` and
+the interface callback at `+0xC0`. Operation `0xE` returns `0x5F`.
 
 No resident outgoing builder for message type `0x2003` was found. The only
 literal matches are the `0x00190878` dispatch and `0x00190A58` parser; generic
