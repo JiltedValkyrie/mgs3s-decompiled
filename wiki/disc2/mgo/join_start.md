@@ -82,11 +82,15 @@ its parent and writes record type `0x12` at record `+0x01`.
   as `0x001ECF18(input, string, *input)`; the node is returned only when
   that call returns zero.
 - `0x001A2FD8` first has a direct-index case: input byte `+0x01` is `0x12`,
-  the 16-bit value at input `+0x02` is in `1..0x002403CC`, and the indexed
-  parent in `0x002403D4` does not have `+0xC0 == 0x001A2448`. It returns the
-  paired node from `0x002403D0`. The raw EE instructions at
-  `0x001A3000`–`0x001A304C` load the type byte with `lbu`, the index with
-  `lhu`, check the count, then check the indexed parent's `+0xC0` callback.
+  the 16-bit value at input `+0x02` is nonzero and no greater than the count
+  stored at global `0x002403CC`, and the indexed parent in `0x002403D4` does
+  not have `+0xC0 == 0x001A2448`. It returns the node pointer from
+  `0x002403D0[index]`. Raw EE instructions at
+  `0x001A3000` and `0x001A300C` load the type with `lbu` and the index with
+  `lhu`. `0x001A3010` rejects index zero; `0x001A301C` loads count from
+  `0x002403CC`, and `0x001A3020`–`0x001A3024` reject `index > count`.
+  `0x001A3048` loads the indexed parent's `+0xC0`; `0x001A304C` rejects
+  `0x001A2448`.
   Otherwise it checks matching type bytes and compares the input bytes from
   `+0x02` against record bytes from `+0x02` under the mask at node `+0x08`.
   `0x001AF2E0` breaks ties between matching masks; its comparison meaning is
@@ -107,7 +111,10 @@ Source: `src/disc2/mgs3_n_main/auto/stage_00180000.c` functions
 `0x001A24D0`, `0x001A2E18`, `0x001A2F08`, `0x001A2FD8`, `0x001A3160`,
 `0x001A4810`, `0x001A4D08`, `0x001A5580`, `0x001A7C60`, and
 `0x001BA4C0`; `src/disc2/mgs3_n_main/auto/stage_001c0000.c` function
-`0x001E3A90`.
+`0x001E3A90`. Raw instruction source: `orig/disc2/net/mgs3_n_main.elf`,
+`.text` VA `0x00100000`, file offset `0x1000`; route selector call/load at
+`0x001BA6D0` / `0x001BA6E4`, and the direct-index branch at
+`0x001A3000`–`0x001A304C`.
 
 An exact address search across the Disc 2 resident, `ntmenu2`, and `m001a`
 source found no direct caller of `0x00190290` beyond its definition. Its

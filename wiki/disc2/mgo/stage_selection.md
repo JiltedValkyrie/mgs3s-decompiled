@@ -330,3 +330,33 @@ and option letters in `mgs3_n_main.elf` are:
 This maps the writer's options to slots. It does not establish a registration
 call or slot values during the real `ntmenu2` to `n001a` transition. Effects
 of the procedures in slots 0, 1, and 3 therefore remain unverified.
+
+### GCX load token and MGO handler boundary
+
+The `ntmenu2` `180720.gcx` resource is 79,552 bytes with MD5
+`e11613cb9b4d3960329a8e240583610b`. The raw GCX contains the three-byte
+little-endian command token `84 C8 37` (`0x37C884`) at offsets `0x12508`
+through `0x1261B`, with a `0x19`-byte stride and 12 total matches. The
+procedure-6 case above issues the stage command with literal `n001a` and
+passes procedure 8's result through `-r`. This proves the raw data and static
+script branch. It does not show that a live `0x4305` completion executes
+procedure 6.
+
+Shared-main source `src/main/gcl_stage.c` names `0x37C884` as
+`cmd_load_37c884` at `0x0011A808`; `src/main/stage_loader.c` describes loader
+routines at `0x00104BD8`, `0x00104B90`, and `0x00101A68`. These files describe
+the shared main image. They do not establish the MGO inner ELF's runtime
+handler or loader path.
+
+The MGO inner image is
+[`orig/disc2/net/mgs3_n_main.elf`](../../../orig/disc2/net/mgs3_n_main.elf),
+mapped at VA `0x00100000` with `.text` size `0x178320`. In its source map,
+`0x00104BD8` falls within `fcn_00104bc8`; that routine clears
+`0x00229538` and the word at `[0x002C6C08] + 4`. It is not the shared-main
+`stage_loader_spawn` routine. The MGO source has no function entry at
+`0x0011A808`, and no runtime command-table edge from raw token `0x37C884` to
+an MGO handler is established.
+
+The exact MGO handler for this GCX token, the consumer of its stage name, and
+the edge from that request to an MGO stage loader remain open. No MGO loader
+call is proven by the shared-main implementation.
