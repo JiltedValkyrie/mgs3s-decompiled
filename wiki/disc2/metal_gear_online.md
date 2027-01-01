@@ -487,6 +487,27 @@ when the pointed object's unsigned halfword at offset `0x04` lacks bit
 store at `0x00174150`. These direct sweep writes are outside the member
 table and current-id bytes.
 
+The buffer processed by `0x00176470` is initialized separately. At
+`0x001741C8`, initializer `0x00174170` calls
+`0x00176118(0x0028D554, 0x0028D4F8, 6, 16)`. The last argument is stored
+as the record capacity at pool offset `0x14`. With flag value 6, the branch
+at `0x00176150` selects allocation through `0x001222F8` at `0x0017615C`,
+requesting `16 * 0x10 = 0x100` bytes. The returned buffer pointer is stored
+at pool offset `0x18`, address `0x0028D56C`, at `0x00176164`; the call at
+`0x00176170` clears that buffer. The second argument is stored at pool
+offset `0x08`; it is not the record-buffer address.
+
+Cleanup `0x00176470` uses the capacity and buffer pointer at offsets
+`0x14` and `0x18`. It scans `0x10`-byte records, stopping at a zero word at
+record offset `0x04` or the capacity limit. The byte load at `0x001764AC`
+and mask at `0x001764B0` retain records whose byte at offset `0x0D` has bit
+0 set. Retained records are compacted with four word stores at
+`0x001764CC`, `0x001764D4`, `0x001764DC`, and `0x001764E4`. The call at
+`0x00176518` clears the remaining buffer suffix. Its tail jump at
+`0x0017652C` reaches the read-only record scan at `0x00176438`; neither
+routine invokes a record callback. These operations concern the allocated
+record buffer, not an inline sweep of the member table.
+
 This distinguishes the explicit member initialization from one observed
 stage-cleanup path. It is not a proof of persistence: the other cleanup
 subcalls, indirect callbacks, and complete stage-load initialization still
