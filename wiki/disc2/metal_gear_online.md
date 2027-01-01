@@ -445,8 +445,53 @@ handle. The caller copies `0x2B4` bytes from this address to actor offset
 `0x50`, then rejoins the validation path. The copy includes the arrays at
 actor offsets `0x284` and `0x294`; the first stage byte is therefore sourced
 from `handle + 0x7194` on this branch. It is not replaced with the conditional
-reset initializer's first stage byte. The upstream producer of the copied
-buffer and the actual operation result in a session remain open.
+reset initializer's first stage byte. The response producer is described below;
+the actual buffer contents and operation result in a session remain open.
+
+### Operation `0x16` request and response result
+
+Resident function `0x00197700` constructs a request with type `0x4304`
+through `0x00199978`, then marks operation `0x16` as state 1 through
+`0x0018EE50`. The request-type constant is at `0x00197748`; the state call
+is at `0x0019777C`.
+
+Response handler `0x00194090` requires type `0x4305`, tested at
+`0x001940D4` through `0x001940D8`. It obtains the destination buffer through
+`0x00194488`, clears `0x2B4` bytes there, and parses a scalar result into its
+stack at `0x0019410C`. A nonzero result skips the following data-field parse.
+The completion path marks operation `0x16` as state 2 at `0x00194440` and
+passes the parsed result to `0x0018EE78(handle, 0x16, result)` at `0x00194450`.
+
+Setter `0x0018EE78` writes the result to
+`handle + 0x11AC + 4 * operation_index`, so operation `0x16` uses offset
+`0x1204`, the same field queried by `0x001977B8`. This establishes a response
+result producer for the observed query. It does not establish that the
+response contains -506, the meaning of -506, or a path that synthesizes this
+result without receiving the response.
+
+## Member initialization and stage-cleanup boundaries
+
+Resident initializer `0x00173A38` checks root word `0x0028CEA0 + 0x80` at
+`0x00173A64`. A nonzero value branches at `0x00173A68` to the return path
+with result -1, before the member-table clear. On the accepted path,
+`0x00173A78` writes `0xFF` to related-id byte `0x0028CF29`, and
+`0x00173A80` writes `0xFF` to current-id byte `0x0028CF28`.
+The call at `0x00173A88` clears `0x5C0` bytes starting at root offset `0x94`,
+exactly the member-table range `[0x0028CF34, 0x0028D4F4)`.
+
+The resident stage-cleanup routine `0x00103668` instead calls `0x00174110`
+at `0x001036E0`. That function calls `0x00176470(0x0028D554)`, then sweeps
+32 pointer slots in `[0x0028D588, 0x0028D608)`. It clears a non-null slot
+when the pointed object's unsigned halfword at offset `0x04` lacks bit
+`0x8000`; the halfword load is at `0x00174144` and the conditional zero
+store at `0x00174150`. These direct sweep writes are outside the member
+table and current-id bytes.
+
+This distinguishes the explicit member initialization from one observed
+stage-cleanup path. It is not a proof of persistence: the other cleanup
+subcalls, indirect callbacks, and complete stage-load initialization still
+require their effects to be checked before asserting that a member survives
+the transition.
 
 ## Player model word selection
 
