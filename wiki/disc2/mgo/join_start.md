@@ -57,11 +57,39 @@ operations do not name the selected endpoint's role.
 
 ## Transmit route interface selector
 
-The route in `0x001E3A90` passes its transport context at `context + 0x20`
-to `0x001BA4C0`. When route flag `0x10` is set, `0x001BA4C0` calls
-`0x001A3160` with that input pointer plus `4`. The other route branch takes
-its parent from route state `+0x48`. This route input is not traced back to a
-particular MGO message or `0x2003` endpoint record.
+Operation 9 in `0x001E3CD8` calls `0x001E3A90`. The raw JAL is at
+`0x001E3F20` (word `0x0C078EA4`, ELF file offset `0xE4F20`); its delay slot
+at `0x001E3F24` is `0x0200282D` (`move a1,s0`). Thus the hidden context read
+by `0x001E3A90` is the inner object loaded from `*(entry + 8)` into `s0`.
+The dispatcher saves `entry` in `s2` at `0x001E3D08` (word `0x0080902D`,
+file offset `0xE3D08`) and loads `s0` at `0x001E3D74` (word `0x8E500008`,
+file offset `0xE3D74`). Source line 24591 shows `0x001E3A90` passing that
+receiver's `+0x20` as the third argument to `0x001BA4C0`; its direct JAL at
+`0x001E3C9C` is word `0x0C06E930` (file offset `0xE4C9C`).
+When route flag `0x10` is set, `0x001BA4C0` calls `0x001A3160` with the
+prepared route-input pointer plus `4`. Its other route branch takes its
+parent from route state `+0x48`.
+
+Operation 4 in `0x001E3CD8` has a separate path. It calls
+`0x001D77C8` with the same receiver object in `s0` and the operation's
+`arg4`. The raw JAL at `0x001E3E38` is word `0x0C075DF2` (file offset
+`0xE4E38`); `0x001E3E34` is word `0x0200202D` (`move a0,s0`, file offset
+`0xE4E34`), and delay slot `0x001E3E3C` is `0x0280282D` (`move a1,s4`,
+the saved `arg4`). In
+`0x001D77C8`, the first argument to `0x001D8718` is the endpoint-address
+object at `*(arg4 + 8)`; its second argument is the receiver object's
+`+0x20` (`stage_001c0000.c` at `0x001D77C8` and `0x001D8718`). The receiver
+context and endpoint-address object are separate inputs.
+
+The `0x2003` record's host and port fields are passed to `0x0018E7B0`, which
+queues `0x00190170` / `0x0018E528` to resolve an endpoint into
+`handle + 0x1050 + index * 0x10`. No source or raw call edge found here
+connects that resolved entry to either operation 9's receiver `+0x20`
+or operation 4's endpoint-address object at `arg4 + 8`. The seven direct
+`0x001BA4C0` call sites are
+`0x001B9E54`, `0x001D70CC`, `0x001DA5D8`, `0x001DF6B0`, `0x001E0514`,
+`0x001E1058`, and `0x001E3C9C`; none is proven to consume the `0x2003`
+record. No host or listen role is proven.
 
 `0x001A3160` tries three selectors in order and stops at the first non-null
 node: `0x001A2E18`, `0x001A2F08`, then `0x001A2FD8`. A node links to its
@@ -110,10 +138,16 @@ for the `0x2003` endpoint records.
 Source: `src/disc2/mgs3_n_main/auto/stage_00180000.c` functions
 `0x001A24D0`, `0x001A2E18`, `0x001A2F08`, `0x001A2FD8`, `0x001A3160`,
 `0x001A4810`, `0x001A4D08`, `0x001A5580`, `0x001A7C60`, and
-`0x001BA4C0`; `src/disc2/mgs3_n_main/auto/stage_001c0000.c` function
-`0x001E3A90`. Raw instruction source: `orig/disc2/net/mgs3_n_main.elf`,
-`.text` VA `0x00100000`, file offset `0x1000`; route selector call/load at
-`0x001BA6D0` / `0x001BA6E4`, and the direct-index branch at
+`0x001BA4C0`; `src/disc2/mgs3_n_main/auto/stage_001c0000.c` functions
+`0x001D77C8`, `0x001D8718`, `0x001E3A90`, and `0x001E3CD8`;
+`src/disc2/mgs3_n_main/auto/stage_00180000.c` functions `0x0018E528` and
+`0x0018E7B0`; `src/disc2/mgs3_n_main/r5900/shimmed_00180000.c` functions
+`0x0018F288` and `0x00190A58`. Raw instruction source:
+`orig/disc2/net/mgs3_n_main.elf`, `.text` VA `0x00100000`, file offset
+`0x1000`; relevant dispatcher sites are `0x001E3D08`, `0x001E3D74`,
+`0x001E3E34`, `0x001E3E38`, `0x001E3E3C`, `0x001E3F20`, and `0x001E3F24`;
+the route selector call/load is at `0x001BA6D0` / `0x001BA6E4`, and the
+direct-index branch is at
 `0x001A3000`–`0x001A304C`.
 
 An exact address search across the Disc 2 resident, `ntmenu2`, and `m001a`

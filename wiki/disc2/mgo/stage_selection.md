@@ -68,7 +68,7 @@ The transition into dispatcher state 7 remains open. A local member-producing
 branch is present, but its existence does not establish an unconditional
 startup route. The later script dispatch is described below.
 
-### State 8 callback and stage selection
+### Operation `0x16` code path and stage selection
 
 The `ntmenu2` script `180720.gcx` is 79,552 bytes with MD5
 `e11613cb9b4d3960329a8e240583610b`. In the provided Disc 2 archive it belongs
@@ -81,11 +81,13 @@ The native table maps that hash to constructor `0x0034B138`. Initialization
 reads `-p` at `0x0034A8F4` and stores the parsed procedure number at actor
 offset `0x60` at `0x0034A914`.
 
-State-8 handler `0x00360B58` calls `0x0034B248(3)` at `0x00360B90`, then
-sets its actor field `0x38E` to 11 and requests actor destruction. Helper
-`0x0034B248` reads the root actor pointer at `0x002DC0F0`, loads procedure
-number `root + 0x60`, and calls resident executor `0x00125968` with one
-argument containing 3. Procedure 13's case 3 calls procedure 12.
+State-8 handler `0x00360B58` checks its actor field `+0x38C`. If that field
+is zero, the handler increments it and returns without calling the procedure
+helper. If it is nonzero, the handler calls `0x0034B248(3)` at `0x00360B90`,
+then writes state 11 to `+0x38E` at `0x00360BA0` and requests actor
+destruction. Helper `0x0034B248` reads the root actor pointer at `0x002DC0F0`,
+loads procedure number `root + 0x60`, and calls resident executor `0x00125968`
+with one argument containing 3. Procedure 13's case 3 calls procedure 12.
 
 Procedure 12 obtains two values through native hashes `0x1E226C` and
 `0x0F3D40`, then calls procedure 9 with those values and `(-1, -1)`.
@@ -184,11 +186,14 @@ state and result, without assigning a meaning to result -506.
 When that result is zero, the `ntmenu2` branch at `0x00360300` calls
 `0x00194488(handle)`. That helper returns `handle + 0x6F50` for a non-null
 handle. The caller copies `0x2B4` bytes from this address to actor offset
-`0x50`, then rejoins the validation path. The copy includes the arrays at
-actor offsets `0x284` and `0x294`; the first stage byte is therefore sourced
-from `handle + 0x7194` on this branch. It is not replaced with the conditional
-reset initializer's first stage byte. The response producer is described below;
-the actual buffer contents and operation result in a session remain open.
+`0x50`. The copy includes the arrays at actor offsets `0x284` and `0x294`; the
+first stage byte is therefore sourced from `handle + 0x7194` on this branch.
+It is not replaced with the conditional reset initializer's first stage byte.
+The copy loop returns to `0x00360294`, then passes through `0x0035FA78` and
+`0x00374C08`. The callback writes actor state 2 at `0x003602A4` and returns
+through `0x00360248`. This result-zero branch does not call `0x0035F828`.
+The response producer is described below; the actual buffer contents and
+operation result in a session remain open.
 
 ### Operation `0x16` request and response result
 
@@ -354,9 +359,119 @@ mapped at VA `0x00100000` with `.text` size `0x178320`. In its source map,
 `0x00104BD8` falls within `fcn_00104bc8`; that routine clears
 `0x00229538` and the word at `[0x002C6C08] + 4`. It is not the shared-main
 `stage_loader_spawn` routine. The MGO source has no function entry at
-`0x0011A808`, and no runtime command-table edge from raw token `0x37C884` to
-an MGO handler is established.
+`0x0011A808`; the shared-main symbol and its behaviour do not identify the MGO
+handler.
 
-The exact MGO handler for this GCX token, the consumer of its stage name, and
-the edge from that request to an MGO stage loader remain open. No MGO loader
-call is proven by the shared-main implementation.
+The MGO inner ELF has its own seven-entry parser table at VA `0x0023A340`
+(file offset `0x13B340`). Startup function `0x0011BA68` links it into the list
+headed by `0x00288D10`. The entries are:
+
+| 24-bit token | MGO handler |
+| ---: | ---: |
+| `0x37C884` | `0x0011B720` |
+| `0x082BC9` | `0x0011B870` |
+| `0x6592A7` | `0x0011B800` |
+| `0x6BB005` | `0x0011B920` |
+| `0x3BD490` | `0x0011F470` |
+| `0x3822C7` | `0x0011B970` |
+| `0xCCBDE3` | `0x0011B9E8` |
+
+Parser `0x00125F58` sends `0x60`-class tokens to `0x001257F0`. That function
+looks up the token in the table, loads the handler pointer from descriptor
+offset `+4`, and invokes it indirectly. In the raw MGO ELF, the load is word
+`0x8E220004` at VA `0x00125858` (file offset `0x26858`), and the `jalr` is
+word `0x0040F809` at VA `0x00125864` (file offset `0x26864`). This proves a
+native MGO table edge from token `0x37C884` to handler `0x0011B720`, matching
+the token present in `180720.gcx`.
+
+Handler `0x0011B720` has no direct call to an MGO stage loader. When its
+`0x00118170` check returns zero, it copies a parsed non-empty string through
+`0x001070B8` into `*(0x0023A4B8) + 0x24`, then sets bit `0x1` in
+`0x002C6B78`. If `-r` is present, `0x00107058` writes that value at
+`*(0x0023A4B8) + 0x14` and may set `0x002C6BD8`. The state reader at
+`0x001049D0` can later call stage-request setup `0x00106F40` when its state
+checks pass and bit `0x40` is clear. It reads the selected string through
+`0x001070D8`, passes the string with a stack context to `0x001EEFE8`, and passes that
+context to `0x00106F40`. In the registered callback, raw calls at
+`0x00104618` and `0x00104630` invoke `0x001049D0` before `0x00104768`, so
+state written by a parser handler in the latter call cannot be consumed by
+the earlier call in that same callback invocation.
+
+This closes the static MGO token-to-handler mapping and shows a conditional
+handler-string-to-stage-request route. It does not prove that the live
+`0x4305` completion executes this token, that `0x0011B720` runs for the
+current parser cursor, or that a later state pass reaches `0x00106F40`.
+Those live response and transition edges remain open. See
+[`startup.md`](startup.md) for the startup callback and raw call evidence.
+
+### Live operation `0x16` response path and callback boundary
+
+The MGO `ntmenu2` overlay's raw state table at `0x0061178C` has 11 entries.
+Dispatcher `0x00360D78` reads the actor's halfword at `+0x38E`, requires the
+index to be below 11, then jumps through the selected table entry. The raw
+[`ntmenu2.elf`](../../../orig/disc2/net_stages/ntmenu2.elf) image has blob
+base `0x002DC000` and starts at file offset `0x1000`.
+
+Its file offset formula is `0x1000 + (VA - 0x002DC000)`. The state table is
+at file offset `0x33678C`, and dispatcher `0x00360D78` is at file offset
+`0x85D78`. Before indexing, the dispatcher calls
+`0x00373560(1)`. If that returns nonzero, bit 1 of actor field `+0x398` must
+also be set. The table lookup then requires the state index to be below 11.
+
+| Actor state | Table entry | Thunk target | Observed role |
+| ---: | ---: | ---: | --- |
+| 0 | `0x00360DD0` | `0x00360168` | Submit operation `0x16` (`0x4304`) |
+| 1 | `0x00360DE4` | `0x003601E0` | Poll operation `0x16` and read its result |
+| 8 | `0x00360E70` | `0x00360B58` | Call the script procedure callback |
+
+Each thunk restores its frame and jumps to the target shown. State-0 callback
+`0x00360168` is at file offset `0x85168`; it calls MGO resident sender
+`0x00197700` at VA `0x00360190` (file offset `0x85190`). If the send succeeds,
+it clears actor field `+0x388` and writes state 1 to `+0x38E` at VAs
+`0x003601A4` and `0x003601A8` (file offsets `0x851A4` and `0x851A8`).
+
+State-1 callback `0x003601E0` first adds the word at `0x0023A414` to actor
+field `+0x388`. The unsigned comparison requires the sum to be less than
+`0x1771`; on failure, the branch calls `0x0035F828` at `0x00360240` (file
+offset `0x85240`) and returns. Only the passing path reaches resident status
+query `0x001977A0` at `0x00360258` (file offset `0x85258`); its delay slot
+supplies the actor's handle from `+0x40`. If the operation is not complete,
+the branch at
+`0x00360260` (file offset `0x85260`) returns. Otherwise it calls result query
+`0x001977B8` at `0x00360268` (file offset `0x85268`). For result zero, the
+branch at `0x00360284` (file offset `0x85284`) reaches `0x00360300` (file
+offset `0x85300`). That instruction calls resident `0x00194488` with the
+handle; the following copy loop transfers `0x2B4` bytes from the returned
+response buffer to actor offset `+0x50`. This includes the actor arrays at
+`+0x284` and `+0x294` used by the selection-property producer above. Thus a
+completed, successful operation can populate these selection arrays when the
+state-1 callback runs. `0x00360300` is a copy branch inside that callback,
+not a callback entry.
+
+Resident response handler `0x00194090` publishes operation `0x16` state 2 and
+its parsed result at `0x00194440` and `0x00194450`; it does not call this
+overlay callback directly. The successful state-1 result-zero branch copies
+the actor data, loops to `0x00360294` (file offset `0x85294`), then passes
+through `0x0035FA78` (file offset `0x84A78`) and `0x00374C08` (file offset
+`0x99C08`). It writes actor state 2 at `0x003602A4` (file offset `0x852A4`)
+and returns through `0x00360248` (file offset `0x85248`). The state-1 gate
+failure separately calls `0x0035F828` at `0x00360240` (file offset `0x85240`)
+and returns.
+
+State-8 dispatch is separately established: table entry 8 selects thunk
+`0x00360E70` (file offset `0x85E70`), which jumps to `0x00360B58` (file
+offset `0x85B58`). The callback calls `0x0034B248(3)` at `0x00360B90` (file
+offset `0x85B90`) only when its old actor field `+0x38C` is nonzero. When
+that field is zero, it increments the field and returns. After the helper
+call, the handler writes actor state 11 at `0x00360BA0` (file offset
+`0x85BA0`). The helper reads the procedure number at root offset `+0x60` and
+calls MGO resident executor `0x00125968`. A separate state-7 path can write
+actor state 8 at `0x003609A4` (file offset `0x859A4`) after its own gates
+pass.
+
+The successful state-1 response branch copies actor data and writes state 2;
+it has no direct write of actor state 7 or 8 and no direct call to
+`0x00360B58`. The edge from state 2 to the state-7/8 path, including the
+outer actor updater that advances the state, remains open. The live
+response-to-actor-array edge does not by itself prove that the GCX procedure
+or the conditional `n001a` command runs.
