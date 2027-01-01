@@ -6,15 +6,18 @@ This page records the outer frame handled by the Disc 2 resident code. It
 does not assign host, list, or join meaning to packet types or fields.
 
 Source: `src/disc2/mgs3_n_main/auto/stage_00180000.c`, functions
-`0x00189A80`, `0x00199210`, `0x00199548`, `0x00199708`, `0x001A24D0`,
-`0x001A2E18`, `0x001A2F08`, `0x001A2FD8`, `0x001A3160`, `0x001A3DD8`,
-`0x001A4810`, `0x001A4D08`, `0x001A5580`, `0x001A7C60`, `0x001BA4C0`,
-`0x001BCDF0`,
+`0x00189A80`, `0x00189C78`, `0x0018E528`, `0x00199210`, `0x00199548`,
+`0x00199708`, `0x001A24D0`, `0x001A2E18`, `0x001A2F08`, `0x001A2FD8`,
+`0x001A3160`, `0x001A3DD8`, `0x001A4810`, `0x001A4D08`, `0x001A5580`,
+`0x001A7C60`, `0x001BA4C0`, `0x001BC7B0`, `0x001BCC80`, `0x001BCDF0`,
 `0x001BD070`, `0x001BD238`, `0x001BD500`, and `0x001BDEA8`;
-`src/disc2/mgs3_n_main/r5900/shimmed_00180000.c`, functions `0x0018E528`
-and `0x0018E9E8`; and `src/disc2/mgs3_n_main/auto/stage_001c0000.c`,
-functions `0x001D1540`, `0x001D23F8`, `0x001D77C8`, `0x001E3A90`, and
-`0x001E3CD8`.
+`src/disc2/mgs3_n_main/r5900/shimmed_00180000.c`, function `0x0018E9E8`;
+`src/disc2/mgs3_n_main/auto/stage_001c0000.c`, functions `0x001CF898`,
+`0x001CF8D0`, `0x001D1540`, `0x001D1B40`, `0x001D1CF0`, `0x001D23F8`,
+`0x001D4228`, `0x001D7108`, `0x001D77C8`, `0x001D8718`, `0x001E08A8`,
+`0x001E2790`, `0x001E3A90`, `0x001E3CD8`, and `0x001C2100`;
+`src/disc2/mgs3_n_main/r5900/shimmed_001c0000.c`, functions
+`0x001DF728` and `0x001F7FF0`.
 
 ## Outer frame
 
@@ -127,15 +130,84 @@ at `0x23DD` and `socket_num` at `0x256C`. Its library entries name `sifcmd`
 (`0x2230`) and `sifman` (`0x226C`), along with kernel libraries; these debug
 strings do not establish BSD socket calls in the MGO transport.
 
-For the static `(node key 2, record key 1)` callback candidate `0x001E2790`,
-op 9 calls
-`0x001D4228` and then `0x001DF728` (JAL at VA `0x001E2AE8`, file offset
-`0xE3AE8`). The latter's body is present in
-`src/disc2/mgs3_n_main/r5900/shimmed_001c0000.c`; its lower transfer path
-reaches helper and object-method calls whose transport target is unresolved.
-This record-1 callback body does not call record-2 callback `0x001E3CD8` or
-its `0x001E3A90` packet builder. The protocol and host/listener role of the
-record-1 candidate remain unproven.
+## Record-key-1 TCP packet construction and route
+
+The static `(node key 2, record key 1)` callback candidate `0x001E2790` has
+op-4 and op-9 branches. Its body is in
+`src/disc2/mgs3_n_main/auto/stage_001c0000.c` (VA/file
+`0x001E2790` / `0xE3790`). The R5900-shimmed body for `0x001DF728` is in
+`src/disc2/mgs3_n_main/r5900/shimmed_001c0000.c` (VA/file
+`0x001DF728` / `0xE0728`). On the op-9 branch, if `in_t0 != 0` and
+`*(in_t0 + 0x0C) != 0`, the callback sets its result to `0x16`, frees
+`in_t0` and `arg3`, and skips the queue and packet calls. When that guard
+passes, it calls
+`0x001D4228(arg1 + 0x80, arg3)` at VA
+`0x001E2ADC`, file offset `0xE3ADC`. That helper merges the supplied buffer
+chain into the stream queue. The callback then calls `0x001DF728` at VA
+`0x001E2AE8`, file offset `0xE3AE8`.
+
+The op-4 setup branch calls `0x001D77C8` (VA/file
+`0x001D77C8` / `0xD87C8`) after its state checks. That helper checks an address
+length of `0x10` and address-family byte `2`. On its successful path,
+`0x001E08A8` (VA/file `0x001E08A8` / `0xE18A8`) sets up a packet-state object.
+Its allocation path obtains `0x100` bytes for that object; the embedded
+IPv4/TCP base packet is initialised with a `0x28`-byte extent. It writes IPv4
+version `4`, protocol byte `6`, initial total length `0x14`, and copies
+the two endpoint address fields at `+0x44` and `+0x48` into IPv4 header
+offsets `+0x0C` and `+0x10`. It copies the 16-bit address-state fields at
+`+0x1A` and `+0x18` into TCP port offsets `+0x00` and `+0x02`. The TCP header
+begins at packet offset `0x14`; it writes data-offset byte `0x50` at TCP
+offset `+0x0C`.
+
+`0x001DF728` chunks queued data and fills TCP sequence, acknowledgement,
+control, window, and checksum fields. It updates the IPv4 total length and
+calls `0x001D7108` (VA/file `0x001D7108` / `0xD8108`) for the transport
+checksum. It then calls `0x001BA4C0` (VA/file
+`0x001BA4C0` / `0xBB4C0`) at VA `0x001E0514`, file offset `0xE1514`, to
+route the packet.
+
+On the address-selected route in `0x001BA4C0`, the code calls selector
+`0x001A3160` (VA/file `0x001A3160` / `0xA4160`) at VA `0x001BA6D0`, file
+offset `0xBB6D0`. The selector checks
+registered route records and returns a node. `0x001BA4C0` loads the node's
+parent at `+0x0C`, then calls the parent's `+0xC0` function pointer
+indirectly at VA `0x001BAB74`, file offset `0xBBB74`. The alternate
+fragmented route has another indirect `+0xC0` call at VA `0x001BAFEC`, file
+offset `0xBBFEC`.
+
+The runtime-selected `+0xC0` implementation for this route remains
+unresolved. Constructor `0x001A4810` (VA/file
+`0x001A4810` / `0xA5810`) installs candidate `0x001A3DD8` (VA/file
+`0x001A3DD8` / `0xA4DD8`) at `+0xC0` (store at VA `0x001A4848`, file
+offset `0xA5848`). The separate object created by `0x001A5580` (VA/file
+`0x001A5580` / `0xA6580`) and `0x001A7C60` (VA/file
+`0x001A7C60` / `0xA8D60`) installs `0x001A7848`. No recovered code proves
+which object the endpoint selects.
+
+If callback candidate `0x001A3DD8` is selected, its queue path can enqueue the
+packet object and invoke its `+0xC8` callback indirectly at VA `0x001A4358`,
+file offset `0xA5358`, when its `+0x30` flags do not include `0x400`. One
+local branch compares `uVar9` to `2`; the source does not establish that as a
+wire-level packet type. The `0x00189A80` setup (VA/file
+`0x00189A80` / `0x8AA80`) installs `0x00189C78` at that callback field.
+The queue worker `0x00189C78` (VA/file `0x00189C78` / `0x8AC78`) calls
+`0x001C2100` (VA/file `0x001C2100` / `0xC3100`) at VA `0x00189D6C`, file
+offset `0x8AD6C`. `0x001C2100` submits EE operation `0xFFFFFFFF80000014`
+through `0x001F7FF0` (VA/file `0x001F7FF0` / `0x108FF0`) at VA
+`0x001C2198`, file offset `0xC3198`, then polls the EE request. The matching
+IOP handler for this operation remains unidentified.
+
+This path proves IPv4/TCP-form packet construction and can dispatch the packet
+through a runtime-selected interface callback. The selected implementation for
+this endpoint is not proven. Only if that route selects candidate `0x001A3DD8`
+and its queue callback runs does the trace continue through
+`0x001C2100` to EE operation `0xFFFFFFFF80000014` via `0x001F7FF0`. The IOP
+handler remains unidentified. No bind, listen, or accept call is established
+in the traced op-4 setup and op-9 transmit path, and this path does not prove
+a host/listener role.
+
+This record-key-1 path does not call record-key-2 callback `0x001E3CD8` or
+its separate op-9 packet builder `0x001E3A90`.
 
 ## Transfer boundary
 
@@ -151,8 +223,9 @@ Provider setup at `0x001D1540` allocates that object and installs
 callback reads queued receive buffers into the caller's transfer buffer. It
 is the queue consumer; the lower packet-arrival producer remains unknown.
 
-In the record-key-2 callback candidate `0x001E3CD8`, operation 9 has a branch
-to `0x001E3A90`, which builds a packet and routes it through `0x001BA4C0`.
+Separately, the record-key-2 callback candidate `0x001E3CD8` has an op-9
+branch to `0x001E3A90`, which builds a packet and routes it through
+`0x001BA4C0`.
 The route calls the
 selected interface object's function pointer at `+0xC0` with the packet and
 interface arguments. Two EE constructors install callbacks at that offset:
@@ -192,10 +265,40 @@ registered through `0x001A4D08`. The checked path does not establish which
 registered object matches a particular MGO packet's endpoint, so the
 concrete packet-to-interface choice remains unresolved.
 
-The traced open path at `0x0018E528` opens provider type 2, mode 1 for the
-supplied remote IPv4 endpoint and reaches operation 4 at `0x001D77C8`. No
-listen or accept setup is proven in the checked MGO path, so a host/listen
-role remains unresolved.
+The traced open path at `0x0018E528` calls
+`0x001BC7B0(2, 1, 0)`. That wrapper calls `0x001D1540` with node key 2,
+record key 1, and a zero fourth argument. The constructor uses
+`0x001CF8D0` to find the static node-key-2/record-key-1 record at VA
+`0x00241424` (file offset `0x142424`); that record's `+0x1C` callback is
+`0x001E2790` at VA `0x00241440` (file offset `0x142440`). `0x001D1540`
+stores the record pointer at endpoint `+0x0C` and invokes its callback with
+operation 0 during construction.
+
+The `0x0018E528` path then submits the remote IPv4 address to
+`0x001BCC80`. Its operation-4 dispatch reaches `0x001D1B40`, which calls the
+selected endpoint record's `+0x1C` callback with operation 4. For this static
+selection that callback is `0x001E2790`; its guarded operation-4 branch calls
+`0x001D77C8` and then `0x001E08A8`. `0x001E08A8` sets the IPv4 protocol byte
+to `6` (TCP). On success, `0x0018E528` stores the already-created endpoint
+handle through the selected output slot.
+
+The outbound transfer wrapper `0x001BD070` resolves that endpoint handle and
+calls its `+0xC4` method, initialised to `0x001D1CF0` by `0x001D1540`. On the
+branch where its internal flag `piVar16[6]` is zero, `0x001D1CF0` dispatches
+operation 9 through the endpoint record's `+0x1C` callback; when that flag is
+non-zero it dispatches operation `0xE`. Thus operation 9 on this statically
+selected handle reaches `0x001E2790`, whose operation-9 case queues data via
+`0x001D4228` and then calls `0x001DF728`. This is the record-key-1 TCP stream
+path.
+
+The separate node-key-2/record-key-2 callback `0x001E3CD8` has its own
+operation-9 branch to UDP packet builder `0x001E3A90`, which sets the IPv4
+protocol byte to `0x11` and routes through `0x001BA4C0`. No source edge shows
+the handle selected by `0x0018E528` reaching that record-key-2 callback or its
+route-input object. Static provider selection and both callback bodies are
+proven; retail activation, successful connection, and the endpoint's MGO role
+remain unresolved. No listen or accept setup is proven in the checked MGO
+path.
 
 The resident receive pump at `0x0018E9E8` watches three event slots. It reads
 event IDs from `handle + 0x1050 + slot * 0x10`, calls `0x001BDEA8` with the

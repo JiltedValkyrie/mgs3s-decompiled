@@ -37,8 +37,9 @@ the generic sender takes its type from the message object.
 
 `0x001911C8` returns `handle + 0x1370` while the batch flag is clear. The
 records begin at `handle + 0x1378` and use stride `0x30`. `0x001907C8`
-compares each row's dword at `handle + 0x137C + index * 0x30` (row `+0x04`)
-with its lookup key, then returns the requested ordinal among matching rows.
+compares the dword at absolute context offset
+`handle + 0x137C + index * 0x30` (record-relative `+0x04`) with its lookup
+key, then returns the requested ordinal among matching records.
 `0x00190290` passes that row index to `0x0018F288`. The latter uses the same
 row `+0x04` dword as the output slot index, computing the slot pointer as
 `handle + 0x1050 + slot * 0x10`; it passes that pointer and the row's `+0x19`
@@ -323,12 +324,59 @@ the route selector call/load is at `0x001BA6D0` / `0x001BA6E4`, and the
 direct-index branch is at
 `0x001A3000`–`0x001A304C`.
 
-An exact address search across the Disc 2 resident, `ntmenu2`, and `m001a`
-source found no direct caller of `0x00190290` outside its definition. A raw
-inner-ELF scan found no external JAL, HI/LO address construction, or literal
-pointer to that entry. Its runtime or script caller, the key value, the
-record's role, and any handoff from endpoint setup to a match remain
-unproven.
+The raw Disc 2 scan covered 69 extracted ELFs (`112,302,588` bytes total).
+In `orig/disc2/net/mgs3_n_main.elf`, two executable tail-call stubs jump to
+`0x00190290`. Its single `PT_LOAD` maps VA `0x00100000` from file offset
+`0x1000`, so file offset is `0x1000 + (VA - 0x00100000)`:
+
+- Stub `0x00191E70` (file `0x92E70`) sets `a3 = a2`, `a2 = a1`, and `a1 = 1`.
+  Raw word `0x080640A4` at VA `0x00191E88` (file `0x92E88`) jumps to
+  `0x00190290`. `ntmenu2.elf` calls this stub with raw `jal` word
+  `0x0C06479C` at wrapper VA `0x002E0D04`, file offset `0x7B104`.
+- Stub `0x00196EC8` (file `0x97EC8`) sets `a3 = a2`, `a2 = a1`, and `a1 = 2`.
+  Raw word `0x080640A4` at VA `0x00196EE0` (file `0x97EE0`) jumps to
+  `0x00190290`. `ntmenu2.elf` calls this stub with raw `jal` word
+  `0x0C065BB2` at wrapper VA `0x002E1F38`, file offset `0x7C338`. This call
+  is inside the routine beginning at wrapper VA `0x002E1ED8` (file offset
+  `0x7C2D8`).
+
+The `ntmenu2.elf` `PT_LOAD` has `p_offset = 0x1000` and `p_vaddr = 0x00266C00`,
+so its file-to-VA mapping is `0x00266C00 + (file_offset - 0x1000)`. The first
+dword at file offset `0x1000` is `0x002DC000`. The reviewed
+`src/main/stage_loader.c` reads the stage header at `0x00266C00`, but does not
+show a copy or rebase that establishes `0x002DC000` as a runtime code alias.
+The callsite evidence here therefore uses only the ELF `PT_LOAD` mapping; the
+runtime address-space relationship remains unresolved.
+
+No direct `J`, `JAL`, or literal-pointer caller to the containing routine entry
+`0x002E1ED8` was found in that scan. The scanned GCX resources also do not
+establish registration or activation of this routine. The static call to the
+key-2 stub's arguments are visible in raw code. At wrapper VA `0x002E1EEC`
+(file `0x7C2EC`), the caller sets `a2 = 2`. At `0x002E1F14` (file `0x7C314`),
+it loads `a1` from the halfword at `[arg0 + 0x7A]`; the JAL delay slot at
+`0x002E1F3C` (file `0x7C33C`) loads `a0` from `[arg0 + 0x40]`. The call at
+`0x002E1F38` (file `0x7C338`) targets `0x00196EC8`. That stub sets `a1 = 2`,
+moves the caller's `a1` to `a2` and `a2` to `a3`, then jumps to
+`0x00190290`. The callee therefore receives `a0 = [arg0 + 0x40]`, `a1 = 2`,
+`a2 = lhu[arg0 + 0x7A]`, and `a3 = 2`. These values do not establish their
+protocol meanings, runtime reachability, or a match-start handoff.
+
+Raw branch word `0x1440001B` at wrapper VA `0x002E1F40` (file `0x7C340`)
+skips the next call when the endpoint helper returns nonzero. A zero result
+falls through to `0x0018F580` at `0x002E1F48` (file `0x7C348`); its delay slot
+loads `a0` from `[arg0 + 0x40]` at `0x002E1F4C` (file `0x7C34C`). If that
+call also returns zero, branch word `0x10400015` at `0x002E1F50` (file
+`0x7C350`) reaches the path that loads `0x1A`; the delay-slot store at
+`0x002E1FAC` (file `0x7C3AC`) writes that halfword to `[arg0 + 0x68]`. This
+describes conditional code flow only; it does not establish a match start.
+
+The type-5 dispatch is a separate path: raw `jal` at VA `0x0019159C` (file
+offset `0x9259C`) targets `0x00191E40`; `0x001914F0` selects it for message
+type 5. The stub at `0x00191E40` sets `a1 = 1` and jumps to `0x00190700`
+at `0x00191E50`, not to `0x00190290`.
+
+The selected record's role and any handoff from endpoint setup to a match
+remain unproven.
 
 ## GCX script and command-registration search
 
