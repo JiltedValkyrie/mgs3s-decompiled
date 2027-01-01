@@ -103,10 +103,66 @@ before control returns to `0x00104534`.
 `0x00104768` returns 1 while `0x002C6B7C` is zero. Once the completion callback
 sets that global, it clears the flag and calls `0x00103738`, `0x00125D80`,
 `0x0011F9B0`, `0x00116260`, `0x0011B6D8`, and `0x00125F20`, then returns zero.
-`0x00125F20` parses from `0x00288CFC` into the `0x0023A4A8` data context. No
-stage worker or overlay entry call is visible in this consumer and parser path.
-The callback-to-flag-consumer path is now proven, but decoded overlay execution
-and any later handoff from the request state machine remain open.
+`0x00125F20` parses from `0x00288CFC` into the `0x0023A4A8` data context. Its
+direct call at `0x00125F40` is raw word `0x0C0497A4` at ELF file offset
+`0x26F40`, targeting `0x00125E90`. For tokens in its `0x60` class,
+`0x00125F58` calls `0x001257F0`. That function looks up the 24-bit token in
+the list at `0x00288D10`, loads a descriptor's handler at `+4`, and calls it
+indirectly. The raw handler load is word `0x8E220004` at `0x00125858` (file
+offset `0x26858`); the raw `jalr` is word `0x0040F809` at `0x00125864` (file
+offset `0x26864`).
+
+`0x00104650` calls `0x0011BA68`, which links the seven-entry table at
+`0x0023A340` into the list headed by `0x00288D10`. The table is present in the
+MGO inner ELF at file offset `0x13B340`:
+
+| 24-bit token | Handler |
+| ---: | ---: |
+| `0x37C884` | `0x0011B720` |
+| `0x082BC9` | `0x0011B870` |
+| `0x6592A7` | `0x0011B800` |
+| `0x6BB005` | `0x0011B920` |
+| `0x3BD490` | `0x0011F470` |
+| `0x3822C7` | `0x0011B970` |
+| `0xCCBDE3` | `0x0011B9E8` |
+
+For token `0x37C884`, handler `0x0011B720` runs only when
+`0x00118170` returns zero. It reads a parsed string through `0x00125650`,
+copies a non-empty value to the context string at `*(0x0023A4B8) + 0x24` via
+`0x001070B8`, and sets bit `0x1` in `0x002C6B78`. If option `-r` is present,
+it passes that parsed value to `0x00107058`; the helper writes the value at
+`*(0x0023A4B8) + 0x14` and sets `0x002C6BD8` when it detects a change. Neither
+copy helper calls the stage loader directly.
+
+The flag reader `0x001049D0` has a conditional route to stage-request setup
+`0x00106F40`. It must pass the `0x00106658` / `0x00106CF8` state checks, and
+bit `0x40` of `0x002C6B78` must be clear. On that route it reads the selected
+context string through `0x001070D8`, passes the string and stack context to
+`0x001EEFE8`, calls `0x001237E8` with that same context, and then calls
+`0x00106F40` with the context. Raw instruction `0x00104A88` (file offset
+`0x5A88`, word `0x0C041C36`) calls `0x001070D8`. Instruction `0x00104A90`
+(file offset `0x5A90`, word `0x0040282D`) moves its returned `v0` value to
+`a1`. Instruction `0x00104A94` (file offset `0x5A94`, word `0x0C07BBFA`)
+calls `0x001EEFE8`; its delay slot at `0x00104A98` (file offset `0x5A98`,
+word `0x03A0202D`) sets `a0` to `sp`. At
+`0x00104B14` / `0x00104B18` (file offsets `0x5B14` / `0x5B18`, words
+`0x0C041BD0` / `0x03A0202D`) they pass the same stack context as `a0` to
+`0x00106F40`.
+
+The registered callback calls `0x001049D0` before `0x00104768`: the raw JALs
+at `0x00104618` and `0x00104630` are words `0x0C041274` and `0x0C0411DA` at
+file offsets `0x5618` and `0x5630`. Thus a parser handler reached from the
+later call cannot have its new state consumed by the earlier call in the same
+callback invocation. This proves a static handler-string-to-stage-request
+route, but not a live handoff for a specific completion.
+
+The raw handler table proves that MGO has a native dispatch target for token
+`0x37C884`, and the `ntmenu2` GCX contains that token as noted in
+[`stage_selection.md`](stage_selection.md). It does not prove that the live
+`init_n` completion leaves that token at the parser cursor in `0x00288CFC`,
+that handler `0x0011B720` executes on that completion, or that a later
+`0x001049D0` pass reaches `0x00106F40`. The actual completion-to-script and
+script-to-stage-request path remains open.
 
 The queue operations and completion flag prove request management after the
 decoder poll. They do not prove decoded overlay execution. The completion-to-
@@ -115,11 +171,15 @@ overlay handoff remains open.
 Sources: `src/disc2/mgs3_n_main/auto/stage_00100000.c` at
 `0x00104768`, `0x00106E78`, `0x00106EF8`, `0x00106F40`, `0x00104650`,
 `0x00121720`, `0x00122568`, `0x00122808`, `0x00122890`, `0x001228B0`,
-`0x00122E00`, `0x00122F58`, and `0x00125F20`;
-`src/disc2/mgs3_n_main/r5900/shimmed_00100000.c`
-at `0x00121BC0` and `0x00122980`; raw instructions in
+`0x00122E00`, `0x00122F58`, `0x001049D0`, `0x0011B720`, `0x0011BA68`,
+`0x001257A0`, `0x001257F0`, `0x00125F20`, and `0x00125F58`;
+`src/disc2/mgs3_n_main/r5900/shimmed_00100000.c` at `0x00107058`,
+`0x001070B8`, `0x00121BC0`, and `0x00122980`; raw instructions in
 [`mgs3_n_main.elf`](../../../orig/disc2/net/mgs3_n_main.elf) at
-`0x00104518`-`0x001046F8` and `0x00106ED0`-`0x00106EF4`.
+`0x00104518`-`0x001046F8`, `0x00104618`, `0x00104630`, `0x00104A88`-
+`0x00104A98`, `0x00104B14`-`0x00104B18`, `0x00125858`-`0x00125864`,
+`0x00125F40`, and
+`0x00106ED0`-`0x00106EF4`.
 
 ## `n001a` remains a later selection path
 
