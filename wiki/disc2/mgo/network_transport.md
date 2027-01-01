@@ -64,6 +64,46 @@ stored digest, and the payload with the repeating key table referenced at
 the digest check. This description records the source operations; it does
 not assign a security property to them.
 
+### Resident frame call sites and boundaries
+
+The following pairs give the VA and file offset in expanded
+`orig/disc2/net/mgs3_n_main.elf`. The receive pump at `0x0018E9E8` calls
+`0x00199210` at `0x0018EB24 / 0x8FB24`. The receiver keeps partial header
+and payload counts at message offsets `+0x450` and `+0x454`. States 5 and 6
+resume the two reads. A fresh read clears the 24-byte header and the
+`0x400`-byte payload buffer at `0x0019923C / 0x9A23C`.
+
+| Operation | Receive VA / file offset | Send VA / file offset |
+| --- | --- | --- |
+| Header or frame transfer | `0x001992AC / 0x9A2AC` | `0x001996C4 / 0x9A6C4` |
+| Copy eight prefix bytes | `0x001994D4 / 0x9A4D4` | `0x001995C8 / 0x9A5C8` |
+| Copy payload after prefix | `0x001994E8 / 0x9A4E8` | `0x001995DC / 0x9A5DC` |
+| Initialise MD5 | `0x001994F0 / 0x9A4F0` | `0x001995E4 / 0x9A5E4` |
+| Update with length + 8 bytes | `0x00199504 / 0x9A504` | `0x001995F8 / 0x9A5F8` |
+| Finalise MD5 | `0x00199510 / 0x9A510` | `0x00199604 / 0x9A604` |
+
+Both reads call `0x001BD238`, the payload read at `0x00199420 / 0x9A420`.
+The header XOR loop runs at `0x00199328-0x00199360` and the payload loop at
+`0x00199488-0x001994C4`. The latter starts at byte index `0x18`, which has
+the same phase in the four-byte table as byte zero. The length checks at
+`0x001993DC / 0x9A3DC` and `0x001993F0 / 0x9A3F0` precede the payload read.
+A digest mismatch at `0x00199520 / 0x9A520` sets error `-209`. The pump
+checks the sequence separately at `0x0018EC54 / 0x8FC54`.
+
+The sender places the digest at header offset `+0x08`, copies the payload to
+frame offset `+0x18` and applies the XOR loop at `0x00199680-0x001996B8`.
+The transfer loop at `0x00199708` calls `0x001BCDF0` at `0x00199740 / 0x9A740`
+and advances by each positive count.
+
+Slot 0 dispatches to `0x00190878` at `0x0018EC1C / 0x8FC1C`. In the expanded
+resident image, the six immediate loads of `0x2002`, `0x2003` and `0x2004`
+from register zero via `addiu`, `daddiu` or `ori` are dispatch and handler
+checks at file offsets `0x9189C`, `0x918F0`, `0x918F8`, `0x91A04`, `0x91A8C`
+and `0x91C0C`. For comparison, the outgoing builder `0x00199978` gets
+`0x2005`, `0x2006` and `0x2008` at file offsets `0x92158`, `0x922A8` and
+`0x92398`. The sender of the first three types and the local host or join
+role remain unresolved. The scan cannot rule out computed message types.
+
 ### XOR key provenance
 
 In `src/disc2/mgs3_n_main/auto/stage_00180000.c`, the receiver's byte reads
