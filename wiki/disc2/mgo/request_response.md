@@ -138,7 +138,7 @@ Slot 0's `0x00190878` dispatcher reaches `0x00190A58`
 records at context offset `+0x1378`, with count at `+0x1374` and stride
 `0x30`. The generic connection helper `0x0018F288` can use a selected record's
 address at row `+0x19`, port at `+0x2A`, and slot selector at `+4` to open an
-endpoint through `0x0018E7B0`/`0x0018E528` (file offsets `0x8F288`,
+endpoint through `0x0018E7B0`/`0x0018E528` (file offsets `0x90288`,
 `0x8F7B0`, and `0x8F528`). The available source does not identify which
 `0x2003` row, if any, populates the slot-2 endpoint at outer context `+0x1070`
 used by these `ntmenu2` callers.

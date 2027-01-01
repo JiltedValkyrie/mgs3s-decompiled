@@ -15,6 +15,33 @@ words at title ELF file offsets `0x11E8`/`0x11EC` do not prove registration or
 execution. The menu-to-callback edge and argument value remain open; see
 [`title_launch.md`](title_launch.md).
 
+The raw title ELF has one occurrence of callback pointer `0x00382DF8`, at file
+offset `0x11EC` (VA `0x00266DEC`), beside candidate hash `0x00E7A1D7` at file
+offset `0x11E8` (VA `0x00266DE8`). The ELF `PT_LOAD` maps file offset `0x1000`
+to VA `0x00266C00`. `fcn_003B9A70` selects display-table base `0x00276C20`
+and walks its entries to render text; the `ONLINE MODE` reference at
+`0x00276C94` is in that display path. The pair does not show active GCL
+registration or connect row selection to the callback.
+
+The title page's type-2 GCX span is `[0x195990, 0x1A80F0)` under key
+`0x02180720` (Disc 2 title page tag 46). Resource-table entry 88 spans
+`[0x2D5F, 0x12760)` within that GCX data (table offset `0x1CC`, data base
+`0x203C`). The only low-24 hash sequence match in the span is at GCX offset
+`0x1248A`, inside resource data; this is not a decoded command invocation. No
+decoded menu action or caller in the checked title data binds the `ONLINE MODE`
+row to the candidate hash/pointer pair or supplies integer argument `2`.
+
+Checked sources: raw
+[`title_disc2.elf`](../../../orig/disc2/stages/title_disc2.elf),
+[`fcn_003B9A70`](../../../decompiled/disc2_stages/title_disc2/sub_003B9A70_003b9a70.c),
+[`fcn_00382DF8`](../../../src/disc2_stages/title_disc2/auto/stage_00380000.c),
+shared-main GCL lookup and dispatch in
+[`stage_00100000.c`](../../../src/disc3/sles_820_50_main/auto/stage_00100000.c)
+and [`gcl_helpers.c`](../../../src/main/gcl_helpers.c), plus the title GCX
+resource table, as indexed in [`title_launch.md`](title_launch.md). The exact
+open edges are row selection to callback and callback integer argument to
+index `2`.
+
 If that callback receives index 2, shared-main function `0x00100A90` reads
 the pointer at `0x001C5F78 + 4 * index`, whose index-2 string is
 `cdrom0:\MGS\NET\MGS3_N.ELF;1`. The guarded loader `0x00103C80` can reach

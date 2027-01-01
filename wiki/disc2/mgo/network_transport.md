@@ -105,6 +105,38 @@ symbols. The module has DEV9/SMap startup strings, but the checked IRX code
 does not identify an EE callback target or a writer for the provider's receive
 queue. This is an unresolved link, not evidence that the producer is absent.
 
+### IOP module API evidence
+
+The library-name entries in decoded `MODNCD.IPK` records identify driver,
+configuration, and kernel dependencies. `ent_smap.irx` names `dev9` at file
+offset `0x4D9C` and `ent_devm` at `0x4DF0`, followed by `sysmem`, `intrman`,
+`loadcore`, `modload`, `sifcmd`, `stdio`, `sysclib`, `thbase`, `thevent`, and
+`thsemap` through `0x5060`. `eenetctl.irx` names `netcnf` at `0x3A6C` and
+`ent_devm` at `0x3AA0`; `ent_cnfc.irx` names `eenetctl` at `0xE2C` and
+`netcnf` at `0xE50`. These are decoded module-payload offsets. The decoded
+module strings name no socket API library or socket operation. The
+`netcnf.irx` string `connect_timeout` at `0xA014` is a configuration key.
+
+The separate Disc 2 `MODULES/SMAP.IRX` names `netdev` at file offset `0x2A6C`
+and `dev9` at `0x2AC0`. Its diagnostic string `smap: sceInetRegisterNetDevice
+-> %d` is at `0x2FBE`, identifying Ethernet-device registration. It does not
+name a socket endpoint operation.
+
+The `dbcman.irx` record has debug strings `dbcman: Connect (socket not link)`
+at `0x23DD` and `socket_num` at `0x256C`. Its library entries name `sifcmd`
+(`0x2230`) and `sifman` (`0x226C`), along with kernel libraries; these debug
+strings do not establish BSD socket calls in the MGO transport.
+
+For the static `(node key 2, record key 1)` callback candidate `0x001E2790`,
+op 9 calls
+`0x001D4228` and then `0x001DF728` (JAL at VA `0x001E2AE8`, file offset
+`0xE3AE8`). The latter's body is present in
+`src/disc2/mgs3_n_main/r5900/shimmed_001c0000.c`; its lower transfer path
+reaches helper and object-method calls whose transport target is unresolved.
+This record-1 callback body does not call record-2 callback `0x001E3CD8` or
+its `0x001E3A90` packet builder. The protocol and host/listener role of the
+record-1 candidate remain unproven.
+
 ## Transfer boundary
 
 `0x00199708` calls `0x001BCDF0` until the full frame is transferred.
@@ -119,8 +151,9 @@ Provider setup at `0x001D1540` allocates that object and installs
 callback reads queued receive buffers into the caller's transfer buffer. It
 is the queue consumer; the lower packet-arrival producer remains unknown.
 
-For transmit, `0x001E3CD8` operation 9 calls `0x001E3A90`, which builds the
-IPv4/UDP packet and routes it through `0x001BA4C0`. The route calls the
+In the record-key-2 callback candidate `0x001E3CD8`, operation 9 has a branch
+to `0x001E3A90`, which builds a packet and routes it through `0x001BA4C0`.
+The route calls the
 selected interface object's function pointer at `+0xC0` with the packet and
 interface arguments. Two EE constructors install callbacks at that offset:
 `0x001A4810` stores `0x001A3DD8`, and `0x001A7C60` stores `0x001A7848`.
@@ -193,7 +226,7 @@ on other values, including `4` and `5`; no semantic role is assigned here.
 The `0x2003` endpoint records arrive on slot 0. The `0x41xx` and `0x43xx`
 message families arrive on slot 2. The source assigns no semantic names to
 these slots. Matchmaker, peer, or gameplay roles remain unverified. It also
-does not show whether the slots use separate UDP endpoints.
+does not show whether the slots use separate transport endpoints.
 
 `src/disc2_net_stages/ntmenu2/auto/stage_002c0000.c` shows native addresses
 `0x002E4968` and `0x002E6EB8` calling resident `0x00197590`; that builder
@@ -253,11 +286,12 @@ caller remains unresolved.
 `0x0018E528` opens provider type 2, mode 1 with `0x001BC7B0(2, 1, 0)`,
 builds a family-2 IPv4 address from those values, and submits it through
 `0x001BCC80`. The traced type-2 operation path reaches `0x001D77C8`.
-`0x001E3A90` is the transmit path: `0x001E3CD8` calls it for type-2
-operation 9. It writes IPv4 protocol value `0x11` (UDP) and routes the packet
-through `0x001BA4C0` and an interface callback at `+0xC0`. It is not the
-receive operation. The type-2 callback's operation `0xE` branch returns
-`0x5F`; it does not read an MGO frame.
+The record-key-2 callback candidate `0x001E3CD8` has an operation-9 branch to
+`0x001E3A90`. That routine writes `0x11` at the IPv4 protocol field and routes
+the packet through `0x001BA4C0` and an interface callback at `+0xC0`. This is
+a packet-construction path; it does not establish socket transport semantics.
+The same callback candidate's operation `0xE` branch returns `0x5F`; it does
+not read an MGO frame.
 
 The inspected open and transmit path targets a remote IPv4 endpoint. It does
 not show a listen or accept path. A Disc 2 host/listen role remains unresolved.
@@ -267,7 +301,8 @@ literal matches are the `0x00190878` dispatch and `0x00190A58` parser; generic
 sender `0x00199548` takes its message type from the message object.
 
 These paths establish incoming record data feeding endpoint selection and a
-type-2 UDP transport path. They do not establish the record's role or whether
-the selected endpoint is a matchmaker or a game peer. No direct `n001a`
+separate type-2 packet-construction path with protocol field `0x11`. They do
+not establish the record's role or whether the selected endpoint is a
+matchmaker or a game peer. No direct `n001a`
 reference to `0x00190290` was found in its extracted source or raw ELF; an
 indirect runtime callback remains unverified.

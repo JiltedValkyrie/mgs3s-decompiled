@@ -19,8 +19,9 @@ routes message type `0x2002` to `0x001909D0`, `0x2003` to `0x00190A58`, and
 - `0x2002` begins a batch when the active flag is clear. It sets
   `handle + 0x1370` to 1 and resets count `handle + 0x1374` to 0.
 - `0x2003` reads and stores 0x30-byte records at
-  `handle + 0x1378 + index * 0x30`. Each record has a 15-byte field at
-  `+0x19` and a 16-bit field at `+0x2A`.
+  `handle + 0x1378 + index * 0x30`. The parser reads dwords at row `+0` and
+  `+4`, 16 bytes at `+8`, 15 bytes at `+0x19`, and 16-bit fields at `+0x2A`,
+  `+0x2C`, and `+0x2E`. The source does not name these fields.
 - `0x2004` ends a batch when the active flag is set. It calls
   `0x0018EE50(handle, 10, 2)`, then clears `handle + 0x1370`. This writes
   state-array entry 10; it is not named as an event.
@@ -48,8 +49,12 @@ The generated source locations are `stage_00180000.c` functions
 `0x001911C8`, `0x001907C8`, and `0x00190290`, and
 `r5900/shimmed_00180000.c` function `0x0018F288`. In
 `orig/disc2/net/mgs3_n_main.elf`, the sole `PT_LOAD` maps `.text` from VA
-`0x00100000` at file offset `0x1000`; the corresponding raw file offsets are
-`0x912C8`, `0x907C8`, `0x90290`, and `0x8F288`.
+`0x00100000` at file offset `0x1000`; thus
+`file offset = 0x1000 + (VA - 0x00100000)`. The corresponding raw file
+offsets are `0x921C8`, `0x917C8`, `0x91290`, and `0x90288`.
+Raw JALs in this path are at VA `0x001902D4` (word `0x0C0641F2`, file
+offset `0x912D4`) to `0x001907C8` and VA `0x001902F0` (word `0x0C063CA2`,
+file offset `0x912F0`) to `0x0018F288`.
 
 `0x0018F288` in `shimmed_00180000.c` passes the selected record's field at
 `handle + 0x1391 + index * 0x30` and its 16-bit field at
@@ -156,10 +161,10 @@ constructor uses `0x001CF8D0` instead (`stage_00180000.c` function
 `0x001B7EB8` in `r5900/shimmed_00180000.c`; `stage_001c0000.c` functions
 `0x001CF940` and `0x001D1540`).
 
-Raw code at VA `0x001D5E38` (file offset `0xD5E38`) loads `0x00240000`,
+Raw code at VA `0x001D5E38` (file offset `0xD6E38`) loads `0x00240000`,
 returns, and clears `0x00241318` in the return delay slot. Its three words
-are `0x3C020024`, `0x03E00008`, and `0xAC401318` at file offsets `0xD5E38`,
-`0xD5E3C`, and `0xD5E40`. This code does not write the registry head or node
+are `0x3C020024`, `0x03E00008`, and `0xAC401318` at file offsets `0xD6E38`,
+`0xD6E3C`, and `0xD6E40`. This code does not write the registry head or node
 links.
 
 The separate key-3 record at VA `0x002406E0` (file offset `0x1416E0`) has
@@ -183,8 +188,8 @@ callback candidate `0x001E3CD8`, not the record-key-1 callback selected by
 at `0x001E3F24` is `0x0200282D` (`move a1,s0`). Thus the hidden context read
 by `0x001E3A90` is the inner object loaded from `*(entry + 8)` into `s0`.
 The dispatcher saves `entry` in `s2` at `0x001E3D08` (word `0x0080902D`,
-file offset `0xE3D08`) and loads `s0` at `0x001E3D74` (word `0x8E500008`,
-file offset `0xE3D74`). Source line 24591 shows `0x001E3A90` passing that
+file offset `0xE4D08`) and loads `s0` at `0x001E3D74` (word `0x8E500008`,
+file offset `0xE4D74`). Source line 24591 shows `0x001E3A90` passing that
 receiver's `+0x20` as the third argument to `0x001BA4C0`; its direct JAL at
 `0x001E3C9C` is word `0x0C06E930` (file offset `0xE4C9C`).
 When route flag `0x10` is set, `0x001BA4C0` calls `0x001A3160` with the
@@ -319,9 +324,11 @@ direct-index branch is at
 `0x001A3000`–`0x001A304C`.
 
 An exact address search across the Disc 2 resident, `ntmenu2`, and `m001a`
-source found no direct caller of `0x00190290` beyond its definition. Its
-runtime or script caller, the key value, the record's role, and any handoff
-from endpoint setup to a match remain unproven.
+source found no direct caller of `0x00190290` outside its definition. A raw
+inner-ELF scan found no external JAL, HI/LO address construction, or literal
+pointer to that entry. Its runtime or script caller, the key value, the
+record's role, and any handoff from endpoint setup to a match remain
+unproven.
 
 ## GCX script and command-registration search
 
@@ -404,11 +411,13 @@ its conditional gates are in
 [`stage_selection.md`](stage_selection.md).
 
 The data-layout path from the `0x4305` response into these actor arrays is
-proven. The script's conditional `n001a` request is also proven. The source
-does not prove that a live `0x4305` response is followed by execution of that
-stage-selection procedure. No source edge links the slot-2 `0x430x` flow to
-the slot-0 `0x2003` records or to `0x00190290`. The `n001a` request does not
-establish that a selected endpoint connected or that a playable match began.
+proven. The script's conditional `n001a` request is also proven. No edge is
+proven from the handler's state-2 write to actor state 6, 7, or 8, or to
+procedure 6. The open edge is the outer caller re-dispatching the updated
+actor; that caller edge is not proven. No source edge links the slot-2
+`0x430x` flow to the slot-0 `0x2003` records or to `0x00190290`. The `n001a`
+request does not establish that a selected endpoint connected or that a
+playable match began.
 
 ## Open edges
 
