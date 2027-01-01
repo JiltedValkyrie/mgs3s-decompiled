@@ -119,6 +119,113 @@ The loads at file offsets `0x92158`, `0x922A8` and `0x92398` supply `0x2005`,
 paths. The sender of the three incoming types and the local host or join
 role remain unresolved.
 
+### Prefix and MD5 byte order
+
+The message object stores the type, length and sequence as words at
+`+0x00`, `+0x04` and `+0x08`. The stores at `0x001995A0` through
+`0x001995C4` build the prefix at message `+0x0C`. The first two fields
+use the low 16 bits of their words. Each field goes out most significant
+byte first. The receiver reverses this mapping at `0x00199364` through
+`0x001993E0` and copies the 16 digest bytes to message `+0x440`.
+
+The MD5 input is the eight prefix bytes in that order followed by the
+payload bytes from message `+0x40`. The digest uses the standard MD5
+byte order, independent of the prefix field order.
+
+- `0x0019A448` initialises the four MD5 state words. The update routine
+  `0x0019A488` tracks the bit count at context `+0x10` and `+0x14`.
+  Its block routine at `0x0019A688` calls `0x0019A138` to load 64 bytes
+  as 16 little-endian words.
+- The finaliser at `0x0019A588` writes the saved bit count low byte first.
+  It appends padding from `0x002400D8` and the eight count bytes via
+  `0x0019A60C` and `0x0019A61C`. The loop at `0x0019A62C` through
+  `0x0019A660` emits the four state words in order, low byte first
+  within each word.
+- The sender copies those 16 bytes unchanged to message `+0x14` at
+  `0x0019960C` through `0x00199628`. It copies the header to the start
+  of the outgoing buffer and the payload to buffer `+0x18`. The XOR
+  loop starts at table index zero and repeats every four bytes across
+  the full buffer. The largest accepted payload gives a frame of
+  `0x418` bytes.
+
+See `src/disc2/mgs3_n_main/auto/stage_00180000.c` for the frame and
+MD5 routines, `src/disc2/mgs3_n_main/r5900/shimmed_00180000.c` for
+`0x0019A688` and the receive pump, and `orig/disc2/net/mgs3_n_main.elf`
+for the instruction addresses and delay slots.
+
+### Per-slot sequence and transfer results
+
+Each slot occupies `0x10` bytes starting at session `+0x1050`. On
+successful connection, `0x0018E690` stores the handle at slot `+0`.
+The stores at `0x0018E698` and `0x0018E6A0` clear the send counter
+at `+8` and the receive counter at `+4` respectively.
+
+The sender wrapper `0x0018F100` increments the 32-bit send counter at
+`0x0018F10C` and stores it in both the slot and message before calling
+`0x00199548`. There is no rollback in this wrapper. The other direct
+calls to `0x00199548` at `0x0018EF90`, `0x0018F250` and `0x0018F3B4`
+also increment and store the counter before sending type 3.
+
+The sender writes message state 3 at `0x0019956C`. Transfer helper
+`0x00199708` advances the pointer and reduces the remaining count after
+positive writes. A non-positive write returns `-212` from this helper.
+The sender maps a negative transfer result to state `0xFF` and return
+`-302`. Success sets state 4 and returns zero. The wrapper at
+`0x0018F100` returns `-61` on sender failure and zero on success.
+
+The receive function `0x00199210` returns the following values. Its
+state halfword is at message `+0x458`.
+
+| Condition | Return | State | Branch address |
+| --- | ---: | --- | --- |
+| Partial header or header read error 11 | -50 | 5 | `0x00199318`, `0x001992DC` |
+| Partial payload or payload read error 11 | -50 | 6 | `0x00199470`, `0x00199450` |
+| Header read returns zero | -101 | `0xFF` | `0x001992BC` |
+| Other negative header read | -111 | `0xFF` | `0x001992DC` |
+| Payload length above `0x400` | -206 | `0xFF` | `0x001993F4` |
+| Payload read returns zero | -207 | `0xFF` | `0x00199430` |
+| Other negative payload read | -208 | `0xFF` | `0x00199450` |
+| Digest mismatch | -209 | `0xFF` | `0x00199528` |
+| Empty payload or matching digest | 0 | 7 | `0x001993DC`, `0x00199528` |
+
+After a zero return, the receive pump increments slot `+4` and stores
+the new value before comparing it with message `+8` at `0x0018EC54`
+through `0x0018EC70`. Equality selects zero. A mismatch selects
+`-73` and leaves the increment in place.
+
+The pump uses local status values to route the result. It maps `-50`
+to `-64` and moves to the next slot. It maps `-101` to `-99`, closes
+the handle and clears both counters. Other receive failures select
+`-62`. For a sequence mismatch or this last error, the code at
+`0x0018EBB8` through `0x0018EBD4` calls the callback from
+`gp - 0x7FEC` when set and moves to the next slot. A null callback
+falls through to slot dispatch at `0x0018EBD8`. The comparison alone
+does not establish an unconditional discard.
+
+### Calculated initial-state vector
+
+This calculation uses the [slot 0 service request](#slot-0-service-selection)
+as the first send after a successful connection, with no intervening
+send or change to the initial table. It is a host comparison vector.
+No network traffic was captured.
+
+At `0x00191158` the request builder selects type `0x2005`. Calls at
+`0x0019115C` and `0x00191164` initialise and finalise an empty payload.
+The call at `0x00191170` increments the initial send counter from zero
+to one. The sender calculates the digest even for this empty payload.
+
+| Component | Bytes in increasing offset order |
+| --- | --- |
+| Prefix and complete MD5 input | `20 05 00 00 00 00 00 01` |
+| MD5 digest | `C0 22 B8 E5 1B D9 97 C3 BA F6 A5 87 BA 39 5D 8F` |
+| Repeating table | `5A 70 85 AF` |
+| Transmitted offsets 0 to 7 | `7A 75 85 AF 5A 70 85 AE` |
+| Transmitted offsets 8 to 23 | `9A 52 3D 4A 41 A9 12 6C E0 86 20 28 E0 49 D8 20` |
+
+This vector covers the sender's complete 24-byte output. Its zero payload
+length means it cannot exercise the receiver's non-empty digest check.
+It supplies no expected server reply.
+
 ### XOR key provenance
 
 In `src/disc2/mgs3_n_main/auto/stage_00180000.c`, the receiver's byte reads
@@ -148,13 +255,24 @@ resident word `+4` leaves this table intact.
 The loops read a single table byte at `0x00199350`, `0x001994B8` and
 `0x001996A8`. Their stores at `0x00199360`, `0x001994C4` and
 `0x001996B8` target the receive header, receive payload and outgoing
-frame respectively. A scan of aligned words in the resident load segment
-and all 35 `orig/disc2/net_stages` payloads found only the three references
-above with base register `gp` and displacement `-0x7FD8` through
-`-0x7FD5`. There was no aligned literal pointer into these four bytes.
-An indirect write through a different base or a larger copy remains
-possible. The initial table is established. Its value during a live
-exchange has not been observed.
+frame respectively.
+
+The static scan covered 9,837,768 aligned words (39,351,072 bytes)
+across the resident load segment and all 35 `orig/disc2/net_stages`
+payloads. A bytewise search for little-endian pointers to any of
+`0x00278318` through `0x0027831B` found none. The only direct references
+with base register `gp` and displacement `-0x7FD8` through `-0x7FD5`
+were the three address calculations above.
+
+A second scan tracked locally constructed addresses, starting with the
+zero register and the resident `gp`. It followed immediate loads, integer
+arithmetic, register moves and logical operations, clearing derived values
+after direct jumps, calls and register jumps with their delay slots.
+It checked resolved memory access widths for overlap with the four bytes.
+It found no additional address calculation or resolved store to the table.
+This is a linear scan. It cannot rule out an alias loaded from memory,
+a pointer passed across calls, a larger copy or a runtime write. The
+initial contents are known. Their value during play remains unobserved.
 
 ## Disc 2 network stack bootstrap
 
