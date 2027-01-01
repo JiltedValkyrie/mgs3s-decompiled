@@ -7,7 +7,8 @@ does not assign host, list, or join meaning to packet types or fields.
 
 Source: `src/disc2/mgs3_n_main/auto/stage_00180000.c`, functions
 `0x00189A80`, `0x00189C78`, `0x0018E528`, `0x0018E7B0`, `0x00190170`,
-`0x001901E0`, `0x00190290`, `0x00190378`, `0x001907C8`, `0x00190878`,
+`0x001901E0`, `0x00190208`, `0x00190290`, `0x00190378`, `0x001907C8`,
+`0x00190878`,
 `0x00194498`, `0x00199210`, `0x00199548`, `0x00199708`, `0x00199E38`,
 `0x001A24D0`, `0x001A2E18`,
 `0x001A2F08`, `0x001A2FD8`,
@@ -382,9 +383,11 @@ an IPv4 packet with protocol byte `0x11`.
 
 This does not link either NTMenu request-context `+0x4C` handle to the
 session slot-2 endpoint handle used by `0x00194498` when state 4 passes actor
-`+0x40` for message `0x4310` (see [`join_start.md`](join_start.md)). The
-source edge assigning that session slot's handle to either NTMenu provider
-is unresolved. The transport carrying `0x4310` therefore remains unknown.
+`+0x40` for message `0x4310` (see [`join_start.md`](join_start.md)). A separate
+raw `ntmenu2.elf` wrapper reaches the record-driven setup below and can place a
+record-key-1 TCP handle in session slot 2 when its overlay path runs and a
+matching record exists. Its runtime activation and inbound record values stay
+unresolved, so no live match route or host role is established.
 
 ## State-4 session handle and slot 2
 
@@ -403,15 +406,48 @@ path can store a record-key-1 handle in a session slot: `0x0018F288` forms the
 output slot pointer from `session + 0x1050 + record[+0x04] * 0x10`, then
 `0x0018E7B0` queues worker `0x00190170`, which calls `0x0018E528`. That worker
 opens `(node key 2, record key 1)` and stores the returned handle through the
-output pointer. In this setup path, key-1 TCP would be assigned to session
-slot 2 if the selected record's `+0x04` value is 2. No checked record value
-establishes that condition. Recovered source under `src/disc2`,
-`src/disc2_net_stages`, and `src/disc2_stages` has no direct caller of
-`0x00190290`. A raw scan of all 69 ELFs under `orig/disc2` found no direct
-JAL or little-endian 32-bit literal pointer to that address. This does not
-rule out a constructed indirect call. The runtime caller and actual slot-2
-provider remain unresolved. The NTMenu request-context `+0x4C` handles remain
-unlinked to this session slot, so `0x4310` transport is unresolved.
+output pointer. The raw `0x00190290` body saves incoming `a1` as the record
+`+0x04` selector and incoming `a3` as the `0x0018F288` mode; its call to
+`0x001907C8` receives session, selector, and ordinal from incoming `a0` to
+`a2`. Raw words at file offsets `0x912A8`, `0x912B0`, `0x912B8`, `0x912D4`,
+`0x912E4`, and `0x912F0` show that register flow and the selector/setup calls.
+
+`ntmenu2.elf` supplies two call paths. Its first wrapper calls stub
+`0x00191E58` at VA `0x002E0CE0` (file `0x7B0E0`); that stub sets `a1 = 1`
+and jumps to `0x00190208` at VA `0x00191E68` (file `0x92E68`, word
+`0x08064082`). `0x00190208` counts rows whose record `+0x04` equals 1. If the
+count is positive, the wrapper calls `0x00191E70` at VA `0x002E0D04` (file
+`0x7B104`, word `0x0C06479C`). Its delay slot at file `0x7B108` sets incoming
+`a1` to 0; the caller sets `a0` to actor `+0x40` at file `0x7B0FC` and `a2`
+to 2 at file `0x7B100`. Stub `0x00191E70` sets `a1 = 1`, moves the incoming
+`a1` to `a2`, and `a2` to `a3`, then jumps to `0x00190290` with
+`(session, 1, 0, 2)`. The selector thus requests ordinal 0 among records whose
+`+0x04` value is 1; successful setup stores the record-key-1 TCP handle in
+session slot 1.
+
+The second wrapper calls stub `0x00196EC8` at VA `0x002E1F38` (file `0x7C338`,
+word `0x0C065BB2`); the delay slot at file `0x7C33C` loads actor `+0x40` as
+the session pointer. The wrapper loads `a1` from `lhu[actor + 0x7A]` at file
+`0x7C314` and sets `a2 = 2` at file `0x7C2EC`. Stub `0x00196EC8` sets
+`a1 = 2`, moves the incoming `a1` to `a2`, and `a2` to `a3`, then jumps to
+`0x00190290` with `(session, 2, lhu[actor + 0x7A], 2)`. The selector requests
+that ordinal among records whose `+0x04` value is 2. If a row matches and
+setup succeeds, `0x0018F288` stores the record-key-1 TCP handle in session
+slot 2, the slot used by state-4 sender `0x00194498` for `0x4310`.
+
+The NTMenu stub inputs are `(session, 0, 2)` for the first path and
+`(session, lhu[actor + 0x7A], 2)` for the second. Each stub inserts a separate
+record-field selector before calling `0x00190290`: selector 1 with ordinal 0,
+or selector 2 with the supplied ordinal. The selector is compared against
+record `+0x04`; that same row field chooses the session output slot. The
+provider record key 1 used by `0x0018E528` is a separate value and does not
+come from this selector.
+
+These are raw overlay callsites, not proof that either wrapper runs at runtime.
+`ntmenu2.elf`'s `PT_LOAD` address relationship and its activation edge remain
+unresolved (see [`join_start.md`](join_start.md)). No recovered path here
+shows a local bind, listen, or accept operation. The record sender and host
+role remain unknown.
 
 ## Endpoint record and connection path
 
@@ -428,8 +464,9 @@ row into the session's record array. The dispatcher's raw JAL at file offset
 `0x91904` targets parser `0x00190A58`. Raw `mgs3_n_main.elf` calls at file
 offsets `0x91AC8` and `0x91ADC` target `0x00199E38` for those reads. The stored
 row `+0x04` value therefore comes from the inbound `0x2003` payload. The
-selector and setup path below later use this field as a session-slot index,
-but no observed record value establishes slot 2. The recovered source shows
+selector and setup path below later use this field as a session-slot index.
+The raw NTMenu wrapper supplies selector value 2 for the slot-2 path, but no
+inbound record value is available to verify a match. The recovered source shows
 the `0x2003` dispatch and parser, but no local outgoing builder for that
 message. The sender and the record's role remain unknown.
 
@@ -460,9 +497,10 @@ stores the values in shared request fields used by resident worker
 The generated function carries PIC and unreachable-block warnings, so these
 operations do not establish a stronger state meaning. When `mode` is 2,
 `0x00190290` also calls `0x0018EE98` to clear 18 connection state slots.
-No semantic role for the key, record, or mode is established. No direct
-C or raw `n001a` reference to `0x00190290` was found; its runtime or script
-caller remains unresolved.
+No semantic role for the record, selector, or mode is established. No
+generated C call or `n001a` mapping to `0x00190290` was found. The raw NTMenu
+overlay call paths to the target are documented above; runtime activation of
+those overlay routines remains unresolved.
 
 `0x0018E528` opens provider type 2, mode 1 with `0x001BC7B0(2, 1, 0)`,
 builds a family-2 IPv4 address from those values, and submits it through
@@ -484,6 +522,6 @@ sender `0x00199548` takes its message type from the message object.
 These paths establish incoming record data feeding endpoint selection and a
 separate type-2 packet-construction path with protocol field `0x11`. They do
 not establish the record's role or whether the selected endpoint is a
-matchmaker or a game peer. No direct `n001a`
-reference to `0x00190290` was found in its extracted source or raw ELF; an
-indirect runtime callback remains unverified.
+matchmaker or a game peer. No `n001a` reference to `0x00190290` was found in
+its extracted source or raw ELF. The raw NTMenu overlay call paths above do
+reach the target, but their runtime activation remains unverified.
