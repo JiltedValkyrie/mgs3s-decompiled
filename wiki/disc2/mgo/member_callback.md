@@ -345,3 +345,28 @@ resource record and passes it to `0x00127FA8` in `vm_gfx_00120000.c`. The four
 dwords are opaque
 fields in those payloads. Their use as path values, executable references, or
 an MGO launch action is not established.
+
+## Title generic launch edge
+
+Title function `fcn_00382DF8` calls shared-main
+`func_0x00103C80(uVar3, iVar6)` (`src/disc2_stages/title_disc2/auto/stage_00380000.c`).
+The raw shared-main image contains a `LoadExecPS2` call at `0x001040F8`, inside
+`fcn_00103C80` (`src/main/auto/boot_00100000.c`). Its surrounding block is
+marked unreachable by the decompiler, so the title call does not prove that
+the raw exec call runs.
+
+The separate watchdog caller `fcn_00104648` calls `fcn_00103C80(0, 0)` only
+when `func_0x001175F8() != 1`, `0x002525A8 == 0xF09`, `0x001C5F94 == 0`,
+`func_0x00100AA8() == 0`, and the prior value of `0x001C5F98` is greater than
+`0x14` (`src/main/auto/boot_00100000.c`). These conditions guard that watchdog
+call site; `fcn_00382DF8` calls the helper directly. No recovered title
+argument or return path proves execution of the raw exec call.
+
+The raw title image `orig/disc2/stages/title_disc2.elf` contains one dword
+pointer to `0x00382DF8`, at title VA `0x002801EC`. Its table meaning is
+unproven. The `ONLINE MODE` label is at title VA `0x004FA210`, but no source
+edge maps that menu item to the pointer or to `fcn_00382DF8`. The values passed
+as `uVar3` and `iVar6` are not resolved to `MGS3_N.ELF`; the path string at
+main VA `0x00205200` remains separate data evidence. This establishes a title
+callback call into a generic exec helper, with the helper's execution branch
+and destination unproven.

@@ -114,6 +114,21 @@ message families arrive on slot 2. The source assigns no semantic names to
 these slots. Matchmaker, peer, or gameplay roles remain unverified. It also
 does not show whether the slots use separate UDP endpoints.
 
+`src/disc2_net_stages/ntmenu2/auto/stage_002c0000.c` shows native addresses
+`0x002E4968` and `0x002E6EB8` calling resident `0x00197590`; that builder
+sends an empty `0x4300` request on slot 2. Native address `0x002EAD68` calls
+`0x00197700`, which sends an empty `0x4304` request on slot 2. The slot-2
+handler `0x00192300` dispatches `0x4301` to
+`0x00193CA8` and `0x4305` to `0x00194090` in
+`src/disc2/mgs3_n_main/auto/stage_00180000.c`. The `0x4305` parser fills a
+`0x2B4`-byte response buffer; the `ntmenu2` callback at blob address
+`0x00360300` (raw `orig/disc2/net_stages/ntmenu2.elf`, wrapper address
+`0x002EAF00`) copies that buffer to its actor at `+0x50`.
+
+No source path links these slot-2 requests or responses to the slot-0
+`0x2003` endpoint records. The records are not established as a lobby list,
+and the selected endpoint's role remains unknown.
+
 ## Endpoint record and connection path
 
 In `src/disc2/mgs3_n_main/auto/stage_00180000.c`, `0x00190878` dispatches
