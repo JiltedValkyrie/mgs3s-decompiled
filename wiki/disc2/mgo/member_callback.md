@@ -175,6 +175,51 @@ establish a stage load or match start. No retail manual lobby label is
 established by these procedure or
 resource records.
 
+## FCA54F buffered dispatch into the resident provider path
+
+One procedure 62 branch supplies `0xFCA54F(3)` as parameter `t`. Its resolved
+native target is `0x00382D20`, inside `fcn_00382d00` in the `n001a` overlay
+(`src/disc2_net_stages/n001a/auto/stage_00380000.c`, address `0x00382D00`,
+lines 1434–1452). When `0x00174850()` returns zero, the handler writes three
+bytes (`0x0A`, argument 2, argument 3), appends each byte separately through
+`0x00175BB8` with length 1, then calls `0x00175C70`.
+
+`0x00175BB8` appends bytes only when its `0x80` flag and capacity checks pass.
+`0x00175C70` scans at most 16 entries selected by its two masks; after its
+additional flag checks, it calls `0x00172A68` only for entries with a
+nonnegative id (`src/disc2/mgs3_n_main/auto/stage_00140000.c`, address
+`0x00175BB8`, lines 17132–17162; address `0x00175C70`, lines 17164–17229).
+`0x00172A68` resolves a per-id context through `0x0016FAC8` and calls
+`0x00170D08`. That helper uses the descriptor at context offset `+0x18` and
+appends through `0x00172310` into its backing buffer. `0x0016FAC8` returns
+`*0x23BDE8 + id * 0xA0` only when `id < 16` and the record's first byte is
+nonzero (`src/disc2/mgs3_n_main/auto/stage_00140000.c`, address `0x00170D08`,
+lines 14578–14589; address `0x00172310`, lines 14970–14991; address
+`0x00172A68`, lines 15310–15355; `src/disc2/mgs3_n_main/r5900/shimmed_00140000.c`,
+address `0x0016FAC8`, lines 12111–12123).
+
+Periodic task `0x0016F218` walks 16 context slots at stride `0xA0`. If its
+argument is nonzero, it calls `0x00171E28` for slots whose first word exceeds
+1; it then calls `0x00170430` for each slot. `0x00170430` consumes the
+descriptor at context offset `+0x18` and writes its output into a task-allocated
+`0x4000`-byte buffer. For a positive
+output length, the task calls `0x001BCEA0` with that buffer and length.
+`0x001BCEA0` calls `0x001BD070` and then `0x001BC430`; `0x001BD070` resolves an
+object and invokes its method pointer at object offset `+0xC4`
+(`src/disc2/mgs3_n_main/r5900/shimmed_00140000.c`, address `0x0016F218`,
+lines 11825–11879; `src/disc2/mgs3_n_main/auto/stage_00140000.c`, address
+`0x00170430`, lines 14162–14375; `src/disc2/mgs3_n_main/auto/stage_00180000.c`,
+addresses `0x001BCEA0` and `0x001BD070`, lines 39962–40122). This establishes
+a buffered route into an opaque resident provider method; its network semantics
+are not identified here.
+
+There is no direct call to outer-frame sender `0x00199548` or `0x00199708` in
+this traced source path; indirect equivalence is unproved. The route does not
+identify the three bytes as host, list, join, staging, ready, or match-start
+data. The handler for procedure 62 command hash `0x190342` remains unresolved,
+so this trace does not prove that procedure 62 reaches this branch in a
+particular lobby flow or starts a match.
+
 ## Callback state gates
 
 Resident helper `0x00174850` returns `u32(0x0028D50C) & 1`. This is established
