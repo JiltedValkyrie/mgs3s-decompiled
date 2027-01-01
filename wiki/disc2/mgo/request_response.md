@@ -95,6 +95,50 @@ total of `0x10A` parser bytes including the result. The destination buffer
 remains `0x2B4` bytes. The handler then marks operation
 `0x16` complete (state 2) and stores the result at handle offset `0x1204`.
 
+### Decoded input and menu consumption
+
+In `orig/disc2/net/mgs3_n_main.elf`, `0x0019253C` calls
+`0x00194090` for `0x4305`. Before reading the result, the handler
+calls `0x00199790(session, message, 1)` at `0x001940E8`. This is
+a second processing step after the [outer frame](network_transport.md).
+The loop processes eight bytes at a time, calls `0x0019C910` at
+`0x001998B0` and writes the processed length at `0x00199868`.
+The `0x10A` count describes fields consumed **after** this step.
+It does not establish the length of a network frame.
+
+The copy at `0x001943D4` uses `0x00199FD8` for the two bytes at
+`+0x2A9`. It preserves their order and appends a zero at `+0x2AB`.
+The read at `0x001943EC` replaces that zero. The other two-byte
+fields use `0x00199DF8` for big-endian integers. These readers bound
+the cursor against the `0x400`-byte buffer capacity. A length check
+on a separate decoded buffer is an additional safety check.
+
+The request marks operation `0x16` pending at `0x0019777C` after a
+successful send. The reply writes state 2 at `0x00194440` and the
+result at `0x00194450`. These routines contain no explicit requirement
+that the previous state be idle on submission or pending on receive.
+The completion query at `0x001977A0` jumps to `0x0018F510`. The
+latter resets state 2 to 0 before returning 1. The result query at
+`0x001977B8` uses the separate result word.
+
+The following addresses use the `ntmenu2.elf` payload base
+`0x002DC000`. Actor state 1 checks the updated counter at `+0x388`
+against `0x1771` at `0x00360218`. Only values below this limit reach
+the completion poll at `0x00360258`.
+
+- Result zero copies the response to actor `+0x50` at `0x00360300`.
+- Result `-506` calls `0x0035F8B0`. It clears the same region and
+  calls `0x001794A0` for actor `+0x54` before filling the stage pairs.
+  The stores from `0x0035F98C` through `0x0035FA68` also set defaults.
+- Other results reach `0x00374F50` and `0x0035F828` via `0x00360348`.
+
+Both zero and `-506` continue at `0x00360294` with a call to
+`0x0035FA78`. That routine can refill an empty field at actor `+0x54`.
+Its loop at `0x0035FAC0` through `0x0035FAFC` clears modes above 4
+and stages above the value from `0x0034A440` for all 16 pairs.
+The caller writes menu state 2 at `0x003602A4`. The raw response
+image can therefore differ from the actor at the end of this update.
+
 ## Slot-2 transport and reply route
 
 The three `ntmenu2` callers above pass the outer context pointer from actor

@@ -4,7 +4,7 @@
 
 This page records the resident worker's boot-time stage request. It separates
 that request from the later `ntmenu2` route to `n001a` and records the title
-GCX callback path. The final row-selection edge remains open.
+GCX callback path. The [title launch](title_launch.md) identifies the static row selection.
 
 ## Title row text and callback registration
 
@@ -61,14 +61,11 @@ integer from the GCL cursor and passes it to `func_00100A90`
 (`src/disc2_stages/title_disc2/auto/stage_00380000.c`, `0x00382DF8`). If this
 procedure block executes, the callback uses path-table index 2. The title GCX
 main block and all 72 procedure blocks contain no static `CALL 57`, so the
-`ONLINE MODE` display row at `0x00276C94` is not yet connected to this command.
+[title launch](title_launch.md) describes the indirect callback.
 
 Index 2 resolves to `cdrom0:\MGS\NET\MGS3_N.ELF;1`. Shared-main loader
 `0x00103C80` can reach `LoadExecPS2` at `0x001040F8` after its readiness,
-protocol, request, and synchronisation checks. The GCX encodes the callback
-and index argument, but no edge from the displayed `ONLINE MODE` row at
-`0x00276C94` to procedure 57 has been established. The row-to-procedure
-selection edge remains open, as does runtime completion of the loader guards.
+protocol, request, and synchronisation checks. Runtime completion of the loader guards remains open.
 
 Checked sources: raw
 [`title_disc2.elf`](../../../orig/disc2/stages/title_disc2.elf),
@@ -138,6 +135,92 @@ These offsets use the single `PT_LOAD` segment in
 `0x1000` maps to wrapper VA `0x00266C00`, with file size `0x367800`. Thus
 `file offset = 0x1000 + (wrapper VA - 0x00266C00)`. This yields `0x7ED68`,
 `0x812B8`, and `0x85168` for the three call sites above.
+
+## Outer executable and resident global pointer
+
+The [title launch](title_launch.md) reaches the shared loader's call to
+`LoadExecPS2` at `0x001040F8` on the guarded index-2 path. Its arguments
+are the selected path at `0x01FE0000`, count 3 and pointer array at
+`0x0020CF10`. The following addresses describe what the executable does
+if that handoff succeeds.
+
+The Disc 2 file `MGS/NET/MGS3_N.ELF` matches `orig/disc2/net/MGS3_N.ELF`.
+Its entry at `0x00886358` calls `0x00886368`. The loader reads the destination
+`0x00100000` from `0x008851F8`. It sets the input pointer to `0x00800004`
+and input length to `0x851F5` at `0x008863A0` through `0x008863B8`.
+Inflating those bytes from file offset `0x1004` gives the full `0x178320`
+bytes of the load segment in `orig/disc2/net/mgs3_n_main.elf`.
+The loader updates destination word `+4` at `0x00886430`, then loads
+the entry pointer from `0x008851FC` and calls it at `0x00886438`.
+This pointer is `0x00100024`. The generated inner ELF header instead
+names `0x00100008`, where the leading no-ops begin.
+
+In `src/disc2/mgs3_n_main/r5900/vu0_lifted_00100000.c`, the resident
+startup clears the range `[0x00278380, 0x002D7F90)` at
+`0x00100138` through `0x001001B0`. The instructions at `0x001001B4`
+and `0x001001C8` form `0x002802F0` in `a0`. At `0x001001DC` the code
+copies this address to the global pointer register `gp` before syscall
+`0x3C` at `0x001001E4`.
+
+The worker setup independently supplies this value. Resident `0x00100608`
+passes entry `0x00100498` to `0x0017DFC8` at `0x0010065C`.
+The call at `0x0017E028` reaches `0x0017DEE0`. In the raw image,
+`0x0017DF38` and `0x0017DF40` form `0x002802F0`, and `0x0017DF48`
+stores it at thread descriptor `+0x10` in the delay slot of the call
+to `0x001F4CE0`. The connection worker setup at `0x0018E8A0`,
+`0x0018E8B0` and `0x0018E8BC` sets the same field before the call at
+`0x0018E908`. This identifies the initial base for the
+[frame table](network_transport.md#xor-key-provenance).
+
+## IOP image readiness and the menu DNAS check
+
+The shared main and the online executable each initialise the PS2 I/O
+processor (IOP). Their paths use different images.
+
+- In `orig/main_00100000.elf`, the call at `0x001003C8` enters
+  `0x00100518`. The code passes the `MODULES/IOPRP300.IMG` path at
+  `0x00205160` to `sceSifRebootIop` at `0x00100538` and polls
+  `sceSifSyncIop` at `0x00100548`. Each call repeats on zero.
+  `symbols/main_symbols.txt` identifies the targets as `0x001997C8`
+  and `0x00199778`.
+- In `orig/disc2/net/mgs3_n_main.elf`, the worker at `0x00100498`
+  calls `0x00100688` at `0x001004D4`, before the module loader call
+  at `0x001004E4`. The first loop calls `0x001FDE88` at `0x001006A8`
+  with the `MODULES/DNAS300.IMG` path at `0x00229470`. It retries on
+  zero. The helper prefixes the path with `rom0:UDNL ` from `0x00278210`
+  and calls `0x001FDCB8` at `0x001FDF7C`. The second loop calls
+  `0x001FDE38` at `0x001006B8` until it returns nonzero. The helper
+  checks bit `0x40000` of the value from `0x001F52F0(4)` (syscall
+  `0x7A`). See `src/disc2/mgs3_n_main/auto/stage_00100000.c` and
+  `src/disc2/mgs3_n_main/auto/stage_001c0000.c`.
+
+A separate check runs in the menu code. The following addresses use
+the `ntmenu2.elf` payload base `0x002DC000`. The call at `0x003504A4`
+enters `NewOLMDnasCheck` at `0x003517F8` (name at `0x00610960`).
+It registers update `0x00351490` and calls `0x00351668`. Initialisation
+sets the check actor's state at `+0x48` to zero at `0x00351774`.
+The call at `0x003517C8` enters `NewDnasConnect` at `0x0036BC98`
+(name at `0x00611E20`) and saves the returned handle at check actor
+`+0x58`. The connection actor uses update `0x0036B9E8`. This update
+polls `0x0031C5F0` at `0x0036BA24` in states 0 and 1.
+
+After its guards, the check actor dispatches state 0 through table
+`0x00610924` to `0x003514FC`, which calls `0x00350B38`. This routine
+passes the saved handle and query 1 to resident `0x00122778`.
+For a valid handle, `0x001225B0` checks the message table at actor
+`+0x2C` and calls the handler at `0x00122624`. The connection actor's
+table at `0x002DC148` points to `0x0036BB00`. For query 1 this handler
+writes 1 to `0x002C7758` while connection state `+0x44` differs from 3.
+In state 3 it writes the result from connection actor `+0x40` instead.
+The check routine reads that word at `0x00350B6C`. Value 1 takes the
+pending branch. Zero selects check state 3 at `0x00350BD8`. Other
+results reach `0x00350C08` and select check state 1 at `0x00350C18`.
+
+The IOP loops establish image setup and readiness. The menu poll
+establishes a distinct result check. A successful authentication exchange
+and a continuous path from that result to the
+[slot 0 request](network_transport.md#slot-0-service-selection) remain
+unverified.
 
 ## Worker startup
 

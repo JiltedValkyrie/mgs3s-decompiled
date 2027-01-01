@@ -136,17 +136,25 @@ The ELF's sole `PT_LOAD` maps file offset `0x1000` to VA `0x00100000` for
 `0x178320` bytes; that load segment is `.text`. The ELF also has symbol and
 string tables, but no `.reginfo` or loaded data section.
 
-The separate outer `orig/disc2/net/MGS3_N.ELF` has one `PT_LOAD`, from file
-offset `0x1000` to VA `0x00800000`, with `p_filesz` and `p_memsz` both
-`0x897E8`. Its `.reginfo` at file offset `0x8A7E8` stores GP `0x008917F0`
-at `+0x14`. Applying that outer GP to the inner reference would place the
-table at `0x00889818`, which is `0x30` bytes beyond the outer load segment.
-The ELF does not establish that this is the runtime GP for the inner image
-or supply the table bytes there.
+The [resident startup](startup.md#outer-executable-and-resident-global-pointer)
+sets `gp` to `0x002802F0`. The outer executable's `.reginfo` value
+`0x008917F0` belongs to the loader. Subtracting `0x7FD8` from the resident
+value gives `0x00278318`, or file offset `0x179318` in
+`orig/disc2/net/mgs3_n_main.elf`. The four initial table bytes in increasing
+address order are `5A 70 85 AF`. They are present in the inflated Disc 2
+image, below the startup clear at `0x00278380`. The loader's update to
+resident word `+4` leaves this table intact.
 
-The checked source does not identify the inner runtime GP, the four key bytes,
-or their writer. Other stores through an alias have not been ruled out. No
-source-derived wire vector can yet be validated.
+The loops read a single table byte at `0x00199350`, `0x001994B8` and
+`0x001996A8`. Their stores at `0x00199360`, `0x001994C4` and
+`0x001996B8` target the receive header, receive payload and outgoing
+frame respectively. A scan of aligned words in the resident load segment
+and all 35 `orig/disc2/net_stages` payloads found only the three references
+above with base register `gp` and displacement `-0x7FD8` through
+`-0x7FD5`. There was no aligned literal pointer into these four bytes.
+An indirect write through a different base or a larger copy remains
+possible. The initial table is established. Its value during a live
+exchange has not been observed.
 
 ## Disc 2 network stack bootstrap
 
@@ -504,6 +512,90 @@ unresolved (see [`join_start.md`](join_start.md)). No recovered path here
 shows a local bind, listen, or accept operation. The record sender and host
 role remain unknown.
 
+## Slot 0 service selection
+
+The `init_n` fallthrough in [startup](startup.md) assigns the menu profile
+before the stage request. In `MGS/NET/STAGE_N.DAT` entry 1, script
+`180720.gcx` at `+0x49E` contains `37 12 00 10 F5 C4 B6 A0`.
+This assigns 3 to variable `0x120010F5`. The compact integer decoder at
+`0x00124EFC` through `0x00124F08` maps `C4` to 3. The assignment at
+`0x00126BF4` calls `0x001264C0`. The type-2 handler uses table entry
+`0x0026CC80` and stores a byte at `0x0012643C`. The stage request
+follows at `+0x4A6`.
+
+In entry 20, `ntmenu2/180720.gcx` at `+0x12F10` switches on the same
+variable at `+0x12F18`. Resident table entry `0x0023A4D0` maps command
+`0xA65DB5` to `0x00126D60`. The comparison is at `0x00126DB4`.
+Both variable paths use the pointer in `0x0023A4C0` plus `0x10F5`
+(`0x001265B4` and `0x001263E4`). The type-2 read uses table entry
+`0x0026CC58` and byte load `0x00126270`. The pointer can change, as
+shown by stores at `init_n` addresses `0x002FDD94` and `0x002FDE40`.
+The script assignment and comparison alone cannot prove that this byte
+survives the stage change.
+
+Case 3 at `+0x1305B` supplies the following values to actor `0xCCBEFE`.
+All offsets in this table refer to the `ntmenu2` script. Other cases
+supply different configurations.
+
+| Option | GCX offset | Value | Root actor offset |
+| --- | --- | --- | --- |
+| First `-A` string | `0x130A6` | `mgs3sgate04.konamionline.com` | `+0x1F3` |
+| Second `-A` string | `0x130C5` | `mgs3sstun.konamionline.com` | `+0x233` |
+| First `-g` integer | `0x130E2` | `0x1663` (5731) | `+0x274` |
+| Second `-g` integer | `0x130E5` | `0x0D96` (3478) | `+0x276` |
+
+Integer offsets include the type byte. These names describe disc data
+only. Service availability is unknown.
+
+The following overlay addresses use the payload base `0x002DC000` in
+`orig/disc2/net_stages/ntmenu2.elf`. The generated file
+`src/disc2_net_stages/ntmenu2/auto/stage_002c0000.c` uses wrapper base
+`0x00266C00`. Its `fcn_002d53f8` corresponds to payload `0x0034A7F8`.
+
+1. Command `0x6592A7` maps to `0x0011B800` at resident `0x0023A350`.
+   It resolves the actor through `0x00104C70` and calls the result at
+   `0x0011B844`. The overlay pair at payload `+0xA8` maps `0xCCBEFE` to
+   `0x0034B138`, which calls `0x0034A7F8` at `0x0034B1C8`. This routine
+   saves the root pointer at `0x002DC0F0`, reads option `A` at `0x0034A870`
+   and option `g` at `0x0034A8B0`. The two string copies use length
+   `0x40`. The halfword stores are at `0x0034A8CC` and `0x0034A8D0`.
+2. The call at `0x00354868` passes zero to `NewOLMConnectServer`
+   (`0x003587A0`, name at `0x00611210`). It registers update
+   `0x00358260` and calls `0x00358658`. That routine saves the session
+   returned by `0x00177898` at connection actor `+0x40`. Its zero-argument
+   branch sets state `+0x68` to 0. After the guard at `0x00358278`,
+   table `0x0061114C` directs states 0 and 1 to `0x003582A8` and
+   `0x003582BC`.
+3. State 0 jumps to `0x00355AE8`. Helper `0x0034B228` returns the root
+   pointer. The call at `0x00355B2C` passes the session, root `+0x1F3`,
+   the halfword at root `+0x274` and connection actor `+0x60` to resident
+   `0x00191020`. The second string and port have separate consumers at
+   `0x0036DD60` and `0x0036DD74`.
+4. Resident `0x00191064` calls `0x001901E0(session, 0)` for slot 0.
+   The call at `0x0019107C` passes the address string, port, slot pointer
+   and fourth argument to `0x0018E7B0`. The new request stores the first
+   three fields at `0x002A3ED0`, `+4` and `+8`. Worker `0x00190170`
+   passes them to `0x0018E528`. That function tries numeric address
+   conversion at `0x0018E5A0` and can use a cached result or name lookup
+   at `0x0018E5B8`. It calls `0x001BCC80` at `0x0018E640` and stores
+   the connected handle through the slot pointer at `0x0018E690`.
+5. The initial worker request returns `-0x66` at `0x0018E928`.
+   The state-0 handler leaves the state unchanged for that return.
+   On a zero result it stores state 1 at `0x00355B40`. State 1 jumps
+   to `0x00355BA0`, which calls `0x00191110` at `0x00355BC8`.
+   After checking slot 0, the resident loads type `0x2005` at
+   `0x00191158`, calls builder `0x00199978` and finalises the empty
+   payload through `0x001999C0`. The call at `0x00191170` reaches
+   `0x0018F100`, which increments the slot sequence and calls the frame
+   sender `0x00199548` at `0x0018F118`. Success sets operation 10 to
+   state 1 at `0x0019118C` and advances the connection actor to state 2
+   at `0x00355BE0`.
+
+This is a conditional outbound service path. No observed reply connects
+`0x2005` to the incoming `0x2002`, `0x2003` and `0x2004` records.
+Numeric address conversion in the connection helper does not establish
+a direct-IP game menu, peer hosting or the transport used during play.
+
 ## Endpoint record and connection path
 
 In `src/disc2/mgs3_n_main/auto/stage_00180000.c`, `0x00190878` dispatches
@@ -580,3 +672,45 @@ not establish the record's role or whether the selected endpoint is a
 matchmaker or a game peer. No `n001a` reference to `0x00190290` was found in
 its extracted source or raw ELF. The raw NTMenu overlay call paths above do
 reach the target, but their runtime activation remains unverified.
+
+## Operation 10 and the endpoint batch
+
+The slot 0 request and the batch terminator share a completion flag.
+In `orig/disc2/net/mgs3_n_main.elf`, successful submission of `0x2005`
+sets operation 10 to 1 at `0x0019118C`. The setter at `0x0018EE50`
+writes to session offset `0x1108 + 10 * 4 = 0x1130`.
+
+The `0x2002` handler opens the batch. The `0x2003` handler at
+`0x00190A58` loops over records in one message. It checks cursor
+`+0x454` against payload length `+4` through `0x0019A100` at
+`0x00190AB8`. The reads from `0x00190AC8` through `0x00190B48`
+consume 45 bytes per full record. Two 4-byte integers, strings of
+16 and 15 bytes, and three 2-byte integers become a zero-initialised
+`0x30`-byte row. The branch at `0x00190BA8` increments the count
+in its delay slot and returns to the cursor check. The cursor check
+tests whether any input remains. It does not validate the full next
+row against the declared length.
+
+The `0x2004` handler requires a nonzero batch flag at session `+0x1370`.
+At `0x00190C3C` it sets operation 10 to 2. At `0x00190C44` it clears
+the batch flag. This establishes a static link between the send and
+receive paths. The handler does not require a positive record count
+or check that the prior operation state was 1.
+
+In `orig/disc2/net_stages/ntmenu2.elf` at payload base `0x002DC000`,
+connection actor state 2 jumps to `0x00355C18` at `0x003582DC`.
+It adds the word at `0x0023A414` to actor `+0x58`. When this exceeds
+actor `+0x64` as an unsigned value, the call at `0x00355C68` handles
+the timeout. Otherwise `0x00355C80` calls `0x001911B0`, which selects
+operation 10 and jumps to `0x0018F510`. This helper consumes state 2
+by resetting it to 0 and returning 1. Only then does the actor advance
+to state 3 at `0x00355C94`.
+
+State 3 reads the signed halfword at `*(0x0023A4B8) + 4`. The table
+at `0x00610EB0` maps values 0 through 7 to arguments
+`0, 0, 1, 2, 3, 4, 6, 5`. Other values select 0. The call at
+`0x00355CF4` passes the session and that argument to `0x00191330`,
+which builds a slot 0 request of type `0x2008` with one payload byte.
+On successful submission it sets operation 12 to 1 at `0x001913D0`.
+The actor advances to state 4 at `0x00355D08` on a zero return.
+No live reply or peer role follows from this static sequence.
