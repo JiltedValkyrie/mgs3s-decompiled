@@ -55,6 +55,32 @@ slot. The generated function has PIC and unreachable-block warnings. Mode 2
 also calls `0x0018EE98`, which clears 18 connection-state records. These
 operations do not name the selected endpoint's role.
 
+## Provider operation boundary
+
+`0x0018E528` opens provider type 2 and calls `0x001BCC80` with the family-2
+address object and length `0x10`. `0x001BCC80` reaches `0x001D1B40`, which
+dispatches provider operation 4 through the callback slot at
+`*(endpoint + 0x0C) + 0x1C`. The operation number is visible; its callback
+meaning is not. The endpoint constructor at `0x001D1540` calls the selected
+descriptor's `+0x1C` initializer callback, but the selected descriptor is
+dynamic and is not tied here to a particular provider record.
+
+Raw static data in `orig/disc2/net/mgs3_n_main.elf` at VA `0x002406E0`
+(file offset `0x1416E0`) contains a descriptor whose `+0x1C` pointer field at
+VA `0x002406FC` (file offset `0x1416FC`) stores `0x001B2038`. This is a
+candidate registration only: no source edge ties that record to the constructor
+call from `0x0018E528`. The recovered source has no body for `0x001B2038`;
+`stage_00180000.c` goes from function `0x001B1EF0` to
+`0x001B2290`. The provider callback and any bind, listen, or accept behaviour
+therefore remain unproven.
+
+The search covered recovered MGO inner-ELF sources under
+`src/disc2/mgs3_n_main` (`auto` and `r5900`) for `bind`, `listen`, and `accept`,
+and the endpoint creation and operation wrappers in
+`stage_00180000.c` and `stage_001c0000.c`. No named bind/listen/accept callback
+was found. Provider callback bodies reached only by indirect dispatch remain
+the unresolved scope.
+
 ## Transmit route interface selector
 
 Operation 9 in `0x001E3CD8` calls `0x001E3A90`. The raw JAL is at

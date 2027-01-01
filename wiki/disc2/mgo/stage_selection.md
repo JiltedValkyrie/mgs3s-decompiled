@@ -422,7 +422,9 @@ also be set. The table lookup then requires the state index to be below 11.
 | ---: | ---: | ---: | --- |
 | 0 | `0x00360DD0` | `0x00360168` | Submit operation `0x16` (`0x4304`) |
 | 1 | `0x00360DE4` | `0x003601E0` | Poll operation `0x16` and read its result |
+| 2 | `0x00360DF8` | `0x00360368` | Process the actor after operation completion |
 | 8 | `0x00360E70` | `0x00360B58` | Call the script procedure callback |
+| 10 | `0x00360E98` | `0x00360BD8` | Process the actor state-10 path |
 
 Each thunk restores its frame and jumps to the target shown. State-0 callback
 `0x00360168` is at file offset `0x85168`; it calls MGO resident sender
@@ -469,9 +471,53 @@ calls MGO resident executor `0x00125968`. A separate state-7 path can write
 actor state 8 at `0x003609A4` (file offset `0x859A4`) after its own gates
 pass.
 
-The successful state-1 response branch copies actor data and writes state 2;
-it has no direct write of actor state 7 or 8 and no direct call to
-`0x00360B58`. The edge from state 2 to the state-7/8 path, including the
-outer actor updater that advances the state, remains open. The live
-response-to-actor-array edge does not by itself prove that the GCX procedure
-or the conditional `n001a` command runs.
+State-2 dispatch reads the table slot at `0x00611794` (file offset
+`0x336794`); its word value is `0x00360DF8`, the thunk at file offset
+`0x85DF8`. The thunk restores the incoming actor pointer to `a0` and jumps
+at `0x00360E04` (file offset `0x85E04`) to callback `0x00360368` (file offset
+`0x85368`). The dispatcher saves its incoming actor pointer in `s0` at
+`0x00360D84` (file offset
+`0x85D84`); callback `0x00360368` saves its `a0` in `s0` at `0x00360380`
+(file offset `0x85380`). The state-1 write of state 2 at `0x003602A4` uses
+the state-1 callback's saved `s0`. The state-2 callback likewise receives
+the pointer passed to its own dispatcher invocation. This proves each
+callback's per-invocation argument flow. The raw overlay does not show the
+outer caller re-entering the dispatcher with the same pointer after state 2.
+
+The state-2 callback calls `0x00377B20(actor + 0x390)` at `0x003603C0`
+(file offset `0x853C0`). The path reaches the call to `0x0035F828` at
+`0x00360458` (file offset `0x85458`) only when `0x00377B20` returns 2, actor
+field `+0x394` is 3, and `0x001EF0FC(actor + 0x54)` returns a value below 3.
+The raw branch sites are `0x00360404` (file offset `0x85404`),
+`0x00360410` (file offset `0x85410`), `0x00360430` (file offset `0x85430`),
+and `0x00360444` (file offset `0x85444`); the last branch skips the call when
+the result is 3 or greater. The call passes the same callback actor pointer
+in `a0`, the callback stack pointer in `a1`, 2 in `a2`, and zero in `a3`.
+Other direct state writes in this callback set `+0x38E` to 3 at
+`0x003604A4` (file offset `0x854A4`) and
+`0x003605A0` (file offset `0x855A0`), or to 9 at `0x003604F8` (file offset
+`0x854F8`).
+The `0x003604A4` path copies `+0x394` only after checking that it equals 3.
+This callback has no direct state-7 or state-8 write.
+
+Helper `0x0035F828` saves its `a0` actor pointer in `s3` at `0x0035F838`
+(file offset `0x84838`). It writes state 10 to that actor's `+0x38E` in the
+delay slot at `0x0035F87C` (file offset `0x8487C`), then calls
+`0x00374D50` at `0x0035F878` (file offset `0x84878`). It returns through a
+tail jump to `0x00374D00` at `0x0035F894` (file offset `0x84894`); that tail
+does not pass the saved actor pointer as an explicit argument. State-10
+dispatch reaches `0x00360BD8` (file offset `0x85BD8`) through thunk
+`0x00360E98` (file offset `0x85E98`). Its direct state writes are 9 at
+`0x00360C78` (file offset `0x85C78`) and 2 at `0x00360C90` (file offset
+`0x85C90`) and `0x00360D18` (file offset `0x85D18`); it has no direct
+state-7 or state-8 write. The `0x0035F828` path therefore does not establish
+the requested transition.
+
+The successful operation response still proves only the actor-array copy and
+the write of state 2. The exact open edge is the outer caller of
+`0x00360D78`: no raw overlay edge shows it dispatching state 6 or state 7
+with this actor pointer after state 2. The known state-6 writer at
+`0x003608C0` sets state 7, and the known state-7 writer at `0x003609A4` sets
+state 8, but no caller from the state-2 or `0x0035F828` path reaches either
+writer. The live response-to-actor-array edge does not by itself prove that
+the GCX procedure or the conditional `n001a` command runs.
