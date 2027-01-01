@@ -5,9 +5,9 @@
 This page records the outer frame handled by the Disc 2 resident code. It
 does not assign host, list, or join meaning to packet types or fields.
 
-Source: [`mgs3_n_main` resident](../../../src/disc2/mgs3_n_main/auto/stage_00180000.c),
-functions `0x00199210`, `0x00199548`, `0x00199708`, `0x001BCDF0`,
-`0x001BD070`, and `0x001BDEA8`.
+Source: `src/disc2/mgs3_n_main/auto/stage_00180000.c`, functions
+`0x00199210`, `0x00199548`, `0x00199708`, `0x001BCDF0`, `0x001BD070`, and
+`0x001BDEA8`.
 
 ## Outer frame
 
@@ -49,9 +49,34 @@ not assign a security property to them.
 enters `0x001BD070`. That helper resolves an object through
 `0x001D3AB0` and calls a method at object offset `+0xC4`.
 
-The resident receive pump in
-[`shimmed_00180000.c`](../../../src/disc2/mgs3_n_main/r5900/shimmed_00180000.c)
+The resident receive pump in `src/disc2/mgs3_n_main/r5900/shimmed_00180000.c`
 calls `0x001BDEA8`, then passes signalled message slots to `0x00199210`.
-The provider behind `0x001D3AB0`, its socket type, endpoint setup, and server
-roles are not identified by these call paths. The frame code does not prove
-host/list/join sequencing or Dreamcast match hosting.
+
+## Endpoint record and connection path
+
+In `src/disc2/mgs3_n_main/auto/stage_00180000.c`, `0x00190878` dispatches
+message type `0x2003` to `0x00190A58`. That parser in
+`src/disc2/mgs3_n_main/r5900/shimmed_00180000.c` copies each 0x30-byte record
+to `handle + 0x1378 + index * 0x30` and increments the count at
+`handle + 0x1374`. Its record reads include 15 bytes at offset `+0x19` and a
+16-bit value at `+0x2A`.
+
+`0x00190290` calls `0x001907C8` to select a record by its first dword and
+ordinal, then calls `0x0018F288`. The latter passes the selected record's
+string at `handle + 0x1391 + index * 0x30` and 16-bit value at
+`handle + 0x13A2 + index * 0x30` to `0x0018E7B0`. That helper stores the
+values in shared request fields used by resident worker `0x00190170`, which
+calls `0x0018E528`.
+
+`0x0018E528` opens provider type 2, mode 1 with `0x001BC7B0(2, 1, 0)`,
+builds a family-2 IPv4 address from those values, and submits it through
+`0x001BCC80`. The traced type-2 operation path reaches `0x001D77C8`.
+In `src/disc2/mgs3_n_main/auto/stage_001c0000.c`, `0x001E3A90` writes IPv4
+protocol value `0x11` (UDP) and routes the packet through `0x001BA4C0` and
+an interface callback at `+0xC0`.
+
+These paths establish incoming record data feeding endpoint selection and a
+type-2 UDP transport path. They do not establish the record's role or whether
+the selected endpoint is a matchmaker or a game peer. No direct `n001a`
+reference to `0x00190290` was found in its extracted source or raw ELF; an
+indirect runtime callback remains unverified.

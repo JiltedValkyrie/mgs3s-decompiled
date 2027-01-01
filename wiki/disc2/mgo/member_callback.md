@@ -202,8 +202,8 @@ Periodic task `0x0016F218` walks 16 context slots at stride `0xA0`. If its
 argument is nonzero, it calls `0x00171E28` for slots whose first word exceeds
 1; it then calls `0x00170430` for each slot. `0x00170430` consumes the
 descriptor at context offset `+0x18` and writes its output into a task-allocated
-`0x4000`-byte buffer. For a positive
-output length, the task calls `0x001BCEA0` with that buffer and length.
+`0x4000`-byte buffer. For a positive output length, the task calls
+`0x001BCEA0` with that buffer and length.
 `0x001BCEA0` calls `0x001BD070` and then `0x001BC430`; `0x001BD070` resolves an
 object and invokes its method pointer at object offset `+0xC4`
 (`src/disc2/mgs3_n_main/r5900/shimmed_00140000.c`, address `0x0016F218`,
@@ -216,9 +216,17 @@ are not identified here.
 There is no direct call to outer-frame sender `0x00199548` or `0x00199708` in
 this traced source path; indirect equivalence is unproved. The route does not
 identify the three bytes as host, list, join, staging, ready, or match-start
-data. The handler for procedure 62 command hash `0x190342` remains unresolved,
-so this trace does not prove that procedure 62 reaches this branch in a
-particular lobby flow or starts a match.
+data. The resident VM dispatcher at `src/disc2/mgs3_n_main/auto/stage_00100000.c`,
+address `0x001257F0`, looks up procedure 62's command hash `0x190342`, loads
+target `0x0040D898` from the matching registry pair, and calls it with the
+parsed argument-vector pointer in A0. This address is inside the lifted code
+block in `src/disc2_net_stages/n001a/r5900/vu0_lifted_00400000.c`; the target
+starts after setup instructions at `0x0040D888` through `0x0040D894`. The
+available source therefore establishes the dispatch and argument pointer, but
+not the target's complete command semantics or a match transition. Separately,
+procedure 86 remains untraced at runtime: the constructor stores it at actor
+offset `+0x48`, while the located callback wrapper `0x003F74C8` reads `+0x44`;
+no `+0x48`-to-`0x00125968` invocation has been established.
 
 ## Callback state gates
 
@@ -274,3 +282,42 @@ three-word records, followed by zeros:
 The sender and forwarding path for identifier `0x00750010` are described
 below. These field writes and table values do not by themselves establish a
 menu action or permit a gameplay name for the tested bit.
+
+## Disc 2 title cache references to the MGO ELF path
+
+Disc 2 `MGS/STAGE_2.DAT` entry 9 is `title_disc2`, with archive-relative page
+range `[0x17C1000, 0x1A23000)`. Its type-`0x02` block starts at page offset
+`0x10F000`; decrypting and inflating it yields `0x1A80F0` bytes. The cache
+offsets below are relative to that inflated block. The stage-page decrypt and
+inflate steps follow `tools/extract_elf.py`; runtime tag dispatch is at
+`0x00103050` in `src/main/auto/boot_00100000.c`.
+
+Zero-based tag 46 is key `0x02180720` at cache offset `0x195990`; the next tag
+is the end marker at `0x1A80F0`. This GCX resource therefore occupies
+`[0x195990, 0x1A80F0)`. Shared boot `0x00100390` in
+`src/main/auto/boot_00100000.c` calls the type-2 handler
+initializer `0x00125AC0`. That initializer registers callback `0x00125A70`
+and sets the expected hash to `0x180720`. The callback invokes parser
+`0x00124C80` only when the low 24 bits of the resource key match
+`0x180720` (`src/main/auto/vm_gfx_00120000.c`).
+
+The four dwords equal resident address `0x00205200`, which holds the path
+`cdrom0:\MGS\NET\MGS3_N.ELF;1` in the Disc 2 main image. The path is also
+listed in `symbols/subsystems.json`. These dwords are outside GCX resource
+`0x180720`; the tag table places them in type-3 payloads:
+
+| Cache offset | Tag key | Payload span | Relative offset |
+| --- | --- | --- | --- |
+| `0xA5D19` | `0x03FF53E1` | `[0xA2C00, 0xAD500)` | `0x2B19` |
+| `0xC667C` | `0x0305CB73` | `[0xAD500, 0xD3B80)` | `0x1B17C` |
+| `0x12271C` | `0x033EC511` | `[0x118480, 0x162980)` | `0x429C` |
+| `0x147D20` | `0x033EC511` | `[0x118480, 0x162980)` | `0x12AA0` |
+
+Shared boot `0x00100390` calls `0x00145828` to register type 3 with callback
+`0x00126F68` (`src/main/auto/collision_00140000.c` registers it;
+`src/main/auto/vm_gfx_00120000.c` defines it). Tag dispatch `0x00103050` sends
+each payload span to `res_dispatch_load`. The type-3 callback builds a graphics
+resource record and passes it to `0x00127FA8` in `vm_gfx_00120000.c`. The four
+dwords are opaque
+fields in those payloads. Their use as path values, executable references, or
+an MGO launch action is not established.
