@@ -15,3 +15,5 @@ for current per-binary extraction state.
 - [Resident network frame](mgo/network_transport.md): outer header, digest, byte transform, and unresolved transport provider.
 - [Stage selection](mgo/stage_selection.md): `ntmenu2` initialization, operation `0x16`, stage arrays, and cleanup gates.
 - [Player model](mgo/player_model.md): model selector, actor setup, and conditional motion update.
+- [Title launch path](mgo/title_launch.md): selection-index path table, raw
+  `LoadExecPS2` call, launch arguments, and open title-to-index edge.

@@ -350,23 +350,26 @@ an MGO launch action is not established.
 
 Title function `fcn_00382DF8` calls shared-main
 `func_0x00103C80(uVar3, iVar6)` (`src/disc2_stages/title_disc2/auto/stage_00380000.c`).
-The raw shared-main image contains a `LoadExecPS2` call at `0x001040F8`, inside
-`fcn_00103C80` (`src/main/auto/boot_00100000.c`). Its surrounding block is
-marked unreachable by the decompiler, so the title call does not prove that
-the raw exec call runs.
+The raw shared-main CFG reaches `LoadExecPS2` at `0x001040F8` from this helper
+when its startup and protocol waits complete. The title callback's first
+argument comes from `func_00100A90(func_001246B8())`; table index 2 resolves to
+`cdrom0:\MGS\NET\MGS3_N.ELF;1`. The raw exec arguments and guards are detailed
+in [Title launch path](title_launch.md).
 
 The separate watchdog caller `fcn_00104648` calls `fcn_00103C80(0, 0)` only
 when `func_0x001175F8() != 1`, `0x002525A8 == 0xF09`, `0x001C5F94 == 0`,
 `func_0x00100AA8() == 0`, and the prior value of `0x001C5F98` is greater than
 `0x14` (`src/main/auto/boot_00100000.c`). These conditions guard that watchdog
-call site; `fcn_00382DF8` calls the helper directly. No recovered title
-argument or return path proves execution of the raw exec call.
+call site only; `fcn_00382DF8` calls the helper directly. Raw CFG reachability,
+arguments, and remaining title-selection gap are documented in
+[Title launch path](title_launch.md).
 
-The raw title image `orig/disc2/stages/title_disc2.elf` contains one dword
-pointer to `0x00382DF8`, at title VA `0x002801EC`. Its table meaning is
-unproven. The `ONLINE MODE` label is at title VA `0x004FA210`, but no source
-edge maps that menu item to the pointer or to `fcn_00382DF8`. The values passed
-as `uVar3` and `iVar6` are not resolved to `MGS3_N.ELF`; the path string at
-main VA `0x00205200` remains separate data evidence. This establishes a title
-callback call into a generic exec helper, with the helper's execution branch
-and destination unproven.
+The extracted title ELF has one `PT_LOAD` entry with `p_offset = 0x1000` and
+`p_vaddr = 0x00266C00`. The sole dword `0x00382DF8` is at ELF file offset
+`0x11EC`, which maps to title VA `0x00266DEC` under that segment. The literal
+`ONLINE MODE` is at ELF file offset `0x27B210`, which maps to title VA
+`0x004E0E10`. These raw ELF locations do not establish that the menu item
+selects the callback or index 2. The exact unresolved edge is the title menu
+selection state to the callback and selection index; see
+[Title launch path](title_launch.md). Runtime completion of the helper's
+startup and protocol waits is also not established by static data.
