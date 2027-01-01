@@ -118,6 +118,49 @@ from a description label. The actual label catalog remains linked independently.
   global2756E0 and shifts inventory entries through slot29. Ordered numeric8 then
   hit0D requests require two real queue operations; a single pending field is insufficient.
 
+## Ration use and lethal-hit path
+
+The mode `0x0D` confirmation branch in `sub_002C5580` first checks the player
+context through `sub_002C6988(2)`. For selected ID `3`, it calls
+`sub_002C64F8` only when context flag `0x04` is clear. That helper computes the
+health ceiling as `24 + 8 * game[0x2C]`. If current health at game offset
+`0x1C` already equals that ceiling, it does not consume a ration. Otherwise it
+sets health to the ceiling and decrements count at `0xB8`. When the count
+reaches zero, it sets selected ID at `0x30` to `-1`, clears the last ration
+entry at `0x38 + 4 * game[0xBC]`, sets count to zero, and clears global
+`0x2756E0`. It decrements card count at `0xC0` only when ration index
+`0xBC` is less than that count, then shifts equipment slots from the ration
+index through slot 28. A full-health ration request plays numeric sound `9`
+without consuming a ration; a successful restore requests numeric sound `8`.
+
+The lethal-hit branch in `sub_002CAE30` is separate. It reaches
+`sub_002C64F8` only when selected ID is `3`, incoming damage is below `100`,
+ration count is positive, and player-context flag `0x04` is clear. When that
+guard fails and global `0x275AA4` is zero, the handler sets context flag
+`0x20` and clamps health to zero. It then follows the ordinary hit state
+entry only when context flag `0x20` is clear. Within that path, context byte
+`+0x28` equal to zero sets state `0x13` and requests numeric sound `0x0D`;
+a nonzero byte sets state `3` without that request. The branch with flag
+`0x20` set clears pending damage without entering this ordinary hit state.
+
+Numeric requests share `sub_002D2990` and the current request word at
+`0x276628`. The helper replaces the request only when the current word is
+`0x2A` or the requested entry's priority byte is no greater than the current
+priority byte. The entries are read from the source `0x4DEB74` resource.
+The actual resource has priority byte `0` for request `8` at payload offset
+`0x159467`, and priority byte `2` for request `0x0D` at offset `0x15947B`.
+If request `8` is current when `0x0D` arrives, `0x0D` does not replace it.
+`sub_002D2608` binds the `0x4DED14` source object and initialises the current
+request to sentinel `0x2A`; `sub_002D2638` advances playback and returns to
+that sentinel when the queued request completes. In the normal frame branch,
+`sub_002C5580` handles the input state switch before its calls to
+`sub_002CE520`, then calls `sub_002D2638`. `sub_002CE520` walks the sorted
+actor list and dispatches type `0` through `sub_002C97F8`, which calls
+`sub_002CAE30` before `sub_002C9DA8`. Therefore a ration-use sound request
+from the input switch can be current before a same-frame type-0 damage request
+is submitted. If those requests are `8` and `0x0D`, respectively, the source
+priority bytes keep `8` current for that arbitration pass.
+
 ## Reset/default proof from original ELF
 
 `2C4420` returns menu/header274F00; `2C4430` returns working game state274F38.
