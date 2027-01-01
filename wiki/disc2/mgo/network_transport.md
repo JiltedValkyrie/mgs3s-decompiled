@@ -95,14 +95,29 @@ frame offset `+0x18` and applies the XOR loop at `0x00199680-0x001996B8`.
 The transfer loop at `0x00199708` calls `0x001BCDF0` at `0x00199740 / 0x9A740`
 and advances by each positive count.
 
-Slot 0 dispatches to `0x00190878` at `0x0018EC1C / 0x8FC1C`. In the expanded
-resident image, the six immediate loads of `0x2002`, `0x2003` and `0x2004`
-from register zero via `addiu`, `daddiu` or `ori` are dispatch and handler
-checks at file offsets `0x9189C`, `0x918F0`, `0x918F8`, `0x91A04`, `0x91A8C`
-and `0x91C0C`. For comparison, the outgoing builder `0x00199978` gets
-`0x2005`, `0x2006` and `0x2008` at file offsets `0x92158`, `0x922A8` and
-`0x92398`. The sender of the first three types and the local host or join
-role remain unresolved. The scan cannot rule out computed message types.
+Slot 0 dispatches to `0x00190878` at `0x0018EC1C / 0x8FC1C`. The instruction
+at `0x00190898` (`0x8C420000`) reads the type from record offset `+0`. All
+three handlers read the same field again (`0x8C440000`). The table gives
+VAs in the expanded resident image. Subtract `0xFF000` for file offsets.
+
+| Type | Dispatch branch | Handler call | Handler entry | Read at +0 | Handler branch |
+| --- | --- | --- | --- | --- | --- |
+| `0x2002` | `0x001908F4` | `0x00190914` | `0x001909D0` | `0x001909FC` | `0x00190A08` |
+| `0x2003` | `0x001908FC` | `0x00190904` | `0x00190A58` | `0x00190A84` | `0x00190A90` |
+| `0x2004` | `0x001908A0` | `0x001909A4` | `0x00190BE0` | `0x00190C04` | `0x00190C10` |
+
+Each branch in the table follows a literal load. The six loads occur at
+file offsets `0x9189C`, `0x918F0`, `0x918F8`, `0x91A04`,
+`0x91A8C` and `0x91C0C`. All six belong to the receive path.
+
+All 43 direct calls to builder `0x00199978` (`0x0C06665E`) load a literal
+type into `a1` (`addiu a1, zero, type`, upper halfword `0x2405`) just
+before the call or in its delay slot. None of the 36 distinct types is
+`0x2002`, `0x2003` or `0x2004`.
+The loads at file offsets `0x92158`, `0x922A8` and `0x92398` supply `0x2005`,
+`0x2006` and `0x2008`. The scan cannot exclude computed types on indirect
+paths. The sender of the three incoming types and the local host or join
+role remain unresolved.
 
 ### XOR key provenance
 
