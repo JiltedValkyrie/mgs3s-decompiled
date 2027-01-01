@@ -537,6 +537,30 @@ effects remain to be established. They form an additional boundary that
 must be checked before treating the earlier cleanup sweep as proof of
 member-table or current-id persistence.
 
+The resident writer `0x0011B4E8` accepts optional procedure numbers and
+stores them in the same twelve-word table. Each option is checked through
+`0x001252A8` and read through `0x001255D0` when present. The store addresses
+and option letters in `mgs3_n_main.elf` are:
+
+| Slot | Option | Store address | Table offset |
+| ---: | :---: | --- | ---: |
+| 0 | `l` | `0x0011B50C` | `0x00` |
+| 1 | `r` | `0x0011B530` | `0x04` |
+| 2 | `g` | `0x0011B554` | `0x08` |
+| 3 | `c` | `0x0011B578` | `0x0C` |
+| 4 | `i` | `0x0011B59C` | `0x10` |
+| 5 | `w` | `0x0011B5C0` | `0x14` |
+| 6 | `e` | `0x0011B5E4` | `0x18` |
+| 7 | `d` | `0x0011B608` | `0x1C` |
+| 8 | `a` | `0x0011B62C` | `0x20` |
+| 9 | `s` | `0x0011B650` | `0x24` |
+| 10 | `q` | `0x0011B674` | `0x28` |
+| 11 | `v` | `0x0011B698` | `0x2C` |
+
+This maps the writer's options to slots. It does not establish a registration
+call or slot values during the real `ntmenu2` to `n001a` transition. Effects
+of the procedures in slots 0, 1, and 3 therefore remain unverified.
+
 ## Player model word selection
 
 In `n001a`, helper `0x0040BC38` reads option `-m`. If absent it clears actor
