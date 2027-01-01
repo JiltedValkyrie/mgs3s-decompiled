@@ -1,0 +1,179 @@
+# Player-start member guard
+
+[Metal Gear Online index](../metal_gear_online.md)
+
+
+The extracted `n001a/180720.gcx` procedure table uses one-based procedure numbers.
+Procedure 101 contains a conditional call to procedure 62 with argument 1 and
+literal 102. Command `0x000D86` wraps that call with a condition containing
+native hash `0xC08865` and operator `0xA0`; the operator's semantics are not
+assigned here. No direct call to procedure 101 was found in the `n001a`
+procedures or main block, including calls with the variant bit masked off.
+The first condition in procedure 62 invokes command `0x082BC9` with name hash
+`0xC08865`, without an `-i` option. This precedes its mode and locator branches.
+
+The `n001a/f8c687.bin` native table maps hash `0xC08865` to virtual address
+`0x003F6300`; the extracted overlay load base is `0x002DC000`. Both extracted
+files belong to the `n001a` stage in Disc 2 `MGS/NET/STAGE_N.DAT`.
+The instructions establish the following behavior:
+
+| Native address | Verified operation |
+| --- | --- |
+| `0x003F630C` | Calls `0x001256B0` with option character `i` and default `-1`. |
+| `0x003F6318` | Uses the returned id unless it equals `-1`. |
+| `0x003F6320` | Calls current-member getter `0x00174898` when the option is absent. |
+| `0x003F6328` | Calls `0x003F6148` with the resulting id. |
+| `0x003F6338` | Loads the word at returned record offset `0x08`. |
+| `0x003F633C` | Tests bit 0 of that word. |
+
+The guard returns `-1` only when the lookup returns a non-null record whose word
+at offset `0x08` has bit 0 set. Otherwise it returns `0`. The helper at
+`0x003F6148` masks its argument with `0xFF` and tail-jumps to `0x001748F8`.
+The meaning of the tested flag is not established by these instructions.
+
+### Overlay address provenance
+
+The extracted `f8c687.bin` is `0x28F000` bytes, with MD5
+`53dcd79b09788c3f1acb35e94dbeee30` and SHA-256
+`8aeeccc84dad75cc32cd2fb9f2592026ec583ad2445ed5f600aa6bf9c59572f0`.
+Its header begins with `0x002DC000`; its native table at file offset `0x338`
+contains `(0x00C08865, 0x003F6300)`. Subtracting the blob load base places the
+guard at blob offset `0x11A300`, beginning with instruction words
+`0x27BDFFF0`, `0x24040069`, `0xFFBF0000`, and `0x0C0495AC`.
+
+The payload in
+[`orig/disc2/net_stages/n001a.elf`](../../../orig/disc2/net_stages/n001a.elf)
+is byte-for-byte identical to this blob: its `PT_LOAD` begins at file offset
+`0x1000` and contains `0x28F000` bytes. However, that ELF wrapper assigns the
+segment virtual base `0x00266C00`, which differs from the blob header and
+internal native pointers by `0x75400`. Consequently, the same guard bytes
+appear at ELF file offset `0x11B300` and wrapper virtual address `0x00380F00`.
+Looking up wrapper virtual address `0x003F6300` selects different bytes and
+does not inspect this guard. Overlay addresses on this page use the blob's
+`0x002DC000` mapping, not the wrapper's mapping. The whole wrapper's MD5 is
+`90237f2dc7104d6e55e7d4c0f615b4c2`.
+
+## Resident member lookup
+
+The resident instructions are in
+[`orig/disc2/net/mgs3_n_main.elf`](../../../orig/disc2/net/mgs3_n_main.elf), mapped
+through its ELF load segments. The getter at `0x00174898` returns the unsigned
+byte at `0x0028CF28`; its load is in the return delay slot at `0x001748A0`.
+
+The lookup at `0x001748F8` masks the input id to eight bits and scans 16 records
+starting at `0x0028CF34`, with stride `0x5C`. The complete scanned range is
+`[0x0028CF34, 0x0028D4F4)`. For a record whose byte at offset `0x00` equals the
+input id, it returns the record if either:
+
+- The unsigned 16-bit field at offset `0x02` is nonzero.
+- The id equals the current-member byte at `0x0028CF28` and is not `0xFF`.
+
+Otherwise it continues scanning and returns null if no record qualifies.
+The field at offset `0x02` is explicitly a halfword: instruction `0x95CF0002`
+at `0x0017491C` is `lhu t7, 2(t6)`. The loop limit is 16 at `0x00174940`, and
+the stride addition is in the branch delay slot at `0x00174948`.
+
+The corresponding
+[resident decompilation](../../../decompiled/disc2/mgs3_n_main/sub_001748F8_001748f8.c)
+is useful for control flow, but its byte-sized expression for offset `0x02`
+does not match the raw instruction width. The
+[stage helper decompilation](../../../decompiled/disc2_net_stages/n001a/sub_003F6148_003f6148.c)
+has an inconsistent internal function name and `halt_baddata`; the helper
+behavior above comes from the overlay instructions instead.
+
+The semantic names of record fields `0x02` and `0x08` remain open. These guard
+and lookup facts alone do not establish the complete player-spawn or
+model-selection path.
+
+## Procedure 101 registration and native invocation
+
+Although no direct script call to procedure 101 is present, the `n001a` main
+block passes literals `(101, 102, 86)` to procedure 40. Procedure 40 passes
+`(argument 1, 42, argument 2, argument 3)` to procedure 41. Its six explicit
+mode cases create actor hash `0xC8E303` with these callback options:
+
+| Option | Procedure number |
+| --- | --- |
+| `-s` | 30 |
+| `-i` | 44 |
+| `-e` | 42 |
+| `-n` | 51 |
+| `-m` | 101 |
+| `-j` | 86 |
+
+The overlay table entry at file offset `0x350` maps `0xC8E303` to constructor
+`0x003F27D8`. Its debug name at `0x0055EA20` is `NewOnlineGameSupervisor`.
+Initializer `0x003F28D8` reads `-s`, `-m`, and `-j`, then calls constructor
+`0x003F6600` at `0x003F2BEC` with those three values as arguments. That
+constructor's debug name at `0x0055EAC0` is `NewSuperPlayer`. Its initializer
+`0x003F6720` stores the three procedure numbers at actor offsets `0x40`,
+`0x44`, and `0x48`, respectively. Thus this script path stores 101 at `0x44`.
+
+Function `0x003F74C8` checks that the procedure number at actor offset `0x44`
+is nonnegative. It constructs a two-argument procedure call:
+
+- Argument 1 is the unsigned byte at offset zero of its second pointer argument.
+- Argument 2 is the word at actor offset `0x74`. If that word equals `0xFF`,
+  the argument is replaced by the unsigned byte at offset `0x01` of the pointer
+  returned by `0x003F7DF0(0)`.
+
+At `0x003F7518` it loads the procedure number from actor offset `0x44`; at
+`0x003F751C` it calls resident procedure executor `0x00125968` with the
+two-argument block. Direct native calls to `0x003F74C8` occur at `0x003F72C8`
+and `0x003F73DC`. These facts establish callback registration and invocation;
+the initialization and transition conditions for those paths remain open.
+
+## Callback state gates
+
+Resident helper `0x00174850` returns `u32(0x0028D50C) & 1`. This is established
+by its load at `0x00174854` and the mask in its return delay slot at
+`0x0017485C`; no gameplay name is assigned to this bit here.
+
+The `NewSuperPlayer` update at `0x003F68B8` dispatches actor field `0x58` through
+the eight-entry jump table at `0x0055EAEC`. State 4 reaches `0x003F6EE0`, which
+calls `0x003F7240` only when `0x00174850` returns nonzero. Function `0x003F7240`
+gets the current member id through `0x00174898` and looks it up through
+`0x003F6148`. It writes the returned record at `0x003F7274` without a preceding
+null check. This path therefore requires the current member record to exist.
+It writes the low byte of actor field `0x74` to member offset `0x12` at
+`0x003F72AC`, then reaches the callback invocation at `0x003F72C8`.
+
+The update also calls `0x003F7310` at `0x003F68F8` after the state dispatch.
+This function similarly requires `0x00174850` to return nonzero, scans member
+ids 0 through 15, skips missing records, and checks their unsigned halfword at
+offset `0x02` against `0x0213` and `0x0214`. The `0x0214` branch clears
+`0x01000000` in the word at member offset `0x08` before reaching the callback
+invocation at `0x003F73DC`. The `0x0213` branch has separate flag tests and does
+not establish the same callback invocation.
+
+These two observed invocation paths both depend on bit 0 at `0x0028D50C`.
+The origin of that bit, initial member population, and the full member-state
+transition sequence remain open.
+
+## Transition into callback state 4
+
+State 3 dispatches to `0x003F6DC0`. When actor field `0x5C` equals 1, the
+handler requires bit `0x400` in actor field `0x64` before progressing. It
+resolves actor field `0x74`, copies its low byte to `0x00239530`, and tail-calls
+`0x003F65E0(actor, 4)` at `0x003F6E3C`. Helper `0x003F65E0` writes the new state
+to actor offset `0x58` and clears offsets `0x5C` and `0x60`. An alternate path
+for field `0x5C == 0` checks other source fields; its complete transition
+conditions remain to be cataloged.
+
+Function `0x003F7C40` is a producer of the `0x400` bit: it ORs that bit into
+actor field `0x64` and stores its third argument in field `0x74` when the
+signed argument is less than 9; otherwise it stores `0xFF`. The signed
+comparison does not itself exclude negative arguments. The initializer stores
+table address `0x002F2720` at actor offset `0x2C`. The table contains these
+three-word records, followed by zeros:
+
+| Table address | Identifier | Function pointer | Third word |
+| --- | --- | --- | --- |
+| `0x002F2720` | `0x0075000E` | `0x003F7BE8` | 0 |
+| `0x002F272C` | `0x00750008` | `0x003F7C00` | 0 |
+| `0x002F2738` | `0x00750010` | `0x003F7C40` | 0 |
+| `0x002F2744` | `0x0075000A` | `0x003F7C70` | 0 |
+
+The sender and forwarding path for identifier `0x00750010` are described
+below. These field writes and table values do not by themselves establish a
+menu action or permit a gameplay name for the tested bit.
