@@ -359,8 +359,10 @@ so `0x001269AC` calls `0x00125B98`. The following offsets are relative to the
 The `init_n` main block contains an `if` at GCX `+0x473` with command
 `0x000D86`. The table at resident VA `0x0023A4C8` maps it to `0x00126D28`.
 The condition at `+0x479` is `37 19 10 00 14 C1 AC A0`. The operand decoder
-at `0x001262E8` selects base `0x00288D18` plus `0x14` and reads a byte via
-`0x00126268`. Token `C1` gives zero at `0x00124F04`. Operator `AC` selects
+at `0x001262E8` selects base `0x00288D18` plus `0x14`. The type-9 entry at
+`0x0026CC74` selects `0x0012621C`. Four byte loads assemble the full 32-bit
+word at `0x00288D2C` and `0x00126250` stores it in the expression result.
+Token `C1` gives zero at `0x00124F04`. Operator `AC` selects
 `0x00126AD4` via the table at `0x0026CCA0` and tests for inequality.
 Helper `0x00126C98` selects the nested block when the condition is true.
 That block contains `65 98 E3 8B 00` at `+0x482`. Command `0x8BE398` maps
@@ -372,8 +374,35 @@ The string at `+0x4AE` is `ntmenu2` and option `-r` at `+0x4B6` supplies
 `r_menu_n`. The decoded request is `ntmenu2 -r r_menu_n`. The next bytecode
 boundary at `+0x4C4` is the main block terminator.
 
-The value of `0x00288D2C` at the branch and the scheduled activation of both
-overlays remain unverified. A live trace would need to show the `init_n` actor
+### Source of the branch value
+
+The resident startup loop at `0x00100138` clears the range
+`[0x00278380, 0x002D7F90)`. Stage cleanup at `0x001035A8` calls `0x00126A28`,
+which jumps to `0x001261C8` to clear `0x400` bytes from `0x00288D18`. The main
+script assigns the tested word after startup.
+
+The expression at GCX `+0x33C` stores actor `0x92EB54`'s result at
+`0x00288D28` (operand `19 10 00 10`). The expression at `+0x367` uses operand
+`19 10 00 14` at `+0x369`. Its nested command at `+0x36E` selects actor
+`0x6F7D4D`. The pair at `init_n.elf` file offset `0x1030` maps this hash to
+`0x002FD8E8` (file offset `0x228E8`). The actor handler saves the result at
+`0x002D0EF4` at `0x0011B8E8`. The nested expression reads it at `0x00126C7C`.
+Assignment `B6` at `+0x379` calls `0x001264C0` at `0x00126BF4`. The type-9
+write through `0x001263E8` uses table entry `0x0026CC9C` and stores the result
+at `0x00288D2C` via `0x00126420`.
+
+Actor call `0x002FD900` passes a stack output pointer to `0x0051E900`. The
+helper clears the output at `0x0051E944` and passes it in `a3` to resident
+`0x001FD710` at `0x0051E9A8`. The call at `0x001FD718` enters `0x001FD120`,
+which requests RPC 6 at `0x001FD2DC` through `0x001F8BF0`. On a successful RPC,
+`0x001FD2E8` reads reply word `+4` and `0x001FD2FC` writes it to the output.
+The return register receives reply word `+0` at `0x001FD2F8`. The overlay masks
+the output with `0xFFFFFFFC` at `0x0051E9C0` and stores it at `0x0051E9CC`.
+The actor returns zero for a negative helper status and the masked output
+otherwise (`0x002FD908` to `0x002FD918`).
+
+The meaning of the RPC status, the branch value and the scheduled activation
+of both overlays remain unverified. A live trace would need to show the `init_n` actor
 call, fallthrough at `+0x473`, the state checks in `0x0011B720`, a later call
 through `0x001049D0` to `0x00106F40` and dispatch into the `ntmenu2` payload.
 Lobby entry remains open.
