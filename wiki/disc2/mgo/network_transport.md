@@ -7,8 +7,9 @@ does not assign host, list, or join meaning to packet types or fields.
 
 Source: `src/disc2/mgs3_n_main/auto/stage_00180000.c`, functions
 `0x00189A80`, `0x00189C78`, `0x0018E528`, `0x0018E7B0`, `0x00190170`,
-`0x001901E0`, `0x00190290`, `0x00190378`, `0x001907C8`, `0x00194498`,
-`0x00199210`, `0x00199548`, `0x00199708`, `0x001A24D0`, `0x001A2E18`,
+`0x001901E0`, `0x00190290`, `0x00190378`, `0x001907C8`, `0x00190878`,
+`0x00194498`, `0x00199210`, `0x00199548`, `0x00199708`, `0x00199E38`,
+`0x001A24D0`, `0x001A2E18`,
 `0x001A2F08`, `0x001A2FD8`,
 `0x001A3160`, `0x001A3DD8`, `0x001A4810`, `0x001A4D08`, `0x001A5580`,
 `0x001A7C60`, `0x001BA4C0`, `0x001BC7B0`, `0x001BCC80`, `0x001BCDF0`,
@@ -17,8 +18,8 @@ Source: `src/disc2/mgs3_n_main/auto/stage_00180000.c`, functions
 `0x00177898`;
 `src/disc2_net_stages/ntmenu2/auto/stage_00580000.c`, functions
 `0x0058A0A8`, `0x0058A6C8`, and `0x0058A818`;
-`src/disc2/mgs3_n_main/r5900/shimmed_00180000.c`, functions `0x0018E9E8` and
-`0x0018F288`;
+`src/disc2/mgs3_n_main/r5900/shimmed_00180000.c`, functions `0x0018E9E8`,
+`0x0018F288`, and `0x00190A58`;
 `src/disc2/mgs3_n_main/auto/stage_001c0000.c`, functions `0x001CF898`,
 `0x001CF8D0`, `0x001D1540`, `0x001D1B40`, `0x001D1CF0`, `0x001D23F8`,
 `0x001D4228`, `0x001D7108`, `0x001D77C8`, `0x001D8718`, `0x001E08A8`,
@@ -420,6 +421,17 @@ message type `0x2003` to `0x00190A58`. That parser in
 to `handle + 0x1378 + index * 0x30` and increments the count at
 `handle + 0x1374`. Its record reads include 15 bytes at offset `+0x19` and a
 16-bit value at `+0x2A`.
+
+The first two `0x00199E38` reads in this parser load 4-byte values into
+scratch offsets `+0x00` and `+0x04`; the parser then copies the full 0x30-byte
+row into the session's record array. The dispatcher's raw JAL at file offset
+`0x91904` targets parser `0x00190A58`. Raw `mgs3_n_main.elf` calls at file
+offsets `0x91AC8` and `0x91ADC` target `0x00199E38` for those reads. The stored
+row `+0x04` value therefore comes from the inbound `0x2003` payload. The
+selector and setup path below later use this field as a session-slot index,
+but no observed record value establishes slot 2. The recovered source shows
+the `0x2003` dispatch and parser, but no local outgoing builder for that
+message. The sender and the record's role remain unknown.
 
 Adjacent handlers in `src/disc2/mgs3_n_main/auto/stage_00180000.c` gate batch
 state: `0x001909D0` requires the active flag at `handle + 0x1370` to be clear,
