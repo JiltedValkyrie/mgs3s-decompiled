@@ -120,10 +120,14 @@ the title input condition that would connect `ONLINE MODE` to procedure 57.
 
 ## Raw launch helper and guards
 
-The raw shared main ELF has a `LoadExecPS2` call at `0x001040F8`; the target is
-the named resident function at `0x00199F48`. The title caller can reach this
-instruction in the raw control-flow graph when it passes a non-null path and
-the startup and protocol waits complete.
+In `orig/main_00100000.elf`, the `PT_LOAD` segment maps file offset `0x1000`
+to VA `0x00100000`. At VA `0x001040F8` / file offset `0x50F8`, the bytes
+`D2 67 06 0C` encode `JAL 0x00199F48`. The `LoadExecPS2` prologue starts at
+file offset `0x9AF48` with `D0 FF BD 27`. File offset `0x99F48` maps to VA
+`0x00198F48`.
+
+The raw control-flow graph reaches this call when the title caller passes a
+non-null path and the startup and protocol waits complete.
 
 For index 2, `fcn_00103C80` copies the path into `0x01FE0000`. Its raw path
 checks have these results:
