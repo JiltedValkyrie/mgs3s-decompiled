@@ -494,21 +494,64 @@ loads the object's callback into it, calls through it, and restores it.
 
 The only aligned raw JAL to `0x00360F80` found in `ntmenu2.elf` is at
 `PT_LOAD` VA `0x002E40D0`, file offset `0x7E4D0` (header-declared overlay
-alias `0x003594D0`). Its delay-slot instruction at VA `0x002E40CC`, file
-offset `0x7E4CC`, sets `a0 = 1`. The lifted source places this call in
-`sub_002E3C78` (`vu0_lifted_002c0000.c`, range `0x002E3C78` through
-`0x002E4318`). The caller's live entry and its connection to lobby selection
-are not established. The native character-table entry at file offsets
-`0x10A8`/`0x10AC` maps hash `0x00CCBEFE` to `0x0034B138`; that target maps to
-file offset `0x70138` and registers a separate callback `0x0034A598`. The
-separate raw routine `0x00359A78` (file offset `0x7EA78`) materialises and
-registers callback `0x003597F8` (file offset `0x7E7F8`, ELF `PT_LOAD` VA
-`0x002E43F8`). Neither path has a proven route to `0x00360F80`.
+alias `0x003594D0`). The delay slot at file offset `0x7E4D4` is a NOP.
+The `a0 = 1` at file offset `0x7E4CC` belongs to the preceding call to
+`0x00115368` at file offset `0x7E4C8`. The lifted source places the
+factory call in `sub_002E3C78` (`vu0_lifted_002c0000.c`, range `0x002E3C78`
+through `0x002E4318`). The raw state entry is `0x00359388` (file `0x7E388`).
 
-The static registration proves that the dispatcher is installed as an update
-callback when this factory executes. It does not prove that this factory or
-the containing caller runs during a live MGO selection, or that a live
-network response advances this object through the states below.
+### Static reachability from the script to the lobby menu
+
+The `ntmenu2` main block in `180720.gcx` calls procedure 11 at `0x12EF8`.
+The conditional at `0x12F10` has five cases, 0 through 4. Their
+`cmd_6592A7` hash operands at `0x12F2A`, `0x12F95`, `0x12FFA`, `0x13065`
+and `0x130F9` all encode `0xCCBEFE` with `-p = 13`. These are GCX offsets.
+See [stage selection](stage_selection.md) for the archive range and digest.
+
+In `orig/disc2/net/mgs3_n_main.elf`, the pair at file offset `0x13B350`
+maps `0x6592A7` to `0x0011B800`. It looks up the hash at `0x0011B81C`
+through `0x00104C70` and calls the resolved pointer at `0x0011B844`.
+With the `ntmenu2.elf` table active, the pair at file offset `0x10A8`
+selects `0x0034B138` (file `0x70138`). Overlay VAs below use the stage header
+mapping. The constructor registers `0x0034A598` as its own update callback
+and calls `0x0034A7F8` at `0x0034B1C8`. After the earlier
+resource checks, its direct call to `0x00359A78(0)` at `0x0034AFE4`
+(file `0x6FFE4`) requires all three resident tests to pass.
+
+| Overlay call VA | Resident test | Required result |
+| --- | --- | --- |
+| `0x0034AED4` | `0x0016F0B0` | Signed word at `0x0023BDA8` at least 5, excluding 7 |
+| `0x0034AEE4` | `0x0016F0D8` | `0x0018D9C0` with index 2 returns zero and writes 3 |
+| `0x0034AF84` | `0x001778A8` | Word at `*(0x0028DEC0) + 0x1070` equals zero |
+
+A second call at `0x00357F48` (file `0x7CF48`) comes from
+`NewOLMConnectServer` state 42 via `0x0061114C[42]` -> `0x003585F0` ->
+`0x00357F30`. The factory `0x00359A78` (file `0x7EA78`) references
+`NewOLMLobbyMenu` (file `0x336368`), requests `0x50A0` bytes at `0x00359AD0` and registers
+`0x003597F8` (file `0x7E7F8`, ELF `PT_LOAD` VA `0x002E43F8`) at `0x00359AFC`
+through the scheduler described above.
+Initialiser `0x003598E8` clears the state halfword at `+0x5074` in the
+delay slot at `0x00359A04`.
+
+Each dispatch requires `0x00373560(1) == 0` and state below 7. Table
+`0x0061134C` (file `0x33634C`) sends state 0 through `0x00359840` to
+`0x00359078`. Root `+0x64` bit `0x10` set takes the separate state-4
+path through `0x0035F728`. With that bit clear, state 1 submits `0x4100`
+via `0x00197098`. A zero return enters state 2. Before the unsigned
+accumulator at `+0x5070` reaches `0x1771`, a nonzero `0x00197138`
+advances to state 3 at `0x00359228`. Both helpers use operation `0x10`.
+
+State 3 reaches `0x00359388` via `0x0035987C`. A positive return from
+`0x00375B60(actor + 0x5078)` at `0x00359424` dispatches the selected
+halfword at `+0x507C`. Index 2 in table `0x00611334` (file `0x336334`)
+selects `0x003594C8`. The call at `0x003594D0` creates `NewOLMCreateGame`
+on successful allocation. Its handle is stored at `+0x48` at `0x003594DC`
+and passed to `0x00122A28` at `0x003594A8`.
+
+This static path still requires live overlay activation, a matching GCX
+case, successful actor initialisation, scheduled updates and the selected
+input. A runtime trace can check `0x0011B844` for target `0x0034B138`,
+then record the actor at `0x003597F8` and its menu index at `0x00359458`.
 
 ### Conditional `ntmenu2` state chain
 
