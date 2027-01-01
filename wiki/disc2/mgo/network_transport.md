@@ -52,6 +52,35 @@ stored digest, and the payload with the repeating key table referenced at
 the digest check. This description records the source operations; it does
 not assign a security property to them.
 
+### XOR key provenance
+
+In `src/disc2/mgs3_n_main/auto/stage_00180000.c`, the receiver's byte reads
+form `gp - 0x7FD8` at `0x00199324` and `0x00199484`; the sender forms it at
+`0x0019967C`. The raw words in expanded
+`orig/disc2/net/mgs3_n_main.elf` are:
+
+| VA | File offset | Instruction word |
+| ---: | ---: | ---: |
+| `0x00199324` | `0x9A324` | `0x27898028` |
+| `0x00199484` | `0x9A484` | `0x27898028` |
+| `0x0019967C` | `0x9A67C` | `0x27888028` |
+
+The ELF's sole `PT_LOAD` maps file offset `0x1000` to VA `0x00100000` for
+`0x178320` bytes; that load segment is `.text`. The ELF also has symbol and
+string tables, but no `.reginfo` or loaded data section.
+
+The separate outer `orig/disc2/net/MGS3_N.ELF` has one `PT_LOAD`, from file
+offset `0x1000` to VA `0x00800000`, with `p_filesz` and `p_memsz` both
+`0x897E8`. Its `.reginfo` at file offset `0x8A7E8` stores GP `0x008917F0`
+at `+0x14`. Applying that outer GP to the inner reference would place the
+table at `0x00889818`, which is `0x30` bytes beyond the outer load segment.
+The ELF does not establish that this is the runtime GP for the inner image
+or supply the table bytes there.
+
+The checked source does not identify the inner runtime GP, the four key bytes,
+or their writer. Other stores through an alias have not been ruled out. No
+source-derived wire vector can yet be validated.
+
 ## Disc 2 network stack bootstrap
 
 The raw `orig/disc2/net/mgs3_n_main.elf` startup code calls `0x001007B0` at

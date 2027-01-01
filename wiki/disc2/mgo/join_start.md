@@ -3,10 +3,11 @@
 [Metal Gear Online index](../metal_gear_online.md)
 
 This page follows the resident endpoint-record path and the separate
-`ntmenu2` stage-selection path. The source proves remote IPv4 endpoint setup
-and a conditional stage request. It does not prove how the endpoint record
-is selected at runtime, what role it serves, or that the stage request starts
-a playable match.
+`ntmenu2` stage-selection path. The source shows a conditional remote IPv4
+endpoint setup path and a conditional stage request. The initialised registry
+contains a static `(node key 2, record key 1)` match to callback `0x001E2790`.
+Runtime reachability and endpoint role remain unproven, as does whether the
+stage request starts a playable match.
 
 ## Slot-0 endpoint records
 
@@ -43,10 +44,15 @@ ordinal match. The function at `0x00190290` passes that record index to
 `0x0018F288` in `shimmed_00180000.c` passes the selected record's field at
 `handle + 0x1391 + index * 0x30` and its 16-bit field at
 `handle + 0x13A2 + index * 0x30` to `0x0018E7B0`. The latter queues worker
-`0x00190170`, which calls `0x0018E528`. That setup opens provider type 2,
+`0x00190170`, which calls `0x0018E528`. That code requests provider type 2,
 mode 1 and builds a family-2 IPv4 address from the supplied host and port.
-The traced operation path reaches `0x001D77C8`. This proves a remote endpoint
-setup path. It does not prove a listen or accept path.
+If provider construction succeeds, it passes the address to op 4 and stores
+the pre-created handle in the output slot after op 4 returns success. The
+initialized registry statically matches this constructor's `(2, 1, 0)` keys
+to record callback `0x001E2790`, whose op-4 case calls `0x001D77C8` (details
+below). This does not prove the conditional `0x2003` setup path runs at
+retail runtime or that its operation succeeds. It does not prove a listen or
+accept path.
 
 After `0x0018F288` returns zero, `0x00190290` calls `0x0018ECF8`. The visible
 generated C for that helper calls `0x0018EE50(handle, 0, 0)` and writes
@@ -57,33 +63,112 @@ operations do not name the selected endpoint's role.
 
 ## Provider operation boundary
 
-`0x0018E528` opens provider type 2 and calls `0x001BCC80` with the family-2
-address object and length `0x10`. `0x001BCC80` reaches `0x001D1B40`, which
-dispatches provider operation 4 through the callback slot at
-`*(endpoint + 0x0C) + 0x1C`. The operation number is visible; its callback
-meaning is not. The endpoint constructor at `0x001D1540` calls the selected
-descriptor's `+0x1C` initializer callback, but the selected descriptor is
-dynamic and is not tied here to a particular provider record.
+The `0x2003` endpoint path reaches `0x0018E528`, which calls
+`fcn_001BC7B0(2, 1, 0)` before `0x001BCC80` receives the family-2 address and
+length `0x10` (`stage_00180000.c`, function `0x0018E528`). The literal first
+argument is key 2. `fcn_001BC7B0` calls the endpoint constructor
+`0x001D1540` with that key and a zero fourth argument. The constructor's
+zero-fourth-argument branch calls `0x001CF8D0`; when the fourth argument is
+non-zero it calls `0x001CF940` instead (`stage_001c0000.c`, function
+`0x001D1540`; VA `0x001D1540` is at ELF file offset `0xD2540`).
+`0x001BCC80` reaches `0x001D1B40`, which dispatches operation 4 through the
+selected endpoint's callback slot at
+`*(endpoint + 0x0C) + 0x1C`.
 
-Raw static data in `orig/disc2/net/mgs3_n_main.elf` at VA `0x002406E0`
-(file offset `0x1416E0`) contains a descriptor whose `+0x1C` pointer field at
-VA `0x002406FC` (file offset `0x1416FC`) stores `0x001B2038`. This is a
-candidate registration only: no source edge ties that record to the constructor
-call from `0x0018E528`. The recovered source has no body for `0x001B2038`;
-`stage_00180000.c` goes from function `0x001B1EF0` to
-`0x001B2290`. The provider callback and any bind, listen, or accept behaviour
-therefore remain unproven.
+`fcn_001BC7B0(2, 1, 0)` supplies node key `2`, record key `1`, and zero as the
+fourth argument to `0x001D1540`. `0x001CF8D0` first calls `0x001CF898`, which
+walks registry nodes comparing their first dword with node key `2`; only after
+finding a node does `0x001CF8D0` scan its record range comparing record dword
+0 with record key `1` (`stage_001c0000.c`, functions `0x001CF8D0` and
+`0x001CF898`; raw JAL at VA `0x001CF8DC`, file offset `0xD08DC`).
+`0x001CF6F0` builds the linked registry before walking node and record
+initialiser fields. The raw stores set the registry head at VA `0x002412A0`
+to `0x00240718` (instruction VA `0x001CF754`, file offset `0xD0754`, word
+`0xACE212A0`), link node `0x00240718` to `0x002407C0` (instruction VA
+`0x001CF750`, file offset `0xD0750`, word `0xAC45001C`), and link node
+`0x002407C0` to `0x002414F8` (instruction VA `0x001CF74C`, file offset
+`0xD074C`, word `0xACA6001C`). The resulting node keys are `0x11`, `0x1C`,
+and `2`, respectively. Their raw VAs and file offsets are `0x00240718` /
+`0x141718`, `0x002407C0` / `0x1417C0`, and `0x002414F8` / `0x1424F8`.
+
+The first node's record range is `[0x002406E0, 0x00240714)` (range words at
+`0x0024072C` / `0x14172C` and `0x00240730` / `0x141730`); its next link is
+written at `0x00240734` / `0x141734`. The second node's range is
+`[0x00240788, 0x002407BC)` (range words at `0x002407D4` / `0x1417D4` and
+`0x002407D8` / `0x1417D8`); its next link is written at `0x002407DC` /
+`0x1417DC`. The node-key-2 range is `[0x00241388, 0x002414F4)` (range words
+at `0x0024150C` / `0x14250C` and `0x00241510` / `0x142510`). `0x001CF6F0`
+calls nonzero node `+0x08` callbacks and record `+0x20` callbacks while it
+walks these ranges (`stage_001c0000.c`, function `0x001CF6F0`).
+
+The node-key-2 range contains record key `1` at VA `0x00241424` (file offset
+`0x142424`). Its `+0x1C` callback field is `0x001E2790` at VA `0x00241440`
+(file offset `0x142440`); its `+0x20` initialiser field is `0x001E0730` at
+VA `0x00241444` (file offset `0x142444`). Thus the initialised static list
+contains a `(node key 2, record key 1)` match for `0x001CF8D0`. This is the
+record selected by that lookup when the initialised list is used; it does
+not establish runtime reachability.
+
+For the selected record, `0x001D1540` stores the record pointer at endpoint
+`+0x0C`; its `+0x1C` callback field is `0x001E2790`. The constructor calls
+that callback with operation 0; its guarded operation-0 case calls
+`0x001E2EE0` at VA `0x001E28B8` (file offset `0xE38B8`). Its guarded
+operation-4 path calls `0x001D77C8` at VA `0x001E2970` (file offset
+`0xE3970`), then `0x001E08A8` at VA `0x001E2984` (file offset `0xE3984`)
+for stream setup. On its passing operation-9 path, it calls
+`0x001D4228(arg1 + 0x80, arg3)` at VA `0x001E2ADC` (file offset `0xE3ADC`)
+and then `0x001DF728` at VA `0x001E2AE8` (file offset `0xE3AE8`). Its
+operation-13 branch reads queued data and writes the result to the supplied
+record when its checks pass (`stage_001c0000.c`, callback `0x001E2790` at
+VA/file offset `0x001E2790` / `0xE3790`; targets `0x001E2EE0` / `0xE3EE0`,
+`0x001D77C8` / `0xD87C8`, `0x001E08A8` / `0xE18A8`, `0x001D4228` / `0xD5228`,
+and `0x001DF728` / `0xE0728`). This records the dispatch structure only. Its
+semantic role, including any host or listen role, remains unresolved.
+
+The same node range has a separate record key `2` at VA `0x002413F0` (file
+offset `0x1423F0`), with `0x001E3CD8` at `+0x1C` (VA `0x0024140C`, file
+offset `0x14240C`) and `0x001E3248` at `+0x20` (VA `0x00241410`, file offset
+`0x142410`). It is not the record-key-1 match. `0x001E3CD8` is the operation
+dispatcher described below; its entry is at ELF file offset `0xE4CD8`.
+
+The first record in the node-key-2 range has `0x001B7EB8` at `+0x20` (record
+VA `0x00241388`, callback field VA `0x002413A8`, file offset `0x1423A8`).
+That initialiser calls `0x001CF940(2, 0xFF, 3)` at raw VA `0x001B7FF8`
+(file offset `0xB8FF8`). `0x001CF940` looks up a node by key, then compares
+record `+0x08` with `0xFF` and the first record dword with `3`; it returns
+the matching record at VA `0x00241458` (file offset `0x142458`); its `+0x08`
+word is `0x000300FF` at VA `0x00241460` (file offset `0x142460`). This
+function only reads the registry
+and returns a record pointer. Its other direct caller is `0x001D1540` at
+`0x001D1580` (file offset `0xD2580`), on the nonzero fourth-argument path.
+For the `0x0018E528` call above, that fourth argument is zero, so the
+constructor uses `0x001CF8D0` instead (`stage_00180000.c` function
+`0x001B7EB8` in `r5900/shimmed_00180000.c`; `stage_001c0000.c` functions
+`0x001CF940` and `0x001D1540`).
+
+Raw code at VA `0x001D5E38` (file offset `0xD5E38`) loads `0x00240000`,
+returns, and clears `0x00241318` in the return delay slot. Its three words
+are `0x3C020024`, `0x03E00008`, and `0xAC401318` at file offsets `0xD5E38`,
+`0xD5E3C`, and `0xD5E40`. This code does not write the registry head or node
+links.
+
+The separate key-3 record at VA `0x002406E0` (file offset `0x1416E0`) has
+`0x001B2038` at `+0x1C` (VA `0x002406FC`, file offset `0x1416FC`). The
+selected record's `+0x1C` field is `0x001E2790`, not this pointer or the
+separate record-key-2 pointer `0x001E3CD8`.
 
 The search covered recovered MGO inner-ELF sources under
 `src/disc2/mgs3_n_main` (`auto` and `r5900`) for `bind`, `listen`, and `accept`,
 and the endpoint creation and operation wrappers in
-`stage_00180000.c` and `stage_001c0000.c`. No named bind/listen/accept callback
-was found. Provider callback bodies reached only by indirect dispatch remain
-the unresolved scope.
+`stage_00180000.c` and `stage_001c0000.c`. No named bind/listen/accept routine
+was found. The static callback targets are recorded above; their semantic
+roles and any host/listen path remain unresolved.
 
 ## Transmit route interface selector
 
-Operation 9 in `0x001E3CD8` calls `0x001E3A90`. The raw JAL is at
+The following operation trace is for the separate node-key-2, record-key-2
+callback candidate `0x001E3CD8`, not the record-key-1 callback selected by
+`(2, 1, 0)`. Operation 9 in `0x001E3CD8` calls `0x001E3A90`. The raw JAL is at
 `0x001E3F20` (word `0x0C078EA4`, ELF file offset `0xE4F20`); its delay slot
 at `0x001E3F24` is `0x0200282D` (`move a1,s0`). Thus the hidden context read
 by `0x001E3A90` is the inner object loaded from `*(entry + 8)` into `s0`.
@@ -104,15 +189,61 @@ Operation 4 in `0x001E3CD8` has a separate path. It calls
 the saved `arg4`). In
 `0x001D77C8`, the first argument to `0x001D8718` is the endpoint-address
 object at `*(arg4 + 8)`; its second argument is the receiver object's
-`+0x20` (`stage_001c0000.c` at `0x001D77C8` and `0x001D8718`). The receiver
-context and endpoint-address object are separate inputs.
+`+0x20` (`stage_001c0000.c` at `0x001D77C8` and `0x001D8718`). This is the
+key-2 callback candidate's op-4 path; runtime selection of that callback is
+not proven. The receiver context and endpoint-address object are separate
+inputs.
+
+`0x001D77C8` checks that the address length is `0x10` and the family byte is
+2 before the call. The separate record-key-2 callback candidate `0x001E3CD8`
+also has an operation-4 path to `0x001D77C8`; the selected record-key-1
+callback `0x001E2790` reaches the same function on its guarded operation-4
+path. `0x001D8718` compares the address with existing records; when it needs
+a route, it calls `0x001A3160` and returns an internal route object. The
+source bodies at VA `0x001D77C8` (ELF file offset `0xD87C8`) and `0x001D8718`
+(file offset `0xD9718`) show address and route association. They contain no
+bind, listen, accept, or explicit socket-connect call.
 
 The `0x2003` record's host and port fields are passed to `0x0018E7B0`, which
-queues `0x00190170` / `0x0018E528` to resolve an endpoint into
-`handle + 0x1050 + index * 0x10`. No source or raw call edge found here
-connects that resolved entry to either operation 9's receiver `+0x20`
-or operation 4's endpoint-address object at `arg4 + 8`. The seven direct
-`0x001BA4C0` call sites are
+queues `0x00190170` / `0x0018E528` (`stage_00180000.c`, VAs `0x0018E7B0`,
+`0x00190170`, and `0x0018E528`; file offsets `0x8F7B0`, `0x91170`, and
+`0x8F528`). `0x0018E528` first obtains handle `iVar4` from
+`fcn_001BC7B0(2, 1, 0)`, builds the family-2 address from those host and port
+values, then calls `0x001BCC80(iVar4, address, 0x10)`. `0x001BCC80` passes
+that address to generic op-4 dispatch at `0x001D1B40` through the selected
+endpoint callback (`stage_00180000.c` VA `0x0018E528`, file offset `0x8F528`;
+`stage_00180000.c` VA `0x001BCC80`, file offset `0xBDC80`;
+`stage_001c0000.c` VA `0x001D1B40`, file offset `0xD2B40`). Operation 4
+returns a status, not the handle. On status zero, `0x0018E528` stores the
+already-created `iVar4` through its output pointer, which is
+`handle + 0x1050 + index * 0x10` from `0x0018F288`.
+
+That slot is later used as an endpoint handle. The outbound path is
+`0x0018F100` -> `0x00199548` -> `0x00199708` -> `0x001BCDF0` -> `0x001BD070`;
+`0x001BD070` resolves the handle with `0x001D3AB0` and calls the endpoint
+method at `endpoint + 0xC4`. `0x001D1540` initialises that method pointer to
+`0x001D1CF0`; `0x001D1CF0` dispatches provider op 9 on the endpoint receiver
+in its non-flag path (`stage_00180000.c` VAs `0x0018F100`, `0x00199548`,
+`0x00199708`, `0x001BCDF0`, and `0x001BD070`, file offsets `0x90100`,
+`0x9A548`, `0x9A708`, `0xBDDF0`, and `0xBE070`; `stage_001c0000.c` VAs
+`0x001D1540` and `0x001D1CF0`, file offsets `0xD2540` and `0xD2CF0`). This
+outbound handle-to-op-9 edge depends on successful provider construction and
+lookup.
+
+The receive poll path passes the slot value to `0x00199210`, then
+`0x001BD238` and `0x001BD500`. The latter resolves the handle and calls the
+endpoint method at `+0xC8`, initialised to `0x001D23F8` by `0x001D1540`.
+This is a separate receive method, not the op-9 edge above (`shimmed_00180000.c`
+VA `0x0018E9E8`, file offset `0x8F9E8`; `stage_00180000.c` VAs `0x00199210`,
+`0x001BD238`, and `0x001BD500`, file offsets `0x9A210`, `0xBE238`, and
+`0xBE500`; `stage_001c0000.c` VAs `0x001D1540` and `0x001D23F8`, file
+offsets `0xD2540` and `0xD33F8`).
+
+This proves the handle reaches the generic provider op-9 receiver. It does
+not prove the handle is the separate op-9 third argument consumed by
+`0x001E3CD8`'s call to `0x001E3A90`, whose receiver `+0x20` is passed to
+`0x001BA4C0`. No edge from this slot to that route-input object is proven.
+The seven direct `0x001BA4C0` call sites are
 `0x001B9E54`, `0x001D70CC`, `0x001DA5D8`, `0x001DF6B0`, `0x001E0514`,
 `0x001E1058`, and `0x001E3C9C`; none is proven to consume the `0x2003`
 record. No host or listen role is proven.
@@ -163,12 +294,13 @@ for the `0x2003` endpoint records.
 
 Source: `src/disc2/mgs3_n_main/auto/stage_00180000.c` functions
 `0x001A24D0`, `0x001A2E18`, `0x001A2F08`, `0x001A2FD8`, `0x001A3160`,
-`0x001A4810`, `0x001A4D08`, `0x001A5580`, `0x001A7C60`, and
-`0x001BA4C0`; `src/disc2/mgs3_n_main/auto/stage_001c0000.c` functions
-`0x001D77C8`, `0x001D8718`, `0x001E3A90`, and `0x001E3CD8`;
-`src/disc2/mgs3_n_main/auto/stage_00180000.c` functions `0x0018E528` and
-`0x0018E7B0`; `src/disc2/mgs3_n_main/r5900/shimmed_00180000.c` functions
-`0x0018F288` and `0x00190A58`. Raw instruction source:
+`0x001A4810`, `0x001A4D08`, `0x001A5580`, `0x001A7C60`, `0x001BA4C0`,
+`0x0018E528`, and `0x0018E7B0`; `src/disc2/mgs3_n_main/auto/stage_001c0000.c`
+functions `0x001CF6F0`, `0x001CF898`, `0x001CF8D0`, `0x001CF940`,
+`0x001D1540`, `0x001D4228`, `0x001D77C8`, `0x001D8718`, `0x001DF728`,
+`0x001E0730`, `0x001E08A8`, `0x001E2790`, `0x001E2EE0`, `0x001E3A90`,
+and `0x001E3CD8`; `src/disc2/mgs3_n_main/r5900/shimmed_00180000.c`
+functions `0x0018F288`, `0x00190A58`, and `0x001B7EB8`. Raw instruction source:
 `orig/disc2/net/mgs3_n_main.elf`, `.text` VA `0x00100000`, file offset
 `0x1000`; relevant dispatcher sites are `0x001E3D08`, `0x001E3D74`,
 `0x001E3E34`, `0x001E3E38`, `0x001E3E3C`, `0x001E3F20`, and `0x001E3F24`;

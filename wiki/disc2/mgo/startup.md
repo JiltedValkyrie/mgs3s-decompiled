@@ -5,6 +5,54 @@
 This page records the resident worker's boot-time stage request. It separates
 that request from the later `ntmenu2` route to `n001a`.
 
+## Title-to-resident boundary
+
+The title page has the label `ONLINE MODE` at title ELF file offset `0x27B210`
+and VA `0x004E0E10`. Its display-table reference is at file offset `0x11094`
+and VA `0x00276C94`. Candidate callback `fcn_00382DF8` reads a GCL integer
+and uses it as the shared-main path-table index. Its adjacent hash/pointer
+words at title ELF file offsets `0x11E8`/`0x11EC` do not prove registration or
+execution. The menu-to-callback edge and argument value remain open; see
+[`title_launch.md`](title_launch.md).
+
+If that callback receives index 2, shared-main function `0x00100A90` reads
+the pointer at `0x001C5F78 + 4 * index`, whose index-2 string is
+`cdrom0:\MGS\NET\MGS3_N.ELF;1`. The guarded loader `0x00103C80` can reach
+`LoadExecPS2` at `0x001040F8` after its readiness, protocol, request, and
+synchronisation checks. This is a candidate load path; it does not establish
+that `ONLINE MODE` selects index 2 or that the runtime guards pass.
+
+## Later static `ntmenu2` route
+
+The `ntmenu2` GCX path is separate from the boot-time `init_n` request below.
+Its static main block calls procedure 11, then creates actor hash `0xCCBEFE`
+with procedure 13. In the native state-8 callback at blob VA `0x00360B58`
+(`orig/disc2/net_stages/ntmenu2.elf`, file offset `0x85B58`), a zero actor
+field `+0x38C` is incremented and returns. Only the nonzero branch calls
+`0x0034B248(3)` at blob VA `0x00360B90` (file offset `0x85B90`). That helper
+dispatches the actor's stored procedure. Procedure 13 case 3 calls procedure
+12, which calls procedure 9. Procedure 9 has conditional reuse paths and
+calls procedure 6 on its stage-selection path. Procedure 6 case 1 requests
+`n001a` only when the selected stage byte is 1. The script is `180720.gcx`,
+`STAGE_N.DAT` entry 20,
+archive span `[0x056B1000, 0x05A5B800)`. These are static script and native-code
+facts. They do not prove a live `init_n` to `ntmenu2` transition, entry into
+the nonzero state-8 branch, or the conditional `n001a` request. See
+[`stage_selection.md`](stage_selection.md) for the state and property trace.
+
+Native `ntmenu2` call sites in
+`src/disc2_net_stages/ntmenu2/auto/stage_002c0000.c` are at wrapper VAs
+`0x002E4968` (ELF file offset `0x7ED68`) and `0x002E6EB8` (offset `0x812B8`);
+both submit empty requests of type `0x4300`. The call at `0x002EAD68`
+(offset `0x85168`) submits an empty request of type `0x4304`. The `0x4305`
+parser can fill a `0x2B4`-byte buffer. Inside state-1 callback `0x003601E0`,
+blob VA `0x00360300` (ELF file offset `0x85300`) is the response-copy branch.
+It runs only after operation `0x16` is complete (`0x001977A0` returns
+nonzero) and result query `0x001977B8` returns zero. That branch calls
+`0x00194488` and copies `0x2B4` bytes into actor offset `+0x50`. The copy and
+request builders do not establish packet purpose or a live path to procedure
+6. See [`request_response.md`](request_response.md) for the packet fields.
+
 ## Worker startup
 
 The inner `mgs3_n_main.elf` image has entry address `0x00100008` in
