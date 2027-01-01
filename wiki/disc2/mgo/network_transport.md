@@ -11,6 +11,8 @@ Source: `src/disc2/mgs3_n_main/auto/stage_00180000.c`, functions
 `0x001A3160`, `0x001A3DD8`, `0x001A4810`, `0x001A4D08`, `0x001A5580`,
 `0x001A7C60`, `0x001BA4C0`, `0x001BC7B0`, `0x001BCC80`, `0x001BCDF0`,
 `0x001BD070`, `0x001BD238`, `0x001BD500`, and `0x001BDEA8`;
+`src/disc2_net_stages/ntmenu2/auto/stage_00580000.c`, functions
+`0x0058A0A8`, `0x0058A6C8`, and `0x0058A818`;
 `src/disc2/mgs3_n_main/r5900/shimmed_00180000.c`, function `0x0018E9E8`;
 `src/disc2/mgs3_n_main/auto/stage_001c0000.c`, functions `0x001CF898`,
 `0x001CF8D0`, `0x001D1540`, `0x001D1B40`, `0x001D1CF0`, `0x001D23F8`,
@@ -354,6 +356,29 @@ handler `0x00192300` dispatches `0x4301` to
 No source path links these slot-2 requests or responses to the slot-0
 `0x2003` endpoint records. The records are not established as a lobby list,
 and the selected endpoint's role remains unknown.
+
+## NTMenu provider selection
+
+In `src/disc2_net_stages/ntmenu2/auto/stage_00580000.c`, function
+`0x0058A0A8` accepts command `0x2200` with subtype `0x2202` or `0x2203` and
+zero in its fourth argument. It selects record key 1 for subtype `0x2202`
+and record key 2 for subtype `0x2203`, then calls
+`0x001BC7B0(2, key, 0)`. The returned handle is stored at request-context
+offset `+0x4C`. The code is at raw `ntmenu2.elf` file offset `0x2AF0A8`, using
+the blob-base mapping documented in [stage selection](stage_selection.md).
+
+Functions `0x0058A6C8` and `0x0058A818` load that `+0x4C` handle and pass it
+to `0x001BCC80` with a 16-byte address. Their raw file offsets are `0x2AF6C8`
+and `0x2AF818`. The static provider registry maps key 1 to the record-key-1
+callback `0x001E2790`, whose operation-4 path emits a TCP SYN, and key 2 to
+the separate record-key-2 callback `0x001E3CD8`, whose operation-9 path builds
+an IPv4 packet with protocol byte `0x11`.
+
+This does not link either NTMenu request-context `+0x4C` handle to the
+session slot-2 endpoint handle used by `0x00194498` when state 4 passes actor
+`+0x40` for message `0x4310` (see [`join_start.md`](join_start.md)). The
+source edge assigning that session slot's handle to either NTMenu provider
+is unresolved. The transport carrying `0x4310` therefore remains unknown.
 
 ## Endpoint record and connection path
 
