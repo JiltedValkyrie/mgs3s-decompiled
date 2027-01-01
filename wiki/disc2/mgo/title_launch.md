@@ -58,6 +58,24 @@ resource data, not a callback invocation. This leaves two edges unproved:
 `ONLINE MODE` selection to `fcn_00382DF8`, and that callback's
 `func_0x001246B8()` result to index 2.
 
+## Native GCL command registry
+
+The shared main code in
+`src/disc3/sles_820_50_main/auto/stage_00100000.c` shows how native commands
+are resolved. At `0x00124888`, `fcn_00124888` walks the list headed by
+`0x00219290` (`g_gcl_cmd_list_head` in `include/mgs3_gcl.h`). Each list node
+holds a next pointer, an entry count, and a pointer to its entries. The lookup
+compares each entry's first word with the command hash and advances by eight
+words (`0x20` bytes). At `0x001248D8`, `fcn_001248D8` forms a 24-bit
+little-endian hash from the first three command bytes, calls the lookup, then
+calls the returned entry's second word as the function pointer.
+
+The title data pair at VA `0x00266DE8` has the hash and pointer in those first
+two words, but no evidence shows that it is an active list entry or that a
+title command dispatches it. The `ONLINE MODE` display-table path is still not
+connected to this registry, and the argument read by `fcn_00382DF8` is still
+not proven to be index 2.
+
 ## Raw launch helper and guards
 
 The raw shared main ELF has a `LoadExecPS2` call at `0x001040F8`; the target is
@@ -113,4 +131,10 @@ index 2; whether `ONLINE MODE` selects index 2 remains open.
 - `decompiled/disc3/sles_820_50_main/sub_001246B8_001246b8.c`.
 - `orig/disc2/stages/title_disc2.elf`.
 - `decompiled/disc2_stages/title_disc2/sub_003B9A70_003b9a70.c`.
+- `src/disc2_stages/title_disc2/auto/stage_00380000.c` (`fcn_00382DF8` and
+  title display-table setup).
+- `src/disc3/sles_820_50_main/auto/stage_00100000.c` (`fcn_00124888` and
+  `fcn_001248D8`).
+- `include/mgs3_gcl.h` (`g_gcl_cmd_list_head` at `0x00219290`).
+- `src/main/gcl_helpers.c` (`gcl_exec_command`).
 - `symbols/main_symbols.txt` (`LoadExecPS2` at `0x00199F48`).

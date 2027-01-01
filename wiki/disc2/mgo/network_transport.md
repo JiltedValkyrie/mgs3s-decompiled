@@ -6,10 +6,12 @@ This page records the outer frame handled by the Disc 2 resident code. It
 does not assign host, list, or join meaning to packet types or fields.
 
 Source: `src/disc2/mgs3_n_main/auto/stage_00180000.c`, functions
-`0x00199210`, `0x00199548`, `0x00199708`, `0x001BCDF0`, `0x001BD070`, and
-`0x001BDEA8`; `src/disc2/mgs3_n_main/r5900/shimmed_00180000.c`, function
-`0x0018E9E8`; and `src/disc2/mgs3_n_main/auto/stage_001c0000.c`, functions
-`0x001D1540`, `0x001D23F8`, `0x001E3A90`, and `0x001E3CD8`.
+`0x00199210`, `0x00199548`, `0x00199708`, `0x001BA4C0`, `0x001BCDF0`,
+`0x001BD070`, `0x001BD238`, `0x001BD500`, and `0x001BDEA8`;
+`src/disc2/mgs3_n_main/r5900/shimmed_00180000.c`, functions `0x0018E528`
+and `0x0018E9E8`; and `src/disc2/mgs3_n_main/auto/stage_001c0000.c`,
+functions `0x001D1540`, `0x001D23F8`, `0x001D77C8`, `0x001E3A90`, and
+`0x001E3CD8`.
 
 ## Outer frame
 
@@ -65,9 +67,11 @@ and `ent_smap.irx`. The `ent_smap.irx` payload contains `dev9`, `smap`, and
 `PsIIeenetctl3020`, and `PsIIlibeenet3022`. These data confirm the Disc 2
 DEV9/EENet/SMap stack is present.
 
-The trace does not identify the driver callback that enqueues incoming
-datagrams into the provider's receive queue. It also does not identify the
-function installed at the interface object's `+0xC0` transmit callback.
+The decoded `ent_smap.irx` is 31,357 bytes. Its `.text` section occupies file
+offsets `0xA0–0x50A0`; the module is stripped and `objdump -t` exposes no
+symbols. The module has DEV9/SMap startup strings, but the checked IRX code
+does not identify an EE callback target or a writer for the provider's receive
+queue. This is an unresolved link, not evidence that the producer is absent.
 
 ## Transfer boundary
 
@@ -78,10 +82,22 @@ enters `0x001BD070`. That helper resolves an object through
 
 The receive read follows a separate wrapper. `0x001BD238` calls
 `0x001BD500`, which dispatches through the provider object's `+0xC8` method.
-Provider setup at `0x001D1540` installs `0x001D23F8` at that offset.
-`0x001D23F8` reads queued receive buffers into the caller's transfer buffer.
-The code traced here does not identify the lower packet-arrival producer that
-fills those queues.
+Provider setup at `0x001D1540` allocates that object and installs
+`0x001D23F8` at `+0xC8` (`+0xC4` receives `0x001D1CF0`). The `0x001D23F8`
+callback reads queued receive buffers into the caller's transfer buffer. It
+is the queue consumer; the lower packet-arrival producer remains unknown.
+
+For transmit, `0x001E3CD8` operation 9 calls `0x001E3A90`, which builds the
+IPv4/UDP packet and routes it through `0x001BA4C0`. The route calls the
+selected interface object's function pointer at `+0xC0` with the packet and
+interface arguments. That indirect dispatch is proven, but the installed
+callback target is not identified in the resident source or the checked
+`ent_smap.irx` range.
+
+The traced open path at `0x0018E528` opens provider type 2, mode 1 for the
+supplied remote IPv4 endpoint and reaches operation 4 at `0x001D77C8`. No
+listen or accept setup is proven in the checked MGO path, so a host/listen
+role remains unresolved.
 
 The resident receive pump at `0x0018E9E8` watches three event slots. It reads
 event IDs from `handle + 0x1050 + slot * 0x10`, calls `0x001BDEA8` with the

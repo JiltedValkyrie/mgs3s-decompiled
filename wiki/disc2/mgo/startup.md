@@ -56,13 +56,18 @@ After that polling phase, `0x00106E78` either unlinks the request with
 `0x00122B38` in the request's callback slot, depending on the request flags
 and `+0x20` link. `0x00122808` resets the request's list links;
 `0x00122890` links it into the queue maintained at `0x00286080` and
-`0x00286090`. Manager `0x001228B0` first overwrites request `+0x04` with the
-global value at `0x002859B0`, then invokes the completion pointer at `+0x14`.
-For this request, `+0x14` receives `0x00106ED0` from the `0x00122980`
-registration call. After that call, the manager may invoke the current `+0x04`
-value when its flag checks pass. This is the global value copied from
-`0x002859B0`; it does not establish a call to the initially registered update
-callback `0x00106E78`.
+`0x00286090`. Scheduler `0x00122E00` sweeps the queue headed by `0x00286080`
+and calls manager `0x001228B0` for each request. The manager saves request
+`+0x14`, replaces request `+0x04` with global `0x002859B0`, then invokes the
+saved completion pointer. For this request, `+0x14` is `0x00106ED0` from the
+`0x00122980` registration call. If the manager's flag checks pass, it may then
+invoke the current `+0x04` value.
+
+Initialisation at `0x00121720` calls `0x00122568(0x00121BC0)`;
+`0x00122568` stores that value in global `0x002859B0`. The conditional `+0x04`
+call can therefore reach `0x00121BC0`. It does not establish a call to the
+initially registered update callback `0x00106E78` or the request callback
+`0x00122B38`.
 
 Raw code at `0x00106ED0` loads the request's `+0x40` parser handle, calls
 `0x00101E18` to clean it up, and stores 1 at global `0x002C6B7C`. The
@@ -71,19 +76,20 @@ generated C does not split `0x00106ED0` into a separate function. The
 parse. `0x00104768` is the only source-level reader found for this flag; when
 set, it calls `0x00103738`, updates through `0x00125D80` and `0x0011F9B0`,
 then calls `0x00116260`, `0x0011B6D8`, and `0x00125F20` before returning zero.
-No direct stage-entry call is visible in that body. No direct C caller, raw
-JAL to `0x00104768`, or literal absolute pointer to that address was found
-in `mgs3_n_main.elf`; how this consumer is scheduled remains open.
+No direct stage-entry call is visible in that body. No path from completion
+callback `0x00106ED0` or current callback `0x00121BC0` to `0x00104768` is
+proven; its caller or registration and the stage-entry handoff remain open.
 
 The queue operations and completion flag prove request management after the
 decoder poll. They do not prove decoded overlay execution. The completion-to-
 overlay handoff remains open.
 
 Sources: `src/disc2/mgs3_n_main/auto/stage_00100000.c` at
-`0x00104768`, `0x00106E78`, `0x00106EF8`, `0x00106F40`, `0x00122808`,
-`0x00122890`, and `0x001228B0`; raw instructions in
-[`mgs3_n_main.elf`](../../../orig/disc2/net/mgs3_n_main.elf) at
-`0x00106ED0`; `src/disc2/mgs3_n_main/r5900/shimmed_00100000.c` at
+`0x00104768`, `0x00106E78`, `0x00106EF8`, `0x00106F40`, `0x00121720`,
+`0x00122568`, `0x00122808`, `0x00122890`, `0x001228B0`, and `0x00122E00`;
+`src/disc2/mgs3_n_main/r5900/shimmed_00100000.c` at `0x00121BC0`; raw
+instructions in [`mgs3_n_main.elf`](../../../orig/disc2/net/mgs3_n_main.elf)
+at `0x00106ED0`; and `src/disc2/mgs3_n_main/r5900/shimmed_00100000.c` at
 `0x00102090` and `0x00122980`.
 
 ## `n001a` remains a later selection path
