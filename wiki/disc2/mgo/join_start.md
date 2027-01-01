@@ -60,6 +60,32 @@ source found no direct caller of `0x00190290` beyond its definition. Its
 runtime or script caller, the key value, the record's role, and any handoff
 from endpoint setup to a match remain unproven.
 
+## GCX script and command-registration search
+
+The search used the existing Disc 2 archive layout and decrypt/inflate
+logic in [`extract_disc2.py`](../../../tools/extract_disc2.py) and
+[`extract_elf.py`](../../../tools/extract_elf.py). In the `n001a` page
+`[0x171B000, 0x1B39000)`, the type-2 compressed block is at archive
+offset `0x182F000`, size `0x231756`, and inflates to `0x4E4730` bytes.
+GCX tag `0x02180720` occupies inflated offsets `[0x4CC630, 0x4E4730)`.
+In `ntmenu2`, the page is `[0x56B1000, 0x5A5B800)`; GCX tag
+`0x02180720` occupies inflated offsets `[0x3EF4C0, 0x402B80)`.
+
+Neither exact GCX span contains a 32-bit pointer to `0x00190290`,
+`0x0018F288`, `0x0018E528`, or `0x0018E7B0`, nor the 24-bit byte sequence
+equal to any target address's low 24 bits. As a control, the known command
+hash `0x190342` appears nine times in the `n001a` span, including offset
+`0x1538E` relative to that GCX resource. This search covers these two
+`0x180720` resources only; it does not cover every Disc 2 script.
+
+`gcl_exec_command` resolves a command hash through the runtime linked list
+headed at `0x00219290` and calls the function pointer in `entry[1]`
+(`src/main/gcl_helpers.c`, `src/main/gcl_ops.c`, and
+`include/mgs3_gcl.h`). No recovered source registration writer or table
+entry maps a command ID to `0x00190290` or a wrapper. A different command
+hash could still reach it through runtime table contents; that mapping
+remains unproven.
+
 ## Slot-2 response and stage selection
 
 The `ntmenu2` callers at `0x002E4968` and `0x002E6EB8` submit empty

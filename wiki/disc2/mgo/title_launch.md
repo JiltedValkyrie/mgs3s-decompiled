@@ -9,12 +9,19 @@ that callback or prove which title selection index is used.
 `decompiled/disc2_stages/title_disc2/sub_00382DF8_00382df8.c` shows this
 sequence:
 
-1. `func_001246B8()` supplies an index.
-2. `func_00100A90(index)` supplies `uVar3`, the first argument to
-   `func_00103C80`.
+1. `func_001246B8()` reads the next GCL argument and returns its parsed value.
+2. `func_00100A90(value)` uses that value as the path-table index; its returned
+   path pointer becomes the first argument to `func_00103C80`.
 3. `iVar6` is a stack buffer at `sp - 0xA0`. The title callback formats it
    with `sprintf(iVar6, 0x004DEC28, uVar5, uVar1)` and passes it as the second
    argument.
+
+`func_001246B8()` is `gcl_get_int_arg()` in `src/main/gcl_vm.c`. It reads the
+current GCL argument cursor through `gcl_get_next_arg()`, parses one typed
+value with `gcl_parse_value()`, advances the cursor, and returns the parsed
+value. It does not read a title menu selection directly. The caller that sets
+this argument cursor and the value supplied for the `ONLINE MODE` action are
+not established, so this call does not prove index 2.
 
 Raw main code at `0x00100A90` returns the dword at
 `0x001C5F78 + 4 * index`. The table contents in
@@ -29,9 +36,27 @@ Raw main code at `0x00100A90` returns the dword at
 | 4 | `0x0020CDC0` | Runtime contents unresolved |
 | 5 | `0x00000000` | Null |
 
-The path at index 2 is a real candidate for the MGO ELF. The missing edge is
-the title selection state to index 2: the extracted `ONLINE MODE` text and the
-single dword pointer to `fcn_00382DF8` do not establish that mapping.
+The path at index 2 is a real candidate for the MGO ELF. Two edges remain
+unproved: the `ONLINE MODE` menu selection to `fcn_00382DF8`, and that callback's
+index value to index 2. The label text and the unverified hash/pointer pair do
+not establish either edge.
+
+## Title label and callback evidence
+
+The title ELF `PT_LOAD` maps file offset `0x1000` to VA `0x00266C00`; adjacent
+dwords `0x00E7A1D7` and `0x00382DF8` form a hash/pointer pair at file offsets
+`0x11E8`/`0x11EC` and VAs `0x00266DE8`/`0x00266DEC`. This pair alone does not
+prove registration or runtime use. `ONLINE MODE` is at file offset `0x27B210` /
+VA `0x004E0E10`, referenced by the display table at file offset `0x11094` / VA
+`0x00276C94` (`fcn_003B9A70`, table base `0x00276C20`). Disc 2 title page tag
+46 is type-2 key `0x02180720`, with inflated GCX span `[0x195990, 0x1A80F0)`.
+Its header gives 115 procedures, table offset `0x0B54`, main-block offset
+`0x2EE1`, and procedure offsets `0x360F` through `0x3ABB`. The only `D7 A1 E7`
+match is at GCX offset `0x1248A`, inside zero-based resource entry 88
+(`[0x2D5F, 0x12760)`, using table `0x1CC` and data base `0x203C`); it is
+resource data, not a callback invocation. This leaves two edges unproved:
+`ONLINE MODE` selection to `fcn_00382DF8`, and that callback's
+`func_0x001246B8()` result to index 2.
 
 ## Raw launch helper and guards
 
@@ -83,4 +108,9 @@ index 2; whether `ONLINE MODE` selects index 2 remains open.
 - `decompiled/main/sub_001163F8_001163f8.c` (readiness check).
 - `decompiled/main/sub_00171650_00171650.c` (path request and status).
 - `decompiled/disc2_stages/title_disc2/sub_00382DF8_00382df8.c`.
+- `src/main/gcl_vm.c` (`gcl_get_next_arg`, `gcl_get_int_arg`, and
+  `gcl_parse_value`).
+- `decompiled/disc3/sles_820_50_main/sub_001246B8_001246b8.c`.
+- `orig/disc2/stages/title_disc2.elf`.
+- `decompiled/disc2_stages/title_disc2/sub_003B9A70_003b9a70.c`.
 - `symbols/main_symbols.txt` (`LoadExecPS2` at `0x00199F48`).
