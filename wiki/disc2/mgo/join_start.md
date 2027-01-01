@@ -459,19 +459,67 @@ its conditional gates are in
 [`stage_selection.md`](stage_selection.md).
 
 The data-layout path from the `0x4305` response into these actor arrays is
-proven. The script's conditional `n001a` request is also proven. No edge is
-proven from the handler's state-2 write to actor state 6, 7, or 8, or to
-procedure 6. The open edge is the outer caller re-dispatching the updated
-actor; that caller edge is not proven. No source edge links the slot-2
-`0x430x` flow to the slot-0 `0x2003` records or to `0x00190290`. The `n001a`
-request does not establish that a selected endpoint connected or that a
-playable match began.
+proven. The following static callback chain extends that result through
+`0x4310`/`0x4311`, `0x4316`/`0x4317`, and the state-8 procedure call. It proves
+conditional state mechanics, not that the retail dispatcher re-enters each
+state for the same actor.
+
+### Conditional `ntmenu2` state chain
+
+The callback table at `0x0061178C` dispatches from the actor's halfword at
+`+0x38E`. Callback addresses below use the `ntmenu2` blob mapping at
+`0x002DC000` in `orig/disc2/net_stages/ntmenu2.elf`; the ELF file offset is
+`0x1000 + (VA - 0x002DC000)`. The table contains entries for states 2 through
+8, but no proven outer caller edge re-dispatches this actor after a state
+write.
+
+| State transition | Raw callback evidence | Required condition |
+| --- | --- | --- |
+| 2 → 3 | State-2 callback `0x00360368`; writes 3 at `0x003604A4` or `0x003605A0` (file offsets `0x854A4`, `0x855A0`). | These are conditional callback branches. The callback can instead write 9 or 10 on other paths; the outer caller's re-entry with this actor is unproven. |
+| 3 → 4 | State-3 callback `0x003605A8`; writes 4 at `0x003606A4` (file offset `0x856A4`). | Actor `+0x304 != 0`. When it is zero, this callback writes state 2 at `0x0036060C` (file offset `0x8560C`). The source of `+0x304` is not established. |
+| 4 → 5 | State-4 callback `0x003606B8` calls `0x00194498` at `0x003606E4` (file offset `0x856E4`, word `0x0C065126`). | It passes `*(actor + 0x40)` in `a0`, `actor + 0x50` in `a1`, and stack words from globals `0x00611718` and `0x0061171C`. A zero return clears actor `+0x388` and writes 5 at `0x003606FC` (file offset `0x856FC`). The globals' argument roles are not named. |
+| 5 → 6 | State-5 callback `0x00360738` polls `0x001977D0` at `0x003607D8` and `0x001977E8` at `0x003607E8`; result zero calls `0x0035FDB0` at `0x003607FC` and writes 6 at `0x00360824` (file offset `0x85824`). | Accumulated actor `+0x388` must remain below `0x1771`; operation `0x17` must complete with result zero. The wrappers query state and result for operation `0x17` using the actor handle at `+0x40`. |
+| 6 → 7 | State-6 callback `0x00360880` calls `0x001978E8` at `0x003608A8` (file offset `0x858A8`); writes 7 at `0x003608C0` (file offset `0x858C0`). | The call passes the handle at actor `+0x40`. Resident `0x001978E8` sends `0x4316` on slot 2 and sets operation `0x19` to state 1 only when submission succeeds. |
+| 7 → 8 | State-7 callback `0x003608F8` polls `0x00197988` at `0x00360980` and `0x001979A0` at `0x00360990`; writes 8 at `0x003609A4` (file offset `0x859A4`). | The accumulated actor `+0x388` must remain below `0x1771`; operation `0x19` must complete with result zero. `0x4317` handler `0x00194E68` sets operation `0x19` state 2 and stores its result. |
+
+State 4 is therefore the raw caller edge for the operation-`0x17` sender: it
+passes the same actor's `+0x50` response data to `0x00194498`, and state 5
+polls operation `0x17` through that actor's `+0x40` handle. Resident sender
+`0x00194498` serialises that payload as `0x4310` and sets operation `0x17`
+state 1 after successful submission (`stage_00180000.c`, file offset
+`0x95498`); response handler `0x00194838` accepts `0x4311`, writes operation
+`0x17` state 2, and stores its result (file offset `0x95838`). These code
+edges do not name the messages as join-ready or match-start events.
+
+The next static request is `0x4316`, sent by `0x001978E8` (main ELF file
+offset `0x988E8`) with operation index `0x19`. Handler `0x00194E68` receives
+`0x4317`, sets operation `0x19` state 2, and stores its result (file offset
+`0x95E68`). A zero result lets the state-7 callback write state 8. The
+state-8 callback `0x00360B58` calls `0x0034B248(3)` only when actor
+`+0x38C != 0`; the helper reads the procedure number at the root actor's
+`+0x60` before calling the resident executor. In the
+`180720.gcx` procedure-13 path, case 3 reaches procedures 12, 9, and 6. The
+`n001a` command remains conditional on the selected stage byte being 1, as
+described above.
+
+The exact unresolved runtime edge is the caller that re-enters dispatcher
+`0x00360D78` with this same actor after the writes to states 3 through 8.
+The state-3 gate field `actor + 0x304` also has no proven producer. Therefore
+the static chain does not establish that the `0x4310` request is reached in a
+live MGO flow, that a `0x4311` reply reaches the same actor's state-5 poll, or
+that the procedure's stage request reaches the map loader. No source edge
+links the slot-2 `0x430x` flow to the slot-0 `0x2003` records or to
+`0x00190290`. The `n001a` request does not establish that a selected endpoint
+connected or that a playable match began.
 
 ## Open edges
 
 - `0x2003` record to remote IPv4 endpoint setup: setup primitive proven;
   caller and record role remain open.
-- Slot-2 `0x4305` data to `n001a`: shared actor-array layout and conditional
-  stage-selection procedure are proven; live execution sequence remains open.
+- Same-actor state-dispatch re-entry after response copy and through states
+  3–8: the state mechanics and operation callbacks are proven; the outer
+  caller edge and state-3 field producer remain open.
+- Procedure-6 `n001a` request to map loading and playable gameplay: command
+  gates are proven; the loader-completion handoff remains open.
 - Endpoint setup to match start: no source edge proven.
 - MGO host/listen path: no listen or accept path proven.
