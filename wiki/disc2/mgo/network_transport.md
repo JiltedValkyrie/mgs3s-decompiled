@@ -30,15 +30,17 @@ big-endian byte order.
 ## Digest and byte transform
 
 Functions `0x0019A448`, `0x0019A488`, and `0x0019A588` initialise, update,
-and finalise the resident MD5 calculation. The sender hashes the eight-byte
-prefix and payload. The receiver repeats that calculation and passes the
+and finalise the resident MD5 calculation. The sender hashes only the
+eight-byte prefix and payload; the stored 16-byte digest is not part of its
+own digest input. The receiver repeats that calculation and passes the
 received and computed 16-byte values to `0x001ED970`; the message is accepted
 when that helper returns zero.
 
-The sender and receiver XOR the header and payload bytes with the repeating
-key table referenced at `gp - 0x7FD8`. The wire data therefore has a byte
-transform in addition to the digest check. This description records the
-source operations; it does not assign a security property to them.
+The sender and receiver XOR all 24 bytes of the outer header, including the
+stored digest, and the payload with the repeating key table referenced at
+`gp - 0x7FD8`. The wire data therefore has a byte transform in addition to
+the digest check. This description records the source operations; it does
+not assign a security property to them.
 
 ## Transfer boundary
 
