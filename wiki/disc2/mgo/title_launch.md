@@ -2,7 +2,7 @@
 
 This page records the raw call path from title callback `fcn_00382DF8` into
 the resident `LoadExecPS2` call. It does not connect the `ONLINE MODE` label to
-that callback or prove which title selection index is used.
+activation of title GCX procedure 57.
 
 ## Title callback arguments
 
@@ -19,9 +19,20 @@ sequence:
 `func_001246B8()` is `gcl_get_int_arg()` in `src/main/gcl_vm.c`. It reads the
 current GCL argument cursor through `gcl_get_next_arg()`, parses one typed
 value with `gcl_parse_value()`, advances the cursor, and returns the parsed
-value. It does not read a title menu selection directly. The caller that sets
-this argument cursor and the value supplied for the `ONLINE MODE` action are
-not established, so this call does not prove index 2.
+value. The extracted title GCX page contains 72 procedures. Procedure 57's
+block starts at file offset `0x12477`; its second `cmd_082BC9` begins at
+`0x12483` and carries name hash `0x00E7A1D7`, then the one-byte GCL small
+integer token `0xC3` (`Small(2)`) and option `v=1`. The byte itself encodes 2;
+there is no following integer payload.
+
+The title character table maps hash `0x00E7A1D7` to `fcn_00382DF8`. Shared-main
+handler `cmd_082bc9` at `0x0011A958` reads the callback hash, resolves its
+title character function, and invokes it (`src/main/gcl_stage.c`). Therefore
+procedure 57's static command path passes index 2 to `fcn_00382DF8` if
+procedure 57 runs.
+The title GCL main block and all 72 procedure blocks contain no static
+`CALL 57`. No edge from the displayed `ONLINE MODE` row to procedure 57 has
+been established.
 
 Raw main code at `0x00100A90` returns the dword at
 `0x001C5F78 + 4 * index`. The table contents in
@@ -36,45 +47,76 @@ Raw main code at `0x00100A90` returns the dword at
 | 4 | `0x0020CDC0` | Runtime contents unresolved |
 | 5 | `0x00000000` | Null |
 
-The path at index 2 is a real candidate for the MGO ELF. Two edges remain
-unproved: the `ONLINE MODE` menu selection to `fcn_00382DF8`, and that callback's
-index value to index 2. The label text and the unverified hash/pointer pair do
-not establish either edge.
+Index 2 resolves to the MGO ELF path when procedure 57 reaches the callback.
+The remaining title edge is the displayed `ONLINE MODE` row to activation of
+procedure 57; its label alone does not establish that route.
 
 ## Title label and callback evidence
 
 The title ELF `PT_LOAD` maps file offset `0x1000` to VA `0x00266C00`; adjacent
-dwords `0x00E7A1D7` and `0x00382DF8` form a hash/pointer pair at file offsets
-`0x11E8`/`0x11EC` and VAs `0x00266DE8`/`0x00266DEC`. This pair alone does not
-prove registration or runtime use. `ONLINE MODE` is at file offset `0x27B210` /
-VA `0x004E0E10`, referenced by the display table at file offset `0x11094` / VA
-`0x00276C94` (`fcn_003B9A70`, table base `0x00276C20`). Disc 2 title page tag
-46 is type-2 key `0x02180720`, with inflated GCX span `[0x195990, 0x1A80F0)`.
-Its header gives 115 procedures, table offset `0x0B54`, main-block offset
-`0x2EE1`, and procedure offsets `0x360F` through `0x3ABB`. The only `D7 A1 E7`
-match is at GCX offset `0x1248A`, inside zero-based resource entry 88
-(`[0x2D5F, 0x12760)`, using table `0x1CC` and data base `0x203C`); it is
-resource data, not a callback invocation. This leaves two edges unproved:
-`ONLINE MODE` selection to `fcn_00382DF8`, and that callback's
-`func_0x001246B8()` result to index 2.
+dwords `0x00E7A1D7` and `0x00382DF8` form a character-table pair at file offsets
+`0x11E8`/`0x11EC` and VAs `0x00266DE8`/`0x00266DEC`. `ONLINE MODE` is at file
+offset `0x27B210` / VA `0x004E0E10`, referenced by the display table at file
+offset `0x11094` / VA `0x00276C94` (`fcn_003B9A70`, table base `0x00276C20`).
+
+Disc 2 title page tag 46 is type-2 key `0x02180720`, with inflated GCX span
+`[0x195990, 0x1A80F0)`. The extracted GCX is `0x12760` bytes. Its procedure
+table has 72 entries; the main-offset word at file offset `0xB3B0` is
+`0x729F`, so the main block starts at `0x12653`. Procedure 57 has table value
+`0x70C3` and starts at `0x12477`. Its two `cmd_082BC9` commands begin at
+`0x12479` and `0x12483`; the latter carries hash `0x00E7A1D7` and `Small(2)`.
+No main or procedure block contains `CALL 57`. The display-table row and this
+GCX command are both real data, but their activation edge is not established.
+
+## ONLINE MODE row dispatch boundary
+
+The seven-row key table starts at title VA `0x00276888` (file offset
+`0x10C88`) with stride `0x1C`. `fcn_003B9AF8` compares each row's dword at
+`+0x04` and returns its zero-based row index. Row 3's key is `0x0055B182` at
+VA `0x002768E0` / file offset `0x10CE0`. The separate display table uses
+stride `0x20`; row 3 at VA `0x00276C80` / file offset `0x11080` points to
+`ONLINE MODE` at VA `0x004E0E10` / file offset `0x27B210`.
+
+The title GCX main block's `0x000D86` command begins at file offset `0x1268D`.
+Its branch block for GCL bit-variable `0x14070DCE` contains `CALL 50` at
+`0x126F3`. Procedure 50's table entry is file offset `0xC8`, value `0x6F22`;
+its block starts at `0x122D6`. The command at `0x122D8` sets option `U` to
+`0x0055B182`, then the block calls procedure 54 at `0x122E9`. That key matches
+row 3 of the seven-row table. This proves the GCX row-3 branch and its
+procedure-54 follow-up. It does not establish that the bit is a confirm input
+or that this branch launches procedure 57.
+
+The title has a separate dynamic procedure call site. `fcn_003BA0C0` calls
+`fcn_003B9FB8` at VA `0x003BA150` / file offset `0x154550`. At VA
+`0x003B9FD4` / file offset `0x1543D4`, the function loads `arg1+0x100` into
+`a1`. Its JAL delay slot at VA `0x003B9FE4` / file offset `0x1543E4` loads
+`*0x004F548C` into `a0`; the JAL at VA `0x003B9FE0` / file offset `0x1543E0`
+then calls `fcn_003B9A30`. That helper passes `a0` as the procedure argument
+to resident `gcl_call_proc` at `0x00124A50`, from VA `0x003B9A58` / file
+offset `0x153E58`, and passes `a1` in its GCL argument frame.
+
+This call occurs before `fcn_003B9FB8` maps `*0x004F5484` through
+`fcn_003B9AF8` and writes the resulting row index back to `arg1+0x100`.
+Therefore that row-index write is not the source of this call's first
+argument. No direct writer of `0x004F548C` was found in the title ELF's
+`PT_LOAD` instructions or the inspected title source. The referenced address
+is outside that ELF's loaded VA range, which ends at `0x004EFC00`, so an
+external or indirect initialiser remains possible. Another title overlay,
+`src/stages/title/auto/stage_00400000.c`, reads the same address as `f32` at
+lines 19355-19356; this does not establish the value or type used by the
+Disc 2 title call. The value passed as `gcl_call_proc`'s procedure argument,
+its writer/lifetime, and any connection to the `ONLINE MODE` input branch
+remain unresolved. No evidence ties this dynamic call to procedure 57.
 
 ## Native GCL command registry
 
-The shared main code in
-`src/disc3/sles_820_50_main/auto/stage_00100000.c` shows how native commands
-are resolved. At `0x00124888`, `fcn_00124888` walks the list headed by
-`0x00219290` (`g_gcl_cmd_list_head` in `include/mgs3_gcl.h`). Each list node
-holds a next pointer, an entry count, and a pointer to its entries. The lookup
-compares each entry's first word with the command hash and advances by eight
-words (`0x20` bytes). At `0x001248D8`, `fcn_001248D8` forms a 24-bit
-little-endian hash from the first three command bytes, calls the lookup, then
-calls the returned entry's second word as the function pointer.
-
-The title data pair at VA `0x00266DE8` has the hash and pointer in those first
-two words, but no evidence shows that it is an active list entry or that a
-title command dispatches it. The `ONLINE MODE` display-table path is still not
-connected to this registry, and the argument read by `fcn_00382DF8` is still
-not proven to be index 2.
+Shared-main handler `cmd_082bc9` at `0x0011A958` resolves the next character
+hash through the registered title character table and invokes the result.
+Title character-table setup registers the `0x00E7A1D7` / `0x00382DF8` pair;
+the registration and command-table evidence is recorded in
+[`startup.md`](startup.md). Hash resolution is proven. The remaining edge is
+the missing source value/activation trace for the dynamic procedure call and
+the title input condition that would connect `ONLINE MODE` to procedure 57.
 
 ## Raw launch helper and guards
 
@@ -132,7 +174,8 @@ index 2; whether `ONLINE MODE` selects index 2 remains open.
 - `orig/disc2/stages/title_disc2.elf`.
 - `decompiled/disc2_stages/title_disc2/sub_003B9A70_003b9a70.c`.
 - `src/disc2_stages/title_disc2/auto/stage_00380000.c` (`fcn_00382DF8` and
-  title display-table setup).
+  `fcn_003B9AF8`, `fcn_003B9FB8`, `fcn_003BA0C0`, and title display-table
+  setup).
 - `src/disc3/sles_820_50_main/auto/stage_00100000.c` (`fcn_00124888` and
   `fcn_001248D8`).
 - `include/mgs3_gcl.h` (`g_gcl_cmd_list_head` at `0x00219290`).

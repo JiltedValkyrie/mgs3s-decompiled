@@ -87,10 +87,18 @@ model-selection path.
 
 ## Procedure 101 registration and native invocation
 
-Although no direct script call to procedure 101 is present, the `n001a` main
-block passes literals `(101, 102, 86)` to procedure 40. Procedure 40 passes
-`(argument 1, 42, argument 2, argument 3)` to procedure 41. Its six explicit
-mode cases create actor hash `0xC8E303` with these callback options:
+No direct `CALL 101` appears in the `n001a` main block or its 108 procedures.
+The main block passes literals `(101, 102, 86)` to procedure 40.
+Procedure 40 passes `(argument 1, 42, argument 2, argument 3)` to procedure
+41. Procedure 40's `cmd_082BC9` at GCX offset `0x12C48` carries hash
+`0x00BF051F`; the extracted `n001a/f8c687.bin` table at file offset `0x328`
+maps this hash to `0x00382D80`. Procedure 41's `cmd_082BC9` at `0x12C73`
+carries hash `0x00367D64` with `-p=argument 3` (the main-supplied value 102);
+the table at file offset `0x100` maps this separate hash to `0x0040D860`.
+Neither callback's behaviour nor the meaning of `-p` is established. Passing
+102 through `-p` does not prove that procedure 102 is invoked. Procedure 41's
+six explicit mode cases create actor hash `0xC8E303` with these callback
+options:
 
 | Option | Procedure number |
 | --- | --- |
@@ -108,6 +116,20 @@ Initializer `0x003F28D8` reads `-s`, `-m`, and `-j`, then calls constructor
 constructor's debug name at `0x0055EAC0` is `NewSuperPlayer`. Its initializer
 `0x003F6720` stores the three procedure numbers at actor offsets `0x40`,
 `0x44`, and `0x48`, respectively. Thus this script path stores 101 at `0x44`.
+
+Procedure 102 is table entry `0x8C9E`; its conditional body contains `CALL 57`
+with arguments 1 through 8, literal 104, name hash `0x00487E52`, and
+argument 10. A scan of the `n001a` main block and all 108 procedure blocks,
+masking the call variant bit, found no `CALL 102`. Procedure 102 is the only
+direct static caller found for procedure 57. The callback at `0x0040D860`
+that receives `-p=102` has not been traced to that procedure call.
+
+Procedure 57 is table entry `0x63D2`. Its `cmd_6592A7` at GCX offset
+`0x14CB9` creates actor hash `0xE4B84A` with `-m=argument 2` and
+`-p=arguments 5, 6, 7`. The `-p` option's field meaning and the runtime values
+of those arguments are not established. They do not prove a spawn transform
+or player-start position; the model and draw limits are in
+[`player_model.md`](player_model.md).
 
 Function `0x003F74C8` checks that the procedure number at actor offset `0x44`
 is nonnegative. It constructs a two-argument procedure call:

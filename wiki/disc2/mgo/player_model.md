@@ -29,6 +29,10 @@ or the visible player result.
 
 Procedure 57 supplies its second argument as option `-m` when it creates actor
 hash `0xE4B84A`. The native table maps that hash to constructor `0x0040AFC8`.
+Procedure 57's only direct static caller found in the `n001a` GCX is procedure
+102; no `CALL 102` appears in its main block or 108 procedures. The callback
+that receives the value 102 has not been traced to procedure 102, so this
+table path does not establish a live player creation.
 The constructor calls initializer `0x0040AE48` at `0x0040B0D0`; on its
 successful path, that initializer calls `0x0040BC38` at `0x0040AED8`.
 The model call at `0x0040BCA8` stores its result at motion sub-actor offset
