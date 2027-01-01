@@ -33,9 +33,32 @@ and writes `1` at `+0x38E`. Failure paths call UI helpers, but the
 available evidence does not assign host, list, or join meaning to these
 states.
 
-These are request-submission success paths. They do not identify the later
-consumer of the `0x4305` response or establish that the subsequent stage
-transition occurs.
+These are request-submission success paths. The later response-buffer copy
+is at native `ntmenu2` blob address `0x00360300` in
+[`orig/disc2/net_stages/ntmenu2.elf`](../../../orig/disc2/net_stages/ntmenu2.elf).
+The ELF has one `PT_LOAD` segment with file offset `0x1000`, wrapper virtual
+address `0x00266C00`, and file size `0x367800`. Its payload header gives the
+blob base `0x002DC000`. Thus blob VA `0x00360300` maps to wrapper VA
+`0x002EAF00` and file offset `0x85300`:
+
+```text
+file offset = 0x1000 + (0x00360300 - 0x002DC000) = 0x85300
+wrapper VA  = 0x00266C00 + (0x85300 - 0x1000) = 0x002EAF00
+```
+
+Wrapper VA `0x002EBF00` is a different location: it maps to file offset
+`0x86300` and blob VA `0x00361300`.
+
+At file offset `0x85300`, raw instruction `0x0C065122` calls resident
+`0x00194488`; its delay-slot instruction `0x8E040040` loads the actor handle
+from offset `+0x40`. The following instructions set the destination to actor
+offset `+0x50`, copy `0x10`-byte chunks through source offset `+0x2B0`, then
+copy the final four-byte tail. This verifies a `0x2B4`-byte response-buffer
+copy into the actor.
+
+This proves that `ntmenu2` consumes and copies the response buffer. It does
+not assign host, list, or join meaning to the data, prove a live session
+returns a successful payload, or establish the later match-start path.
 
 ## Response `0x4301`
 
