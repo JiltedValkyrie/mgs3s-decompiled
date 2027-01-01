@@ -17,6 +17,7 @@ for current per-binary extraction state.
   boot-time `init_n` request, and the open overlay-dispatch edge.
 - [Join and start path](mgo/join_start.md): slot-0 endpoint records,
   remote endpoint setup, and conditional stage-selection flow.
+- [Endpoint script search](mgo/endpoint_script_search.md): bounded scan of all 35 `STAGE_N.DAT` pages.
 - [Stage selection](mgo/stage_selection.md): `ntmenu2` initialization, operation `0x16`, stage arrays, and cleanup gates.
 - [Player model](mgo/player_model.md): model selector, actor setup, and conditional motion update.
 - [Title launch path](mgo/title_launch.md): selection-index path table, raw

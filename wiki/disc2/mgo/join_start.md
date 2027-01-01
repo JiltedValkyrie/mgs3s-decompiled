@@ -86,6 +86,43 @@ entry maps a command ID to `0x00190290` or a wrapper. A different command
 hash could still reach it through runtime table contents; that mapping
 remains unproven.
 
+## Observed request and result states
+
+The following send and receive functions are in
+[`stage_00180000.c`](../../../src/disc2/mgs3_n_main/auto/stage_00180000.c).
+`0x0018EE50` writes generic state values 0, 1, or 2 at
+`handle + 0x1108 + index * 4`; the source does not name them as match phases.
+
+| Slot | Message flow | State index | Observed writes |
+| ---: | --- | ---: | --- |
+| 0 | `0x2006` → `0x2007` | `0x0B` | Send success writes 1; reply writes 2; poll clears 2 to 0. |
+| 0 | `0x2008` → `0x2009` / `0x200B` | `0x0C` | Send success writes 1; reply completion writes 2; poll clears 2 to 0. |
+| 2 | `0x4300` → `0x4301` / `0x4303` | `0x15` | Send success writes 1; a completed result can write 2. |
+| 2 | `0x4304` → `0x4305` | `0x16` | Send success writes 1; parsed reply writes 2 and its result. |
+| 2 | `0x4310` → `0x4311` | `0x17` | Send success writes 1; reply writes 2 and its result. |
+
+Slot-0 senders `0x00191260` and `0x00191334` construct `0x2006` and
+`0x2008`. The `0x2006` reply handler `0x00190C60` stores its dword at
+`handle + 0x38F8` and writes state `0x0B = 2`; poller `0x00191300` then
+clears that state. For `0x2008`, a zero result in `0x2009` sets the pending
+flag at `handle + 0x3900` without writing state 2. A later `0x200B` reply
+while pending writes state `0x0C = 2` and clears the flag; poller
+`0x001913F8` clears the state.
+
+For slot 2, sender `0x00197590` sets state `0x15 = 1` after sending
+`0x4300`. Handler `0x00193CA8` handles `0x4301`: a zero result sets the
+pending flag at `handle + 0xE90C` and writes result 0; a nonzero result writes
+state `0x15 = 2` and its result. Handler `0x00193FD0` accepts `0x4303` only
+while that flag is set, then writes state `0x15 = 2` and its result and clears
+the flag. Sender `0x00197700` sets state `0x16 = 1` for `0x4304`;
+handler `0x00194090` parses the `0x4305` response buffer and writes state
+`0x16 = 2` with its result. Sender `0x00194498` sets `0x17 = 1` for `0x4310`;
+handler `0x00194838` writes `0x17 = 2` and its result for `0x4311`.
+
+These are observed request and result writes only. No source assigns these
+messages or state values match-start semantics, and no handler-to-stage-loader
+or handler-to-match-start caller edge is proven.
+
 ## Slot-2 response and stage selection
 
 The `ntmenu2` callers at `0x002E4968` and `0x002E6EB8` submit empty
