@@ -172,9 +172,8 @@ Disc 2 manifest lists `init_n` as zero-based `STAGE_N.DAT` entry 1 and records
 its extracted image as
 [`orig/disc2/net_stages/init_n.elf`](../../../orig/disc2/net_stages/init_n.elf).
 
-This proves that the resident boot worker requests `init_n` through the stage
-loader path. The decompiled trace does not close the asynchronous decoder
-completion edge to the overlay's execution entry.
+The archive and resident code identify the first actor that the `init_n` main
+script can call. The scheduler timing and the later stage choice remain open.
 
 ## Asynchronous loader queue and open overlay handoff
 
@@ -290,18 +289,6 @@ later call cannot have its new state consumed by the earlier call in the same
 callback invocation. This proves a static handler-string-to-stage-request
 route, but not a live handoff for a specific completion.
 
-The raw handler table proves that MGO has a native dispatch target for token
-`0x37C884`, and the `ntmenu2` GCX contains that token as noted in
-[`stage_selection.md`](stage_selection.md). It does not prove that the live
-`init_n` completion leaves that token at the parser cursor in `0x00288CFC`,
-that handler `0x0011B720` executes on that completion, or that a later
-`0x001049D0` pass reaches `0x00106F40`. The actual completion-to-script and
-script-to-stage-request path remains open.
-
-The queue operations and completion flag prove request management after the
-decoder poll. They do not prove decoded overlay execution. The completion-to-
-overlay handoff remains open.
-
 Sources: `src/disc2/mgs3_n_main/auto/stage_00100000.c` at
 `0x00104768`, `0x00106E78`, `0x00106EF8`, `0x00106F40`, `0x00104650`,
 `0x00121720`, `0x00122568`, `0x00122808`, `0x00122890`, `0x001228B0`,
@@ -315,14 +302,89 @@ Sources: `src/disc2/mgs3_n_main/auto/stage_00100000.c` at
 `0x00125F40`, and
 `0x00106ED0`-`0x00106EF4`.
 
+## Disc 2 entry 1 and the first `init_n` actor
+
+The [Disc 2 manifest](../../../symbols/disc2_manifest.json) names entry 1
+`init_n`. Its byte range in `MGS/NET/STAGE_N.DAT` is `[0x30F800, 0x414000)`.
+Section offsets below refer to the archive. Tag offsets refer to the inflated
+section. The [stage extractor](../../../tools/extract_elf.py) returns the type-1
+payload. The [Disc 2 wrapper](../../../tools/extract_disc2.py) supplies the ELF
+header and the synthetic base `0x00266C00`.
+
+| Section start | Section marker | Tag index | Tag | Inflated offset | Bytes |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| `0x310000` | `0x7F010000` | 2 | `0x01165D27` | `0x0` | `0x268000` |
+| `0x40F800` | `0x7F000002` | 7 | `0x02180720` | `0x12380` | `0x4D0` |
+
+The first payload matches [`init_n.elf`](../../../orig/disc2/net_stages/init_n.elf)
+at file offsets `[0x1000, 0x269000)` byte for byte. The resident parser compares
+the section marker at `0x00102158` and calls `0x00101BD0` at `0x00102170` with
+destination `0x002DC000`. The following tag `0x7E0FF0BF` selects the compressed
+path at `0x00101C24`. Worker `0x001011D8` calls `0x00100EB8` at `0x00101294`,
+which sets the output pointer at `0x00100F7C` and calls `0x0017F498` at
+`0x0010106C`. Overlay runtime VA equals `0x002DC000 + file offset - 0x1000`.
+For [`mgs3_n_main.elf`](../../../orig/disc2/net/mgs3_n_main.elf), resident file
+offset equals VA minus `0x000FF000`.
+
+On the completion path, `0x001047C0` calls `0x00103738`, which calls
+`0x00104C18` at `0x00103758`. The overlay header at file offset `0x1000` holds
+the load address, BSS bounds `[0x00543DF0, 0x0054ED9C)` and actor table pointer
+`0x002DC018`. The resident routine clears that BSS range, stores the table
+pointer at `0x002C6C08` and writes the count from `0x00104BE0` to `0x00229538`.
+The table contains 11 entries before the zero function pointer.
+
+The worker calls `0x001269D8` at `0x00100578`. It registers type 2 handler
+`0x00126988` at `0x00126A0C` and selects script ID `0x180720` at `0x00126A20`.
+Parser call `0x00102500` reaches `0x00123710`, which looks up the type and calls
+its handler at `0x00123788`. The low 24 bits of tag `0x02180720` match that ID,
+so `0x001269AC` calls `0x00125B98`. The following offsets are relative to the
+1,232-byte `init_n` script `180720.gcx`.
+
+1. `0x001258A8` scans to the sentinel at `+0x18`. The base at `+0x1C` plus
+   `0x18` gives `+0x34`. The word there gives the main cursor
+   `+0x34 + 8 + 0x2FD = +0x339`, stored at `0x00288CFC` by `0x00125D6C`.
+2. `0x00125F20` reads `8E 89 01` via `0x00124DE8`. Main starts at `+0x33C`
+   with expression `3D 12`. The nested block at `+0x342` begins with `8B`.
+   The evaluator calls `0x00126B58` at `0x00126014` and enters the nested
+   block through `0x00125E40` at `0x00126C74`.
+3. Bytes `69 C9 2B 08 04 06 54 EB 92 00` at `+0x343` select command
+   `0x082BC9` and actor hash `0x92EB54`. Handler `0x0011B870` reads the hash
+   and calls `0x00104C70` at `0x0011B898`. It searches the installed table via
+   `0x00125A40`. The pair at overlay file offset `0x1048` (VA `0x002DC048`)
+   maps that hash to `0x002FE598` (file offset `0x23598`). The nonzero lookup
+   reaches `jalr v0` at resident VA `0x0011B8D0` (file offset `0x1C8D0`).
+
+## Conditional `init_n` request for `ntmenu2`
+
+The `init_n` main block contains an `if` at GCX `+0x473` with command
+`0x000D86`. The table at resident VA `0x0023A4C8` maps it to `0x00126D28`.
+The condition at `+0x479` is `37 19 10 00 14 C1 AC A0`. The operand decoder
+at `0x001262E8` selects base `0x00288D18` plus `0x14` and reads a byte via
+`0x00126268`. Token `C1` gives zero at `0x00124F04`. Operator `AC` selects
+`0x00126AD4` via the table at `0x0026CCA0` and tests for inequality.
+Helper `0x00126C98` selects the nested block when the condition is true.
+That block contains `65 98 E3 8B 00` at `+0x482`. Command `0x8BE398` maps
+to `0x00126E40`, which returns 1. The VM exits on that value at `0x00126064`.
+
+Fallthrough resumes at `+0x48A`. After two actor commands and an expression,
+GCX `+0x4A6` contains `6D 1C 84 C8 37`, the stage command `0x37C884`.
+The string at `+0x4AE` is `ntmenu2` and option `-r` at `+0x4B6` supplies
+`r_menu_n`. The decoded request is `ntmenu2 -r r_menu_n`. The next bytecode
+boundary at `+0x4C4` is the main block terminator.
+
+The value of `0x00288D2C` at the branch and the scheduled activation of both
+overlays remain unverified. A live trace would need to show the `init_n` actor
+call, fallthrough at `+0x473`, the state checks in `0x0011B720`, a later call
+through `0x001049D0` to `0x00106F40` and dispatch into the `ntmenu2` payload.
+Lobby entry remains open.
+
 ## `n001a` remains a later selection path
 
 The manifest lists `n001a` as zero-based `STAGE_N.DAT` entry 7. The traced
 `ntmenu2` script path to `n001a` is described in
 [`stage_selection.md`](stage_selection.md): procedure 6 issues the stage
 command only when the selected stage byte is 1. This is a separate, later
-selection path. No startup edge from `init_n` to `ntmenu2` or from the worker
-to `n001a` is established here.
+selection path. Its execution depends on the later menu state and stage choice.
 
 A raw scan of all 69 extracted ELF files under `orig/disc2` (112,302,588
 bytes total) found one direct JAL to `0x00104650`: file offset `0x15CC` in
