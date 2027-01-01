@@ -55,6 +55,60 @@ slot. The generated function has PIC and unreachable-block warnings. Mode 2
 also calls `0x0018EE98`, which clears 18 connection-state records. These
 operations do not name the selected endpoint's role.
 
+## Transmit route interface selector
+
+The route in `0x001E3A90` passes its transport context at `context + 0x20`
+to `0x001BA4C0`. When route flag `0x10` is set, `0x001BA4C0` calls
+`0x001A3160` with that input pointer plus `4`. The other route branch takes
+its parent from route state `+0x48`. This route input is not traced back to a
+particular MGO message or `0x2003` endpoint record.
+
+`0x001A3160` tries three selectors in order and stops at the first non-null
+node: `0x001A2E18`, `0x001A2F08`, then `0x001A2FD8`. A node links to its
+record at `+0x00`, optional string at `+0x04`, mask record at `+0x08`, parent
+at `+0x0C`, and next node at `+0x10`. `0x001A24D0` registers each node under
+its parent and writes record type `0x12` at record `+0x01`.
+
+- `0x001A2E18` walks parents from `0x002403E0` through parent `+0x04`,
+  skipping a parent whose `+0xC0` is `0x001A2448`. It matches record type
+  byte `+0x01` to input byte `+0x01`, then returns the node if
+  `0x001ECF18(input, record, *input)` returns zero. Only when that record
+  comparison fails and parent flag `parent+0x30 & 2` is set does it check the
+  node string at `+0x04`; that string must be non-null and non-empty, then
+  `0x001ECF18(string, input, *string)` must return zero to return the node.
+- `0x001A2F08` only checks parents with `parent+0x30 & 0x10` set and also
+  skips `+0xC0 == 0x001A2448`. It matches the same type byte, then skips a
+  node if its string pointer at `+0x04` is null. A non-null string is passed
+  as `0x001ECF18(input, string, *input)`; the node is returned only when
+  that call returns zero.
+- `0x001A2FD8` first has a direct-index case: input byte `+0x01` is `0x12`,
+  the 16-bit value at input `+0x02` is in `1..0x002403CC`, and the indexed
+  parent in `0x002403D4` does not have `+0xC0 == 0x001A2448`. It returns the
+  paired node from `0x002403D0`. The raw EE instructions at
+  `0x001A3000`–`0x001A304C` load the type byte with `lbu`, the index with
+  `lhu`, check the count, then check the indexed parent's `+0xC0` callback.
+  Otherwise it checks matching type bytes and compares the input bytes from
+  `+0x02` against record bytes from `+0x02` under the mask at node `+0x08`.
+  `0x001AF2E0` breaks ties between matching masks; its comparison meaning is
+  not assigned here.
+
+Registration assigns parent ordinals at `+0x2C` and stores parallel parent
+and node pointers in `0x002403D4` and `0x002403D0`. The known registration
+sites install `0x001A3DD8` through `0x001A4810`, `0x001A4DF8` through
+`0x001A4D08`, and `0x001A7848` through `0x001A5580` / `0x001A7C60`.
+After selection, `0x001BA4C0` loads the parent from node `+0x0C` and
+dispatches through parent `+0xC0`. The direct-index rule can therefore pick
+a registered parent by the 16-bit value at route input `+0x02`; the source does not
+show which value a concrete MGO connection supplies there. The input type,
+index, masks, and optional strings are route-key data, not proven meanings
+for the `0x2003` endpoint records.
+
+Source: `src/disc2/mgs3_n_main/auto/stage_00180000.c` functions
+`0x001A24D0`, `0x001A2E18`, `0x001A2F08`, `0x001A2FD8`, `0x001A3160`,
+`0x001A4810`, `0x001A4D08`, `0x001A5580`, `0x001A7C60`, and
+`0x001BA4C0`; `src/disc2/mgs3_n_main/auto/stage_001c0000.c` function
+`0x001E3A90`.
+
 An exact address search across the Disc 2 resident, `ntmenu2`, and `m001a`
 source found no direct caller of `0x00190290` beyond its definition. Its
 runtime or script caller, the key value, the record's role, and any handoff
