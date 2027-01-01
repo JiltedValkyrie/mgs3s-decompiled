@@ -22,14 +22,14 @@ No operation-specific payload writes appear in this request builder.
 
 ## Observed `ntmenu2` callers
 
-At `ntmenu2` address `0x002E4968`, the actor's handle at offset `0x40` is
-passed to the `0x4300` request function. Immediate success clears actor word
-`+0x74` and writes `2` at `+0x7A`. A second `0x4300` call is at
+At `ntmenu2` address `0x002E4968`, the actor's outer context pointer at offset
+`0x40` is passed to the `0x4300` request function. Immediate success clears
+actor word `+0x74` and writes `2` at `+0x7A`. A second `0x4300` call is at
 `0x002E6EB8`; its success path clears `+0x22E4` and writes `1` at `+0x22EA`.
 
-At `ntmenu2` address `0x002EAD68`, the actor's handle at `+0x40` is passed
-to the `0x4304` request function. Immediate success clears `+0x388`
-and writes `1` at `+0x38E`. Failure paths call UI helpers, but the
+At `ntmenu2` address `0x002EAD68`, the actor's outer context pointer at
+`+0x40` is passed to the `0x4304` request function. Immediate success clears
+`+0x388` and writes `1` at `+0x38E`. Failure paths call UI helpers, but the
 available evidence does not assign host, list, or join meaning to these
 states.
 
@@ -50,9 +50,9 @@ Wrapper VA `0x002EBF00` is a different location: it maps to file offset
 `0x86300` and blob VA `0x00361300`.
 
 At file offset `0x85300`, raw instruction `0x0C065122` calls resident
-`0x00194488`; its delay-slot instruction `0x8E040040` loads the actor handle
-from offset `+0x40`. The following instructions set the destination to actor
-offset `+0x50`, copy `0x10`-byte chunks through source offset `+0x2B0`, then
+`0x00194488`; its delay-slot instruction `0x8E040040` loads the outer context
+pointer from actor offset `+0x40`. The following instructions set the
+destination to actor offset `+0x50`, copy `0x10`-byte chunks through source offset `+0x2B0`, then
 copy the final four-byte tail. This verifies a `0x2B4`-byte response-buffer
 copy into the actor.
 
@@ -94,6 +94,68 @@ The zero-result fields consume `0x106` bytes after the 4-byte result, for a
 total of `0x10A` parser bytes including the result. The destination buffer
 remains `0x2B4` bytes. The handler then marks operation
 `0x16` complete (state 2) and stores the result at handle offset `0x1204`.
+
+## Slot-2 transport and reply route
+
+The three `ntmenu2` callers above pass the outer context pointer from actor
+`+0x40` to the resident request builders. The resident builders at VA
+`0x00197590` and `0x00197700` (inner ELF file offsets `0x98590` and
+`0x98700`) address slot 2
+through `fcn_001901E0(context, 2)`, which is the slot at context offset
+`0x1070`. The builders write only the packet ID before finalising the request;
+their packet body is empty.
+
+The outbound chain is `0x0018F100` -> `0x00199548` -> `0x00199708` ->
+`0x001BCDF0` -> `0x001BD070` -> endpoint callback `+0xC4` at
+`0x001D1CF0` (file offsets `0x90100`, `0x90548`, `0x90708`, `0xBDDF0`,
+`0xBE070`, and `0xD2CF0`). The static `(node key 2, record key 1)` callback
+candidate `0x001E2790` (file offset `0xE3790`; see
+[`join_start.md`](join_start.md)) has an operation-9 branch that passes the
+outgoing buffer chain to `0x001D4228` (file offset `0xD5228`) and then to
+`0x001DF728` (file offset `0xE0728`). `0x001D4228` appends or copies those
+buffers into the provider queue rooted at endpoint offset `+0x80`. The
+recovered source does not identify `0x001DF728`'s full semantics.
+
+The resident receive loop is `0x0018E9E8`. Its slot-index branch calls
+`0x00192300` only when the slot index is 2. The raw call is JAL word
+`0x0C0648C0` at VA `0x0018EC34`, inner ELF file offset `0x8FC34`. Dispatcher
+`0x00192300` reads the message ID from slot 2 and routes `0x4301` to
+`0x00193CA8`, `0x4303` to `0x00193FD0`, and `0x4305` to `0x00194090`
+(file offsets `0x93300`, `0x94CA8`, `0x94FD0`, and `0x95090`). The first two
+handlers update operation `0x15` state and result. The `0x4305` handler reads
+the result and, when it is zero, parses its fields into the `0x2B4`-byte
+buffer at context offset `+0x6F50`; it then marks operation `0x16` complete
+and stores the result. This proves the request/reply packet route on slot 2.
+
+These offsets use `orig/disc2/net/mgs3_n_main.elf`, whose sole `PT_LOAD`
+maps file offset `0x1000` to VA `0x00100000`. The formula is
+`file = 0x1000 + (VA - 0x00100000)`. Raw bytes at file offsets `0x94CA8`
+and `0x94FD0` begin `D0 FF BD 27`, matching the handler starts above.
+
+An inbound slot-0 `0x2003` message is separate; no paired request is proven.
+Slot 0's `0x00190878` dispatcher reaches `0x00190A58`
+(file offsets `0x91878` and `0x91A58`), which stores up to 200
+records at context offset `+0x1378`, with count at `+0x1374` and stride
+`0x30`. The generic connection helper `0x0018F288` can use a selected record's
+address at row `+0x19`, port at `+0x2A`, and slot selector at `+4` to open an
+endpoint through `0x0018E7B0`/`0x0018E528` (file offsets `0x8F288`,
+`0x8F7B0`, and `0x8F528`). The available source does not identify which
+`0x2003` row, if any, populates the slot-2 endpoint at outer context `+0x1070`
+used by these `ntmenu2` callers.
+
+On the static `(node key 2, record key 1)` callback candidate `0x001E2790`,
+operation 4 passes its
+address argument to `0x001D77C8` (file offset `0xD87C8`). That helper checks
+the `0x10`-byte, family-2 address and associates it through `0x001D8718`
+(file offset `0xD9718`). This proves the callback candidate's operation-4
+route structure, but not runtime reach. The source does not label the remote
+endpoint as a central server or player host, and this path shows no
+bind/listen/accept operation.
+
+The response handler's operation-state update and the documented `ntmenu2`
+response-buffer copy do not establish a later match-start transition. The
+row-to-slot-to-`ntmenu2` connection mapping and the reply-to-match-start edge
+remain unresolved.
 
 ## Unresolved network semantics
 

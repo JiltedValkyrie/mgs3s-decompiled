@@ -34,12 +34,22 @@ the generic sender takes its type from the message object.
 
 ## Remote endpoint setup
 
-The selector at `0x001907C8` obtains `handle + 0x1370` as the batch base
-through `0x001911C8`. Records start at `handle + 0x1378` and use stride
-`0x30`. The selector compares the dword at `handle + 0x137C + index * 0x30`
-(batch-base `+0x0C`, record `+0x04`) with a key, then returns the requested
-ordinal match. The function at `0x00190290` passes that record index to
-`0x0018F288`.
+`0x001911C8` returns `handle + 0x1370` while the batch flag is clear. The
+records begin at `handle + 0x1378` and use stride `0x30`. `0x001907C8`
+compares each row's dword at `handle + 0x137C + index * 0x30` (row `+0x04`)
+with its lookup key, then returns the requested ordinal among matching rows.
+`0x00190290` passes that row index to `0x0018F288`. The latter uses the same
+row `+0x04` dword as the output slot index, computing the slot pointer as
+`handle + 0x1050 + slot * 0x10`; it passes that pointer and the row's `+0x19`
+and `+0x2A` fields to `0x0018E7B0`. These edges do not establish which
+`0x2003` row, if any, populates slot 2 at outer context `+0x1070`.
+
+The generated source locations are `stage_00180000.c` functions
+`0x001911C8`, `0x001907C8`, and `0x00190290`, and
+`r5900/shimmed_00180000.c` function `0x0018F288`. In
+`orig/disc2/net/mgs3_n_main.elf`, the sole `PT_LOAD` maps `.text` from VA
+`0x00100000` at file offset `0x1000`; the corresponding raw file offsets are
+`0x912C8`, `0x907C8`, `0x90290`, and `0x8F288`.
 
 `0x0018F288` in `shimmed_00180000.c` passes the selected record's field at
 `handle + 0x1391 + index * 0x30` and its 16-bit field at

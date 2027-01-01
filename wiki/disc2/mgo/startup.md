@@ -53,6 +53,12 @@ nonzero) and result query `0x001977B8` returns zero. That branch calls
 request builders do not establish packet purpose or a live path to procedure
 6. See [`request_response.md`](request_response.md) for the packet fields.
 
+These offsets use the single `PT_LOAD` segment in
+[`ntmenu2.elf`](../../../orig/disc2/net_stages/ntmenu2.elf): file offset
+`0x1000` maps to wrapper VA `0x00266C00`, with file size `0x367800`. Thus
+`file offset = 0x1000 + (wrapper VA - 0x00266C00)`. This yields `0x7ED68`,
+`0x812B8`, and `0x85168` for the three call sites above.
+
 ## Worker startup
 
 The inner `mgs3_n_main.elf` image has entry address `0x00100008` in
