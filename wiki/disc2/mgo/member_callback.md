@@ -123,6 +123,58 @@ two-argument block. Direct native calls to `0x003F74C8` occur at `0x003F72C8`
 and `0x003F73DC`. These facts establish callback registration and invocation;
 the initialization and transition conditions for those paths remain open.
 
+### Procedure 101 call to procedure 62
+
+Disc 2 `MGS/NET/STAGE_N.DAT` is at LBA 5589. Its zero-based entry 7 is
+`n001a`, with archive-relative byte range `[0x171B000, 0x1B39000)`. The
+archive-relative encrypted/compressed block for its type-`0x02` cache
+section is `[0x182F000, 0x1A60756)`. After decrypt/inflate, GCX hash
+`0x180720` occupies section-relative span `[0x4CC630, 0x4E4730)` within
+the inflated type-`0x02` cache section (98,560 bytes; MD5
+`abc143369ec79c6d8ba3455e42347d19`). The repository's Disc 2 extraction
+script names this archive in
+[`tools/extract_disc2.py`](../../../tools/extract_disc2.py); the checked-in
+native stage overlay is
+[`orig/disc2/net_stages/n001a.elf`](../../../orig/disc2/net_stages/n001a.elf).
+The GCX script is not stored as a separate repository file.
+
+Procedure 101 occupies GCX byte span `[0x17542, 0x1757A)`. At `0x17560` it
+tests command hash `0xC08865`; the true branch calls procedure 62 at `0x1756D`
+with argument 1 and literal `0x66` (102). Procedure 62 occupies
+`[0x1532F, 0x15600)`. When its `0xC08865` condition is true, it passes the
+inline Japanese literal `ホストなのでいろいろやります！` to command
+`0x082BC9`. The command's output and display effect are unknown. It then
+switches on raw GCX variable `0x190010FC`, shown by the decompiler as
+`$var:varbuf_0x10FC`, for cases 0 through 4.
+
+Each case issues command hash `0x190342` with parameters `M`, `t`, `m`, `e`,
+and `p`. Parameter `M` calls procedure 48 with argument 1; `m` receives
+argument 1; and `p` receives argument 2. The `t` value is argument 1 in case
+0, calls command `0x32977D` with argument 1 in several branches, and calls
+`0xFCA54F(3)` in one branch. These command hashes remain unnamed here. The
+`e` values reference these GCX resource spans:
+
+| GCX file offset | Table index | Data offset | GCX byte span | Size |
+| --- | ---: | ---: | --- | ---: |
+| `0xAD00` | 1874 | `0x8CC4` | `[0xAD00, 0xAD30)` | 48 bytes |
+| `0xAD70` | 1877 | `0x8D34` | `[0xAD70, 0xAD90)` | 32 bytes |
+| `0xAD90` | 1878 | `0x8D54` | `[0xAD90, 0xADB0)` | 32 bytes |
+| `0xADF0` | 1881 | `0x8DB4` | `[0xADF0, 0xAE0C)` | 28 bytes |
+| `0xAE0C` | 1882 | `0x8DD0` | `[0xAE0C, 0xAE2C)` | 32 bytes |
+| `0xAE2C` | 1883 | `0x8DF0` | `[0xAE2C, 0xAE4C)` | 32 bytes |
+| `0xAE4C` | 1884 | `0x8E10` | `[0xAE4C, 0xAE6C)` | 32 bytes |
+| `0xAE6C` | 1885 | `0x8E30` | `[0xAE6C, 0xAE8C)` | 32 bytes |
+| `0xAE8C` | 1886 | `0x8E50` | `[0xAE8C, 0xAE94)` | 8 bytes |
+
+The resource table begins at GCX offset `0x1CC`; its entries are offsets
+relative to the data block base at `0x203C`. Adding that base gives the GCX
+file offsets and spans listed above. The resources decode to arrays of
+32-bit values, not readable Japanese or English labels. Their value semantics
+and backing text remain unknown. This procedure 101-to-62 trace does not
+establish a stage load or match start. No retail manual lobby label is
+established by these procedure or
+resource records.
+
 ## Callback state gates
 
 Resident helper `0x00174850` returns `u32(0x0028D50C) & 1`. This is established
