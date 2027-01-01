@@ -161,6 +161,24 @@ from the input switch can be current before a same-frame type-0 damage request
 is submitted. If those requests are `8` and `0x0D`, respectively, the source
 priority bytes keep `8` current for that arbitration pass.
 
+The other direct effects established in this mode `0x0D` branch are numeric:
+
+- Selected ID `0x00`, when global `0x275750` is positive, deselects, writes
+  `-1` to equipment slot 0, and adds `2000` to global `0x275750`.
+  Source: `sub_002C5580`.
+- Selected ID `0x03` attempts ration restore; a full-health request does not
+  consume a ration. Source: `sub_002C5580` -> `sub_002C64F8`.
+- Selected ID `0x09` clears the equipment entry at the card cursor, clears
+  progress `0x82`, deselects, clears `0x2756E0`, requests sound `8`, and marks
+  HUD dirty bit `0x10`. Source: `sub_002C5580`; progress writer
+  `sub_002D2150`.
+- Selected ID `0x0F` clears context flag `0x40` and requests sound `8`.
+  Source: `sub_002C5580`; player-context accessor `sub_002C97D8`.
+
+These are direct selected-ID effects from the confirm switch. They do not map
+all candidate IDs to use effects: the remaining selected-ID branches and their
+related actor updates still need source links.
+
 ## Reset/default proof from original ELF
 
 `2C4420` returns menu/header274F00; `2C4430` returns working game state274F38.
