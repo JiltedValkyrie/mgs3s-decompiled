@@ -686,6 +686,92 @@ The receiver checks for duplicate packet sequence numbers separately at
 `0x00170DC0 to 0x00170E18`. It uses the sequence at peer `+0x2A` and the
 bitmask at `+0x2C`. Type 2 skips this check at `0x00170DB8`.
 
+### Peer datagram records
+
+Both the listener at `0x0016F68C` and a matched peer at `0x0016F7C4` pass the
+received byte count to `0x00170D68`. These addresses refer to the expanded
+PAL `orig/disc2/net/mgs3_n_main.elf`. After the outer byte exchanges, each
+datagram has a little-endian 16-bit sequence, a body and the ten-byte check.
+A body may contain several records. A stream write at `0x00172A68` queues
+one record via `0x00170D08`. The sender at `0x00170430` takes the sequence
+from slot `+0x28` and increments it at `0x00170828` before the socket send.
+
+The header exchange at `0x00170180` starts with the complete byte count.
+Each step multiplies by `0x5D588B65` and adds one modulo 2 to the power 32.
+The upper 16 bits select a byte by remainder. The first two steps select
+from byte 2 to the end and XOR those bytes into bytes 0 and 1 respectively.
+The next two select from the whole datagram and swap with bytes 0 and 1.
+The receiver at `0x00170228` undoes the swaps before the XORs.
+
+At `0x00170DC0` the receiver subtracts slot `+0x2A` from the sequence
+modulo 65536. Differences from `0x4000` through `0xBFFF` indicate compression.
+Toggling the top bit gives the ordinary difference. Values above 256 and
+duplicates in the low 32 positions are rejected. The ten-byte check covers
+the original sequence including any compression marking and the transformed
+body. Each MD5 input starts with the four little-endian check bytes. The
+first includes the packet up to the trailer, the second includes the first
+digest. Bytes 10 to 15 of the result are XORed into bytes 0 to 5. Below
+state 8 the initial check word is `0x4B58DE69` and the initial body word is
+`0xA7103C2F` (`0x00170844`, `0x00171778`). The fallback uses the slot words.
+
+In states 8 and above a matching check at `0x00170E74` also loads the stream
+handle at peer `+0x30` in the delay slot at `0x00170E78`. If non-negative,
+`0x0017175C` to `0x00171774` releases it through `0x001729E0` and stores
+`-1` at `+0x30`. A valid stream loses one reference and a zero count clears
+its flags at `0x001729F8` to `0x00172A0C`. This precedes window advancement
+and expansion. A caller that separates packet decoding from stream lifetime
+must handle the release even if expansion then fails.
+
+On a match, `0x00170E94` removes the compression marking. The receive mask
+at `+0x2C` advances past contiguous received sequences. Differences of at
+least 32 first move the base to place the packet at bit 31
+(`0x00171694` to `0x0017171C`). The EE variable word shift takes the low
+five bits of its count. A type-2 listener skips this window and the
+compression test. At `0x0016FF10` and `0x0016FFB8` one multiply-add step
+on the low 15 sequence bits is XORed into the initial body word.
+Successive little-endian words are XORed with that value, then each plain
+word is added to it modulo 2 to the power 32. Only the remaining bytes
+of a partial last word belong to the body.
+
+The send path at `0x00170748` tests slot flag `0x200` for states at least
+8. It toggles sequence bit 15 only if compression shortens the body.
+The receiver at `0x00170F48` expands after the packet check and window
+update. The output limit at `0x0016FF04` is `0x800` bytes. The bit reader
+at `0x001824D0` takes the most significant bit first. At `0x00182C8C`
+a one introduces an eight-bit literal. A zero introduces a nine-bit
+dictionary index. Index zero ends the data. A nonzero index takes a
+four-bit count plus two. Copies can overlap. The circular dictionary
+has 512 entries and starts writing at index 1 with the zero seed length
+in the PAL image at `0x0023BE78`.
+
+The sender at `0x00172180` and iterator at `0x00172750` to `0x00172864`
+use the following fields. No alignment padding separates wire records.
+
+| Field | Bytes | Meaning |
+| --- | ---: | --- |
+| Tag | 2 | Little-endian, low 12 bits identify the stream |
+| Payload length | 1 or 2 | Little-endian, two bytes when tag bit `0x2000` is set |
+| Serial | 0 or 1 | Present when tag bit `0x1000` is set |
+| Data | Payload length | Bytes of the current record only |
+
+Tag bit `0x4000` selects an acknowledgement. With bit `0x8000` a matching
+one-byte acknowledgement can carry timing data (`0x0017117C`).
+For numbered data, `0x001714A8` queues the acknowledgement before testing
+for old or duplicate records. The merge at `0x0017155C` retains an earlier
+copy of an equal serial. At `0x00171608` bit `0x8000` on unnumbered data
+updates loss counters. With stream flag 2, unnumbered data is ignored
+if the packet falls behind another packet already in the receive mask.
+
+At `0x00170FFC` through `0x00171028` only unread numbered records survive
+into the next packet. The stream lookup uses the slot and 12-bit number
+at `0x0016FAF8`. Guest and incoming stream 0 use flags 3 at `0x00170BB8`
+and `0x00170C2C`. Listener stream 0 uses flag 1 at `0x00170CDC`.
+For ordered numbered data, `0x00172EF8` and `0x00172FB4` require the serial
+at stream `+0x0E` and advance it by one on selection. A read at
+`0x00173100` consumes at most the bytes left in this record. Successive
+reads can split one command, as in the listener at `0x00171D30`.
+They do not cross into another command.
+
 ## Logical receive slots
 
 All three receive slots use the same outer frame parser, but dispatch to

@@ -5,8 +5,16 @@
 | Topic | Verified client behaviour |
 | --- | --- |
 | [DNAS and service entry][service] | The root lobby path requires a non-negative session word. |
+| [Lobby image][profile] | Page 1 of `0x4104` completes operation 16. |
+| [Port check reply][port] | State 33 polls operation 40 separately from its signed result. |
+| [Slot 2 room list][rooms] | Each 45-byte record supplies a 52-byte row for selection. |
 | [Command 11, group 0][group] | Each field has a separate receipt flag. The menu consumes `0x36`. |
+| [UDP peer records][peer] | Reads stop at record ends. Ready checks can release stream 0. |
 
+[profile]: disc2/mgo/match_creation.md#lobby-image-and-pages
+[port]: disc2/mgo/service_auth.md#port-check-reply
+[rooms]: disc2/mgo/request_response.md#room-list-responses
+[peer]: disc2/mgo/network_transport.md#peer-datagram-records
 [service]: disc2/mgo/service_auth.md
 [group]: disc2/mgo/guest_join.md#waiting-for-the-selection-index
 
@@ -19,6 +27,11 @@ the port check.
 
 The policy and account path can reach slot 0. No authorised live service,
 exchange or DNAS key has been verified. See the [service gates][service].
+
+## Slot 2 replies
+
+The [lobby readers][profile] write one image at handle `+0x6840`. The
+[port check reader][port] records both completion and a signed result.
 
 ## Group 0 data
 

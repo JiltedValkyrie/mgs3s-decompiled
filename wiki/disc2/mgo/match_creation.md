@@ -40,6 +40,44 @@ A nonzero poll advances the lobby to state 3 at `0x00359228 / 0x7E228`. Menu
 index 2 can then call the `NewOLMCreateGame` factory at `0x003594D0 / 0x7E4D0`.
 The factory and scheduler gates are in [join and start](join_start.md).
 
+### Lobby image and pages
+
+The request at `0x001970E0..0x001970F0` finalises `0x4100` without appending a
+body. Reader `0x00192898` checks `0x4101` at `0x001928D8`. Its destination B
+is the handle plus `0x6840` (`0x00193060`). The fixed reads below consume
+`0x228` bytes. Wire halfwords and words are big-endian (`0x00199DF8` and
+`0x00199EA0`). B holds little-endian values.
+
+| Body offset | B offset | Data | Resident VA |
+| --- | --- | --- | --- |
+| `0x00`, `0x04` | `0x00`, `0x04` | Word, 16 bytes | `0x001928F0..0x00192910` |
+| `0x14`, `0x18` | `0x18`, `0x1C` | Word, 16 bytes | `0x00192920..0x00192944` |
+| `0x28` | `0x2E` | Four halfwords | `0x00192954..0x001929A4` |
+| `0x30` | `0xB8` | Word | `0x001929B4..0x001929BC` |
+| `0x34`, `0x38` | `0xC8`, `0xD0` | Two words widened to uint64 | `0x001929D0..0x00192A18` |
+| `0x3C`, `0x17C` | `0x588`, `0x6C8` | `0x140` bytes then `0x20` bytes | `0x00192A08..0x00192A34` |
+| `0x19C`, `0x1DC` | `0x38`, `0x78` | Two groups of 16 words | `0x00192A44..0x00192AA0` |
+| `0x21C`, `0x224` | `0xBC`, `0xC4` | Two words then one word | `0x00192AA8..0x00192AD8` |
+
+`0x00199FD8..0x0019A02C` copies each byte field in full and terminates it.
+The next field replaces the zero at B `+0x6C8`. Zeros at `+0x14`, `+0x2C`
+and `+0x6E8` remain. The first word is stored even when nonzero and the
+reader returns at `0x00192B08` without completing operation `0x10`.
+
+`0x001923DC..0x001923E4` dispatches `0x4104` through `0x0019243C` to
+`0x00192B18`. The branch for `0x4105` instead calls `0x00193318` at
+`0x0019242C`. The `0x4104` body uses `0x25C` bytes.
+
+- `0x00192B78..0x00192B90` accept a big-endian word of 0 or 1 as the page.
+- `0x00192BC0..0x0019302C` place five rows at B `+0xD8 + page * 0x258`.
+  Each `0x78`-byte row has two words, two halfwords and 27 words.
+- `0x00193038..0x0019304C` complete operation `0x10` on page 1. The test
+  uses the index alone. The sender and any separate page request remain unknown.
+
+These sizes describe the fields read. The receive buffer is cleared at
+`0x00199258` and the scalar readers check capacity independently of the
+declared length. Live body lengths remain unknown.
+
 ## Loading the settings
 
 The create actor dispatches through `0x00360D78`. In state 0 it calls

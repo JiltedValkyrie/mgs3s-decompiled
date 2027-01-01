@@ -182,3 +182,26 @@ is below `0x1771` at `0x00357A1C`,
 selects state 42 at `0x00357AA8`. State 42 calls `NewOLMLobbyMenu(0)` at
 `0x00357F48`. The [lobby request](match_creation.md#lobby-operation-0x10)
 uses slot 2. Which server records lead to this route during play remains unknown.
+
+## Port check reply
+
+The [request fields](network_transport.md#endpoint-data-on-slot-2) come from
+the menu root. The jump table at `0x00612144` selects handlers for tags
+`0x2102` to `0x2106` at `0x0036DC90`. The address formatter at
+`0x0036DE34..0x0036DE50` takes the low octet first for tag `0x2103`.
+At `0x0036DE54..0x0036DE60` the handler for tag `0x2102` stores the supplied
+halfword at root `+0x29C` without a byte swap. After the tag loop,
+`0x0036DD14..0x0036DD38` sets bit `0x0200` in that halfword if the word at
+port actor `+0x30044` has bit `0x00100000` set.
+
+Tags `0x2106` and `0x2105` use the byte swap at `0x001A0608` before the stores
+at `0x0036DE84` and `0x0036DE94`. The call at `0x00357954..0x00357968`
+takes `+0x29A`, all 16 bytes at `+0x278`, `+0x298` and `+0x29C` in order.
+
+Resident `0x00192748..0x00192754` routes `0x4701` to `0x00196DF8`.
+At `0x00196E40` it reads one big-endian signed word via `0x00199E38`.
+`0x00196E64` sets operation `0x28` to state 2. `0x00196E74` stores the
+word for the same operation. The poll at `0x00357A80` uses `0x001991B0`
+and `0x0018F510` to consume state 2. The menu takes that branch for
+completion alone. The separate result accessor at `0x001991C8` has no
+call in this state transition.

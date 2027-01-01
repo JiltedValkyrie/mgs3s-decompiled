@@ -3,10 +3,10 @@
 [Metal Gear Online index](../metal_gear_online.md)
 
 This page records resident request and response handling for packet types
-`0x4300`/`0x4301` and `0x4304`/`0x4305`. The facts come from the Disc 2
+`0x4300` through `0x4305`. The facts come from the Disc 2
 resident decompilation under
 [`decompiled/disc2/mgs3_n_main`](../../../decompiled/disc2/mgs3_n_main/).
-Packet purpose and host, list, or join semantics are not established here.
+The room list supplies the selected ID for the [guest request](guest_join.md).
 
 ## Request construction
 
@@ -72,6 +72,50 @@ clears the word at `0xE90C`.
 Operation results use the table based at handle offset `0x11AC`, with four
 bytes per operation. Since the operation index is `0x15`, its result field
 is at `0x1200`.
+
+## Room list responses
+
+PAL Disc 2 `orig/disc2/net_stages/ntmenu2.elf` calls the empty request builder
+at native addresses `0x00359D90` and `0x0035C2E0`. Subtract `0x2DB000` for overlay
+file offsets. In `orig/disc2/net/mgs3_n_main.elf`, subtract `0xFF000`.
+
+The `0x4302` handler at `0x00193D88` starts the first row at body byte zero.
+It can append with the flag at handle `+0xE90C` clear. Each pass clears a
+52-byte row at `0x00193DD8` and calls `0x0019A100` at `0x00193DE8`. A row
+starts only if the cursor is below the declared length.
+
+| Wire bytes | Row offset | Read sites | Storage |
+| --- | --- | --- | --- |
+| 0-3 | `+0x00` | `0x00193DFC` | Game ID, big-endian word |
+| 4-19 | `+0x04` | `0x00193E14` | 16 bytes, zero at `+0x14` |
+| 20-25 | `+0x15` | `0x00193E28` to `0x00193E8C` | Six bytes |
+| 26-27 | `+0x1B` | `0x00193EA4` | Two bytes in wire order |
+| 28 | `+0x1D` | `0x00193EB8` | Replaces the preceding terminator |
+| 29-32 | `+0x20` | `0x00193ECC` | Big-endian word |
+| 33-34 | `+0x24` | `0x00193EE0`, `0x00193EF4` | Two bytes |
+| 35-38 | `+0x28` | `0x00193F08` | Big-endian word |
+| 39-40 | `+0x2C` | `0x00193F1C` | Big-endian halfword |
+| 41-44 | `+0x30` | `0x00193F34` | Big-endian word |
+
+The readers at `0x00199D48`, `0x00199D80`, `0x00199DF8`, `0x00199EA0` and
+`0x00199FD8` use the full `0x400`-byte buffer. A fresh receive clears it at
+`0x00199254` through `0x0019926C`. One declared byte starts a record and
+missing bytes read as zeros up to this limit. After 22 records the cursor
+is 990. A further record would end at 1035, so its field reads fail.
+
+At `0x00193F44` through `0x00193FA0`, each complete record requires a
+count below 1,000. The copy goes to handle `+0xE914 + count * 0x34` before
+the count increments. A failed append leaves earlier records intact.
+The selector `0x001976B0` uses that stride. Native `ntmenu2` at
+`0x0035DF50` through `0x0035DF60` passes the first word of the selected
+record to `0x00197800` for [request `0x4312`](guest_join.md).
+
+Handler `0x00193FD0` for `0x4303` requires the flag set. It reads one
+big-endian result word, writes state 2 and that result for operation
+`0x15`, then clears the flag. The count survives completion and a failed
+`0x4301`. A successful `0x4301` resets the count and leaves operation
+state alone. Both result reads use `0x00199E38`, which also checks the
+buffer limit.
 
 ## Response `0x4305`
 
@@ -164,9 +208,10 @@ The resident receive loop is `0x0018E9E8`. Its slot-index branch calls
 `0x00192300` only when the slot index is 2. The raw call is JAL word
 `0x0C0648C0` at VA `0x0018EC34`, inner ELF file offset `0x8FC34`. Dispatcher
 `0x00192300` reads the message ID from slot 2 and routes `0x4301` to
-`0x00193CA8`, `0x4303` to `0x00193FD0`, and `0x4305` to `0x00194090`
-(file offsets `0x93300`, `0x94CA8`, `0x94FD0`, and `0x95090`). The first two
-handlers update operation `0x15` state and result. The `0x4305` handler reads
+`0x00193CA8`, `0x4302` to `0x00193D88`, `0x4303` to `0x00193FD0`, and `0x4305`
+to `0x00194090` (file offsets `0x93300`, `0x94CA8`, `0x94D88`, `0x94FD0`, and
+`0x95090`). The `0x4301` and `0x4303` handlers can complete operation `0x15`.
+The `0x4305` handler reads
 the result and, when it is zero, parses its fields into the `0x2B4`-byte
 buffer at context offset `+0x6F50`; it then marks operation `0x16` complete
 and stores the result. This proves the request/reply packet route on slot 2.
