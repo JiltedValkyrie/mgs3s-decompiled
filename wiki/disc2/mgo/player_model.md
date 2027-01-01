@@ -10,6 +10,12 @@ Overlay addresses use the load base `0x002DC000`. Subtract it for a blob offset.
 The same bytes start at file offset `0x1000` in `orig/disc2/net_stages/n001a.elf`.
 Resident addresses refer to `orig/disc2/net/mgs3_n_main.elf`.
 
+The synthetic overlay ELF uses `0x00266C00` as its segment address. Add
+`0x75400` to its generated function addresses to find the runtime addresses
+below. For example, `src/disc2_net_stages/n001a/auto/stage_00380000.c`
+labels the pad initialiser `0x003A6E80`. Its runtime address is `0x0041C280`.
+Absolute call targets in the original instructions already use runtime addresses.
+
 ## Before the first member callback
 
 The [menu and session trace](match_creation.md) identifies the map byte 1 requirement.
@@ -173,13 +179,49 @@ This adds the type bits `0x0D000000` before `0x001235B0`, calls `0x00138058` and
 the result at `+0x200` at `0x0046A084`. Local reuse at `0x0041301C` skips replacement
 for an unchanged index. Otherwise it calls `0x0046ACD8` at `0x00413048`.
 
-Both initial setups call `0x0046A820` with two channels, hash `0x473DF0`
-and `0x40000`, then `0x0046A8A0`. The latter can call resident `0x00163650`
-at `0x0046A90C`. The remote calls are at `0x0040BCD4` and `0x0040BCF8`.
-Resident `0x00163650` looks up type `0x08` and checks magic `Mtar`.
-Archive entry 3 (`r_death_n`, `[0x416000,0x8AF800)`) contains `473df0.mtar`
-of size `0xBA620` and the three `MDC` model files above. These are available assets.
-The selected resident page, live model index and first motion clip remain open.
+The dummy reads `-m` at `0x00413560` and defaults to index 1 at `0x004136AC`.
+The table lookup at `0x004103F8–0x00410410` has no range check. A script
+return of `0xFF` does not select one of the nine identified words.
+
+### Conditional first motion request
+
+The dummy calls `0x0046A820` and `0x0046A8A0` at `0x004135D0` and
+`0x004135F8`. The remote calls are at `0x0040BCD4` and `0x0040BCF8`.
+Both request two channels and flags `0x40000`. The dummy uses `0x473DF0`.
+The remote reads `-O` with that default at `0x0040BC8C`. Procedure 57
+passes the same value. Local reuse can retain this motion object.
+
+1. `0x0046A874` calls `0x0047EDC8`. At `0x0047EE04` it calls resident
+   `0x00163650`, which looks up type `0x08` and checks the magic `Mtar`.
+   Missing data or allocation failure returns zero. The motion pointer
+   goes to actor `+0x204`. Each `0x70`-byte channel gets the archive at
+   `+4` and the hash at `+0x44` at `0x0047EF9C` and `0x0047EFB8`.
+2. The second call requests channel 0, entry 0 and start 0. A matching
+   channel hash at `0x0046A904` skips the repeat lookup at `0x0046A90C`.
+   With a valid archive, `0x0046A958` calls `0x00480388`. The branch at
+   `0x004803E4` reaches `0x00480718`, which reads the pointer table at
+   archive `+0x1C` with stride 8. `0x00480408` calls `0x00480BD0`.
+   It stores the clip pointer at channel `+8` at `0x00480C10`.
+   `0x004805E8` stores the index and `0x00480600` sets bit 31 at `+0x20`.
+
+Archive entry 3 (`r_death_n`, `[0x416000,0x8AF800)`) contains these files.
+Sizes and offsets refer to the unpacked files. Hashes are SHA-256 prefixes.
+
+| File | Bytes | Hash | Joints | Groups | Parts |
+| --- | --- | --- | --- | --- | --- |
+| `994f35.mdl` | `0x22030` | `52034ee69fd73fa2` | 57 | 13 | 77 |
+| `9940a8.mdl` | `0x21930` | `216bb9c2d942382b` | 57 | 11 | 71 |
+| `997058.mdl` | `0x21A50` | `3d0a1d4f24162d8e` | 57 | 11 | 73 |
+
+The three `MDC ` headers store these counts at `+4`, `+8` and `+0x0C`.
+In `473df0.mtar` (`0xBA620` bytes, `39439ba93e88d93b`), the corresponding
+header words are 57, 187 entries and data offset `0x7C8`. Flag `0x10000`
+at `+0x10` selects the fix-up at `0x001636C4`. The table starts at
+`0x20 + 8 * 57 = 0x1E8`. Its first offset is zero. The clip at `0x7C8`
+starts with word `0x0064B87E`, flags `0x2436` and joint count 57 at `+0x18`.
+Flag 2 permits `0x00480D3C` to call `0x004814A0`, which initialises a
+`0x60`-byte record per joint via `0x00481540`. This identifies the initial
+request if this archive is resident. The live page, index and clip name remain open.
 
 ## First updates and remaining gates
 
@@ -212,7 +254,14 @@ the signed supervisor value at `+0x3AC` is below 3. The true branch sets
 branch calls `0x00414300(actor,1)` and sets `+0xFB8` to 2. When session
 bit 0 is clear, the handler reads `-H` instead, with its own branches.
 
-Both constructors register update `0x0040AA70`. With flags `0x15C` and
+Both constructors register update `0x0040AA70`. If flag `0x15C` is clear,
+`0x0040AAB8` calls `0x0040A4E8` before the state test. The remote branch
+at `0x0040A504` skips the local state write. Locally, if `0x15F` is set,
+the routine clears it and preserves `+0xFB8`. Otherwise it writes 3 for
+`0x15D`, then in descending priority 1 if `0x003F7D10` finds SuperPlayer
+in state 5, 2 for `0x156`, or 0. See `0x0040A5E8–0x0040A628`.
+
+With flags `0x15C` and
 `0x15D` clear, `+0xFB8 == 1` reaches `0x0046A0E8` and `0x0046A190`
 at `0x0040AB8C` and `0x0040AB94`. The latter requires a non-null motion
 pointer at sub-actor `+4` at `0x0046A1B0–0x0046A1B8`. Calls to `0x0013F840`,
@@ -222,5 +271,155 @@ For the local actor, `0x0040A68C` calls `0x0040DD28`, which copies bits 0–2
 of byte `+0x18D` and bytes `+0x18E` and `+0x190` from the object at
 actor `+0xB20` into actor bytes `+0xB24` through `+0xB28`. The source pointer
 comes from `0x00179668(0x11)` at `0x0040DBDC`. This establishes state transfer.
-The first accepted physical input, motion clip, GS draw submission and a live
-transition from the menu to active play still require independent evidence.
+
+## Local controller path
+
+Resident `0x001216DC` calls `0x001245F0` with the word at `0x0023A45C`.
+Zero permits `0x00124604` to call `0x00123AE0`. It checks two pad records
+at `0x002863C8`, stride `0x40`. A result of 1 from `0x001847C0` permits
+the libpad2 read at `0x00123B80` into record `+0x28`. A non-negative
+result selects the mask at `+8` for decoding via `0x00123830`.
+
+The tail call at `0x00124618` reaches `0x00124110` even when polling is
+skipped. `0x00123E40` populates separate arrays at `0x002C77A8` and
+`0x002C7760`, stride `0x24`. The latter has flags at `+0x1E`. With
+`0x1000` clear, low bits `& 7` select neutral data when nonzero and
+the decoded pad when zero. With `0x1000` set and a zero call argument,
+`0x001241B0` copies from `0x00286498`. Further masks `0x18` and `0x60`
+can alter the result before `0x001242B0`.
+
+Local `0x00413100` and remote `0x0040AF6C` both call `0x00412D80`.
+Only the local branch reaches `0x00412DE4` and calls `0x0041C2D8`.
+This registers `0x01810F2B` through `0x0030FC40` and `0x0030FAD0`.
+On success node `+0x1C` holds `0x0041C280` and `+0x24` holds `0x0041C0F8`.
+The call at `0x0030FBF4` passes event 2. The initialiser stores
+`0x002C7760` at actor `+0x6E8`, saves the current button word at
+`+0x6E4` and sets flag `0x138` at `0x0041C2A0–0x0041C2C4`.
+
+With actor flag `0x123` clear, the first update pass at `0x0040A7A4`
+calls `0x0030F838` with mask `0x10`. For an eligible node, `0x0030F7E0`
+calls its update at `0x0030F810`. The pad update tests flags `0x139` and
+`0x9B` at `0x0041C12C` and the result of `0x00118170` at `0x0041C13C`.
+Either flag or a nonzero result clears the button words and magnitude.
+Otherwise the following fields can change.
+
+| Actor offset | Source and condition |
+| --- | --- |
+| `+0x6D4` | Pad halfword `+0x1C` at `0x0041C19C`. |
+| `+0x6D0` | Zero for flag `0x13A`, otherwise magnitude via `0x0041BFE8`. |
+| `+0x6D2` | Pad `+0x1C` when that magnitude is nonzero, at `0x0041C270`. |
+| `+0x6D8` | Held buttons after suppression, at `0x0041BEF4`. |
+| `+0x6E0` | Newly pressed bits at `0x0041BF04`. |
+| `+0x6DC` | Newly released bits at `0x0041BF14`. |
+
+`0x0041BF18` reads pad bytes `+6` and `+7` minus 128 when the pad word
+has any bit of `0xF0000` set. Otherwise it subtracts directional values
+from `0x00124440` in pairs. The calls at `0x0041C004` and `0x0041C1C0`
+use this helper for magnitude and axis changes. Flag `0x138` refreshes
+the suppression word at `0x0041C22C`. `0x0041C234` calls `0x0041BEC0`,
+which excludes those held bits until released. This path is separate
+from the member data copy at `0x0040A68C`.
+
+## Pose and model visibility
+
+The dummy and remote initialisers already call `0x0046A190` at
+`0x00413678` and `0x0040BD8C`. The dummy then sets model `+0x64` bits
+`0x700` at `0x0041368C`. Local reuse clears them at `0x0041308C`.
+
+During `0x0040A630`, with `0x123` clear, `0x0040A7AC` calls
+`0x00409E98` and `0x0040A7DC` calls `0x00409F80`. Clear flags
+`0x141` and `0x143` respectively allow the two operations below.
+State 1 also calls both directly, then sets `0x700` at `0x0040ABB0`.
+
+1. `0x0046A0E8` requires a motion object and calls `0x0047F048`.
+   The loop at `0x0047F190` tests channel bit 31, passes the joint mask
+   to `0x00482258` at `0x0047F1A4`, then a separate loop advances channels
+   via `0x00480EB8` at `0x0047F214`. The store at `0x0047F538` writes
+   16 bytes per joint through the pointer at motion `+0x40`.
+2. `0x0046A190` calls `0x0047F750` for masked joint adjustments.
+   The initial setups set sub-actor `+0xE8` bit `0x100000`, which skips
+   `0x0047F7D8` while set. `0x0046A2B0–0x0046A2BC` copies four rows
+   to model `+0x10`. `0x0046A2D8` calls `0x0047FDE8`, using the matrix
+   at model `+0x10` unless `+0x50` supplies another pointer. With motion
+   flags `+0x10 & 2` clear, the loop calls `0x0047D638` at `0x0047FF10`
+   for joints within the motion count. It combines transforms using VU0
+   and writes `0x40` bytes per model joint through model `+0x88`
+   at `0x0047FFE0–0x00480028`.
+
+At `0x0040A970`, `0x0040A2B0` can change visibility again. For indices
+other than 8, with `0x156` clear, actor byte `+0xDF0 == 10` sets `0x700`.
+Other values clear it. With `0x156` set, flag `0x157` selects between
+clearing `0x700` and setting `0x20`, or setting `0x700` when clear.
+Index 8 takes a separate branch at `0x0040A2C8` involving the current
+actor, flags and signed halfword `+0xB70`.
+
+## From the model list to VIF1 and the GS
+
+For the `MDC ` files above, `0x00138058` initially stores `0x810` at
+model `+0x64`. It builds `0x50`-byte runtime parts from `0x40`-byte
+source records at `0x001382D8–0x00138388`. On success `0x0046A0AC`
+calls `0x00138BA8` with the context ID at `0x002F6018`, using zero for
+a negative ID. `0x00147398` looks up the context. These flags select
+its list at `+0x70`. `0x00138C10` calls `0x00146FF0` to link the model.
+On successful local replacement `0x0046ADA4` unlinks the old model via
+`0x00138C88` and `0x0046ADC4` registers the new one via `0x00138BA8`.
+
+Resident `0x00144670` registers `0x00144438`. Its normal branch at
+`0x00144498` reaches `0x0012B530`, which calls the view loop
+`0x00129F88` at `0x0012B5D4`. The first default view at `0x002D1220`
+starts with selector 0 and context `0x002D5FB0` (`0x00129C50–0x00129CA4`).
+The following tests apply to each view using this pass.
+
+- View `+0x33C & 1` and `+0x364 & 0x20` must both be set.
+  `0x0012A118` calls `0x001377E0`, which passes the list at
+  `*(view + 0x3A0) + 0x70` to `0x00137060`.
+- `0x0013718C–0x00137198` forms `0x100 << view[+0x354]`.
+  `0x00137238` skips models with that bit set. Thus `0x700` excludes
+  selectors 0, 1 and 2. Model `+0x68` must also intersect the view mask
+  at `0x002D2F30`. The matrix transfer at `0x0013738C–0x001373BC` reads
+  model `+0x88` into scratchpad `0x700007A0`. Further rejection points
+  include `0x00137438`, `0x00137498` and `0x001374A8`.
+- `0x0013759C` calls `0x00136D90`. The part loop uses model `+0x74` and
+  `+0x7C`, skipping groups masked by `+0x58`. Type 0 calls `0x00136520`
+  and skips the part on result 2. Otherwise `0x00137040` calls
+  `0x00136650`. Type 1 calls `0x001369A0` at `0x0013701C`.
+
+### A conditional VU1 packet
+
+In `r_death_n/994f35.mdl` the first part at `0x12E0` has group
+`0xB38BD6`, type 0 and four records. The first record at `0x2620`
+has word `0x2F8` and count 29. If the part passes the tests above,
+bits 0 and 2 of that word select slot 0 at `0x0013691C–0x00136950`.
+
+With view `+0x33C & 0x200` and model `+0x64 & 0x30000000` both clear,
+`0x00135EC8` selects the common program descriptor at `0x0024BB90`.
+`0x00137578` calls `0x00135FB0` on a program change. Variant 0 uses
+the REF at `0x0024BBA0` and entry table `0x002013F4`. The stream at
+`0x0024D790` has MPG word `0x4A00036A` at `+4`. Slot 0 supplies
+`0x03A6` for MSCAL word `0x140003A6` at `0x00136954–0x0013695C`.
+
+The pass opens a type 0 descriptor via `0x00127990` at `0x001371A4`.
+`0x00139630` appends packet data subject to space checks. The write at
+`0x001376CC` starts a scratchpad transfer. `0x00137768` calls
+`0x001279D8` to close the chain. The other buffer can be submitted
+via `0x001443FC`, `0x0012B518` and `0x0012B2C0` to `0x001276A8`.
+Type 0 writes the chain address to `0x10009030`, zero to `0x10009020`
+and `0x145` to VIF1 CHCR `0x10009000` at `0x001277FC–0x00127818`.
+Subsequent descriptors use `0x00127128` via `0x001272E8`.
+
+VU1 entry `0x03A6` at resident `0x0024D978` branches and links to
+`0x036A`. The return is at `0x0024D860`. On loop exit the program
+contains `XGKICK vi01` at VU1 addresses `0x03EC` and `0x03F5`
+(`0x0024DBA8` and `0x0024DBF0`, lower word `0x80000EFC`).
+
+The chain also has separate completion signalling. `0x00127A20–0x00127A54`
+builds a DIRECT packet with GS SIGNAL and FINISH registers `0x60` and
+`0x61`. The handler registered at `0x00127488` checks bit 1 of GS CSR
+`0x12001000` at `0x00127320–0x00127330`. It acknowledges the bit at
+`0x0012736C`. The normal call at `0x001273A0` advances the descriptor
+count via `0x001270E0` and can signal completion via `0x00144260`.
+
+These are conditional instruction paths. Completion applies to a chain
+and cannot identify a particular actor. A live menu-to-match transition,
+accepted pad input, the selected player packet and a visible frame still
+require runtime evidence.
