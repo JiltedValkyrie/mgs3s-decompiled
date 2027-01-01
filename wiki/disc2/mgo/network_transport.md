@@ -61,12 +61,30 @@ to `handle + 0x1378 + index * 0x30` and increments the count at
 `handle + 0x1374`. Its record reads include 15 bytes at offset `+0x19` and a
 16-bit value at `+0x2A`.
 
-`0x00190290` calls `0x001907C8` to select a record by its first dword and
-ordinal, then calls `0x0018F288`. The latter passes the selected record's
-string at `handle + 0x1391 + index * 0x30` and 16-bit value at
-`handle + 0x13A2 + index * 0x30` to `0x0018E7B0`. That helper stores the
-values in shared request fields used by resident worker `0x00190170`, which
-calls `0x0018E528`.
+Adjacent handlers in `src/disc2/mgs3_n_main/auto/stage_00180000.c` gate batch
+state: `0x001909D0` requires the active flag at `handle + 0x1370` to be clear,
+then sets it and resets the count; `0x00190BE0` requires it to be set. Its
+call to `0x0018EE50(handle, 10, 2)` writes `2` to state-array entry 10 at
+`handle + 0x1108 + 10 * 4`, then `0x00190BE0` clears the flag. `0x00190A58`
+accepts a record while the current index is at most 199, then increments the
+count; it does not check the active flag. So the `0x2003` handler does not
+require records to fall between those state transitions. The code assigns no
+semantic role to the records.
+
+When batch flag at `handle + 0x1370` is clear, `0x001911C8` returns the batch
+base. Selector `0x001907C8` walks stored records at `base + 0x0C` with stride
+`0x30`, matching the first dword to its key argument and returning the
+requested ordinal match. It does not inspect the host string or port.
+`0x00190290` passes the selected record index to `0x0018F288`. That helper
+passes the selected record's string at `handle + 0x1391 + index * 0x30` and
+16-bit value at `handle + 0x13A2 + index * 0x30` to `0x0018E7B0`. That helper
+stores the values in shared request fields used by resident worker
+`0x00190170`, which calls `0x0018E528`. On successful connect setup,
+`0x00190290` calls `0x0018ECF8` to update per-slot state; when its mode
+argument is 2, it also calls `0x0018EE98` to clear 18 connection state slots.
+No semantic role for the key, record, or mode is established. No
+direct C or raw `n001a` reference to `0x00190290` was found; its runtime or
+script caller remains unresolved.
 
 `0x0018E528` opens provider type 2, mode 1 with `0x001BC7B0(2, 1, 0)`,
 builds a family-2 IPv4 address from those values, and submits it through
@@ -74,6 +92,10 @@ builds a family-2 IPv4 address from those values, and submits it through
 In `src/disc2/mgs3_n_main/auto/stage_001c0000.c`, `0x001E3A90` writes IPv4
 protocol value `0x11` (UDP) and routes the packet through `0x001BA4C0` and
 an interface callback at `+0xC0`.
+
+No resident outgoing builder for message type `0x2003` was found. The only
+literal matches are the `0x00190878` dispatch and `0x00190A58` parser; generic
+sender `0x00199548` takes its message type from the message object.
 
 These paths establish incoming record data feeding endpoint selection and a
 type-2 UDP transport path. They do not establish the record's role or whether

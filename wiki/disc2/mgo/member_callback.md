@@ -219,14 +219,18 @@ identify the three bytes as host, list, join, staging, ready, or match-start
 data. The resident VM dispatcher at `src/disc2/mgs3_n_main/auto/stage_00100000.c`,
 address `0x001257F0`, looks up procedure 62's command hash `0x190342`, loads
 target `0x0040D898` from the matching registry pair, and calls it with the
-parsed argument-vector pointer in A0. This address is inside the lifted code
-block in `src/disc2_net_stages/n001a/r5900/vu0_lifted_00400000.c`; the target
-starts after setup instructions at `0x0040D888` through `0x0040D894`. The
-available source therefore establishes the dispatch and argument pointer, but
-not the target's complete command semantics or a match transition. Separately,
-procedure 86 remains untraced at runtime: the constructor stores it at actor
-offset `+0x48`, while the located callback wrapper `0x003F74C8` reads `+0x44`;
-no `+0x48`-to-`0x00125968` invocation has been established.
+parsed argument-vector pointer in A0. Target `0x0040D898` is inside lifted
+function `sub_0040D4D0`, range `0x0040D4D0–0x0040DA10`, in
+`src/disc2_net_stages/n001a/r5900/vu0_lifted_00400000.c`. The preceding code
+at `0x0040D888–0x0040D894` sets `t1` to `0x2F6120` and clears `t2`; the
+registry target skips those instructions. At `0x0040D898`, the block reads
+through `t1`, uses A0 as a memory base, loads and swaps 128-bit vectors, loops
+four times, and returns at `0x0040D8D8`. Standalone call behaviour is
+unverified because the target enters after register setup. No network or
+match-start operation appears in this block. Separately, procedure 86 remains
+untraced at runtime: the constructor stores it at actor offset `+0x48`, while
+the located callback wrapper `0x003F74C8` reads `+0x44`; no
+`+0x48`-to-`0x00125968` invocation has been established.
 
 ## Callback state gates
 
@@ -306,12 +310,32 @@ The four dwords equal resident address `0x00205200`, which holds the path
 listed in `symbols/subsystems.json`. These dwords are outside GCX resource
 `0x180720`; the tag table places them in type-3 payloads:
 
-| Cache offset | Tag key | Payload span | Relative offset |
+| Cache offset | Tag key | Payload span | Payload-relative ref offset |
 | --- | --- | --- | --- |
-| `0xA5D19` | `0x03FF53E1` | `[0xA2C00, 0xAD500)` | `0x2B19` |
+| `0xA5D19` | `0x03FF53E1` | `[0xA2C00, 0xAD500)` | `0x3119` |
 | `0xC667C` | `0x0305CB73` | `[0xAD500, 0xD3B80)` | `0x1B17C` |
-| `0x12271C` | `0x033EC511` | `[0x118480, 0x162980)` | `0x429C` |
-| `0x147D20` | `0x033EC511` | `[0x118480, 0x162980)` | `0x12AA0` |
+| `0x12271C` | `0x033EC511` | `[0x118480, 0x162980)` | `0xA29C` |
+| `0x147D20` | `0x033EC511` | `[0x118480, 0x162980)` | `0x2F8A0` |
+
+The type-3 callback `0x00126F68` in
+`src/main/auto/vm_gfx_00120000.c` sets the record base to payload `+0x20`.
+`fcn_00127FA8` reads the count at payload `+0x10` and walks that many records
+with a `0xA0`-byte stride. The callback reads payload-header dwords at `+0x18`
+and `+0x1C`, adds the payload base to each separately, and passes the two
+resulting source pointers into the GS packet path. The retail payload values
+are recorded below as payload-relative source offset pairs; the source does
+not treat the pair as an interval. Record-array bounds are
+`[0x20, 0x20 + count * 0xA0)`. This is separate from the record-relative `+0x1C`
+field read by `fcn_00127F38`.
+
+| Tag key | Count at `+0x10` | Record array | Payload-relative source offset pair (`+0x18`, `+0x1C`) | `0x00205200` refs |
+| --- | ---: | --- | --- | --- |
+| `0x03FF53E1` | 14 | `[0x20, 0x8E0)` | `0x900`, `0x8900` | `+0x3119` |
+| `0x0305CB73` | 10 | `[0x20, 0x660)` | `0x680`, `0x24680` | `+0x1B17C` |
+| `0x033EC511` | 59 | `[0x20, 0x2500)` | `0x2500`, `0x3C500` | `+0xA29C`, `+0x2F8A0` |
+
+All four refs are outside their record arrays and occur in type-3 payload
+data. Their individual type or semantic meaning is not established.
 
 Shared boot `0x00100390` calls `0x00145828` to register type 3 with callback
 `0x00126F68` (`src/main/auto/collision_00140000.c` registers it;
