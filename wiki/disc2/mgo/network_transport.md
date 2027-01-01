@@ -7,7 +7,9 @@ does not assign host, list, or join meaning to packet types or fields.
 
 Source: `src/disc2/mgs3_n_main/auto/stage_00180000.c`, functions
 `0x00199210`, `0x00199548`, `0x00199708`, `0x001BCDF0`, `0x001BD070`, and
-`0x001BDEA8`.
+`0x001BDEA8`; `src/disc2/mgs3_n_main/r5900/shimmed_00180000.c`, function
+`0x0018E9E8`; and `src/disc2/mgs3_n_main/auto/stage_001c0000.c`, functions
+`0x001D1540`, `0x001D23F8`, `0x001E3A90`, and `0x001E3CD8`.
 
 ## Outer frame
 
@@ -20,7 +22,7 @@ header before reading the payload.
 | ---: | ---: | --- |
 | `0x00` | 2 bytes | Packet type |
 | `0x02` | 2 bytes | Payload length |
-| `0x04` | 4 bytes | Value copied into the resident message record |
+| `0x04` | 4 bytes | Sequence number copied to message record offset `+0x08` |
 | `0x08` | 16 bytes | Digest checked against the computed digest |
 
 The payload length must be less than `0x401`, so the resident parser accepts
@@ -36,11 +38,36 @@ own digest input. The receiver repeats that calculation and passes the
 received and computed 16-byte values to `0x001ED970`; the message is accepted
 when that helper returns zero.
 
+The zero-length payload branch returns success before the digest calculation
+and comparison. Non-empty payloads take the digest check described above.
+
 The sender and receiver XOR all 24 bytes of the outer header, including the
 stored digest, and the payload with the repeating key table referenced at
 `gp - 0x7FD8`. The wire data therefore has a byte transform in addition to
 the digest check. This description records the source operations; it does
 not assign a security property to them.
+
+## Disc 2 network stack bootstrap
+
+The raw `orig/disc2/net/mgs3_n_main.elf` startup code calls `0x001007B0` at
+`0x001004E4`. In `src/disc2/mgs3_n_main/auto/stage_00100000.c`, that helper
+passes the descriptor at `0x00229498` to loader wrapper `0x001FD978`; the
+descriptor points to `cdrom0:\MODULES\DEV9.IRX;1`. It then reads the file at
+`0x00229450`, `cdrom0:\MODULES\MODNCD.IPK;1`, into memory and passes the
+`PLD.IRX` path at `0x0026C148` to the loader wrapper with argument `9`.
+
+The Disc 2 ISO's `MODNCD.IPK` at sector `5,293` (590,368 bytes), decoded by
+`tools/module_ipk.py`, contains these network-related module records:
+`ent_devm.irx`, `netcnf.irx`, `netcnfif.irx`, `eenetctl.irx`, `ent_cnfc.irx`,
+and `ent_smap.irx`. The `ent_smap.irx` payload contains `dev9`, `smap`, and
+`smap_init` strings, including `ent_smap: dev9 module not found`. The resident
+`mgs3_n_main.elf` contains `smap0`, `EENET`, `PsIIent_smap3020`,
+`PsIIeenetctl3020`, and `PsIIlibeenet3022`. These data confirm the Disc 2
+DEV9/EENet/SMap stack is present.
+
+The trace does not identify the driver callback that enqueues incoming
+datagrams into the provider's receive queue. It also does not identify the
+function installed at the interface object's `+0xC0` transmit callback.
 
 ## Transfer boundary
 
@@ -49,8 +76,43 @@ not assign a security property to them.
 enters `0x001BD070`. That helper resolves an object through
 `0x001D3AB0` and calls a method at object offset `+0xC4`.
 
-The resident receive pump in `src/disc2/mgs3_n_main/r5900/shimmed_00180000.c`
-calls `0x001BDEA8`, then passes signalled message slots to `0x00199210`.
+The receive read follows a separate wrapper. `0x001BD238` calls
+`0x001BD500`, which dispatches through the provider object's `+0xC8` method.
+Provider setup at `0x001D1540` installs `0x001D23F8` at that offset.
+`0x001D23F8` reads queued receive buffers into the caller's transfer buffer.
+The code traced here does not identify the lower packet-arrival producer that
+fills those queues.
+
+The resident receive pump at `0x0018E9E8` watches three event slots. It reads
+event IDs from `handle + 0x1050 + slot * 0x10`, calls `0x001BDEA8` with the
+highest event ID plus one, then sends each signalled slot to `0x00199210` at
+`base + slot * 0x480`. `0x001BDEA8` waits for event flags; it does not parse
+the MGO frame itself.
+
+After `0x00199210` accepts a frame, the pump increments the receive counter at
+`handle + 0x1054 + slot * 0x10` and compares it with the decoded sequence
+number at message offset `+0x08`. A mismatch sets the pump's `-0x49` result.
+The pump calls its configured error callback when one exists; without that
+callback, the source falls through to the slot handler.
+
+## Logical receive slots
+
+All three receive slots use the same outer frame parser, but dispatch to
+different message handlers:
+
+| Slot | Handler | Example message types observed in dispatch |
+| ---: | --- | --- |
+| `0` | `0x00190878` | `0x2002`, `0x2003`, `0x2004` |
+| `1` | `0x001914F0` | `0x3002`, `0x3004`, `0x3041` |
+| `2` | `0x00192300` | `0x4101`, `0x4113`, `0x4317`, and more |
+
+These lists are examples, not full dispatch tables. Each handler also branches
+on other values, including `4` and `5`; no semantic role is assigned here.
+
+The `0x2003` endpoint records arrive on slot 0. The `0x41xx` and `0x43xx`
+message families arrive on slot 2. The source assigns no semantic names to
+these slots. Matchmaker, peer, or gameplay roles remain unverified. It also
+does not show whether the slots use separate UDP endpoints.
 
 ## Endpoint record and connection path
 
@@ -89,9 +151,14 @@ script caller remains unresolved.
 `0x0018E528` opens provider type 2, mode 1 with `0x001BC7B0(2, 1, 0)`,
 builds a family-2 IPv4 address from those values, and submits it through
 `0x001BCC80`. The traced type-2 operation path reaches `0x001D77C8`.
-In `src/disc2/mgs3_n_main/auto/stage_001c0000.c`, `0x001E3A90` writes IPv4
-protocol value `0x11` (UDP) and routes the packet through `0x001BA4C0` and
-an interface callback at `+0xC0`.
+`0x001E3A90` is the transmit path: `0x001E3CD8` calls it for type-2
+operation 9. It writes IPv4 protocol value `0x11` (UDP) and routes the packet
+through `0x001BA4C0` and an interface callback at `+0xC0`. It is not the
+receive operation. The type-2 callback's operation `0xE` branch returns
+`0x5F`; it does not read an MGO frame.
+
+The inspected open and transmit path targets a remote IPv4 endpoint. It does
+not show a listen or accept path. A Disc 2 host/listen role remains unresolved.
 
 No resident outgoing builder for message type `0x2003` was found. The only
 literal matches are the `0x00190878` dispatch and `0x00190A58` parser; generic
