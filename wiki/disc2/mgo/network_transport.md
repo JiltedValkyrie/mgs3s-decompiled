@@ -6,14 +6,19 @@ This page records the outer frame handled by the Disc 2 resident code. It
 does not assign host, list, or join meaning to packet types or fields.
 
 Source: `src/disc2/mgs3_n_main/auto/stage_00180000.c`, functions
-`0x00189A80`, `0x00189C78`, `0x0018E528`, `0x00199210`, `0x00199548`,
-`0x00199708`, `0x001A24D0`, `0x001A2E18`, `0x001A2F08`, `0x001A2FD8`,
+`0x00189A80`, `0x00189C78`, `0x0018E528`, `0x0018E7B0`, `0x00190170`,
+`0x001901E0`, `0x00190290`, `0x00190378`, `0x001907C8`, `0x00194498`,
+`0x00199210`, `0x00199548`, `0x00199708`, `0x001A24D0`, `0x001A2E18`,
+`0x001A2F08`, `0x001A2FD8`,
 `0x001A3160`, `0x001A3DD8`, `0x001A4810`, `0x001A4D08`, `0x001A5580`,
 `0x001A7C60`, `0x001BA4C0`, `0x001BC7B0`, `0x001BCC80`, `0x001BCDF0`,
 `0x001BD070`, `0x001BD238`, `0x001BD500`, and `0x001BDEA8`;
+`src/disc2/mgs3_n_main/auto/stage_00140000.c`, functions `0x00174170` and
+`0x00177898`;
 `src/disc2_net_stages/ntmenu2/auto/stage_00580000.c`, functions
 `0x0058A0A8`, `0x0058A6C8`, and `0x0058A818`;
-`src/disc2/mgs3_n_main/r5900/shimmed_00180000.c`, function `0x0018E9E8`;
+`src/disc2/mgs3_n_main/r5900/shimmed_00180000.c`, functions `0x0018E9E8` and
+`0x0018F288`;
 `src/disc2/mgs3_n_main/auto/stage_001c0000.c`, functions `0x001CF898`,
 `0x001CF8D0`, `0x001D1540`, `0x001D1B40`, `0x001D1CF0`, `0x001D23F8`,
 `0x001D4228`, `0x001D7108`, `0x001D77C8`, `0x001D8718`, `0x001E08A8`,
@@ -379,6 +384,31 @@ session slot-2 endpoint handle used by `0x00194498` when state 4 passes actor
 `+0x40` for message `0x4310` (see [`join_start.md`](join_start.md)). The
 source edge assigning that session slot's handle to either NTMenu provider
 is unresolved. The transport carrying `0x4310` therefore remains unknown.
+
+## State-4 session handle and slot 2
+
+The state-4 actor's `+0x40` value is a session pointer. In raw
+`ntmenu2.elf`, code at blob VA `0x0035F668` (file offset `0x84668`) calls
+`0x00177898` at file offset `0x84678` (word `0x0C05DE26`). Its delay slot
+`0x0080882D` moves the actor pointer to `s1`; the instruction at file offset
+`0x84684` (`0xAE220040`) stores the returned pointer at actor `+0x40`. Resident
+`0x00177898` returns global `0x0028DEC0`; `0x00174170` allocates the session
+object and stores its pointer there (`stage_00140000.c`).
+
+State 4 passes actor `+0x40` to `0x00194498` for message `0x4310`. That sender
+resolves session slot 2 with `0x001901E0(session, 2)` and checks the slot
+through `0x00190378` (`stage_00180000.c`). Separately, the record-driven setup
+path can store a record-key-1 handle in a session slot: `0x0018F288` forms the
+output slot pointer from `session + 0x1050 + record[+0x04] * 0x10`, then
+`0x0018E7B0` queues worker `0x00190170`, which calls `0x0018E528`. That worker
+opens `(node key 2, record key 1)` and stores the returned handle through the
+output pointer. In this setup path, key-1 TCP would be assigned to session
+slot 2 if the selected record's `+0x04` value is 2. No checked record value
+establishes that condition. Recovered resident MGO and `ntmenu2` sources have no
+direct caller of `0x00190290`, and raw direct-JAL scans of their ELFs found
+none. An indirect runtime caller and the actual slot-2 provider remain
+unresolved. The NTMenu request-context `+0x4C` handles remain unlinked to this
+session slot, so `0x4310` transport is unresolved.
 
 ## Endpoint record and connection path
 
