@@ -65,32 +65,61 @@ invoke the current `+0x04` value.
 
 Initialisation at `0x00121720` calls `0x00122568(0x00121BC0)`;
 `0x00122568` stores that value in global `0x002859B0`. The conditional `+0x04`
-call can therefore reach `0x00121BC0`. It does not establish a call to the
-initially registered update callback `0x00106E78` or the request callback
-`0x00122B38`.
+call in `0x001228B0` therefore reaches `0x00121BC0` after the saved completion
+callback. The `0x00121BC0` body resolves the allocation header through
+`0x00121B00`, decrements its reference count, marks the block released, and
+returns or merges the block into the allocator free lists when the count reaches
+zero. In the completion callback, `0x00101E18` also calls `0x00121BC0` with the
+parser handle from request `+0x40`; after that callback returns, `0x001228B0`
+calls it with the request object. It is an allocator release routine, not a
+stage callback. The request flags passed to `0x00122980` are
+`0x300000000000000`, so the manager's `0x8000` and `0x4000` tests do not block
+the request release call.
 
 Raw code at `0x00106ED0` loads the request's `+0x40` parser handle, calls
 `0x00101E18` to clean it up, and stores 1 at global `0x002C6B7C`. The
 generated C does not split `0x00106ED0` into a separate function. The
 `0x00106EF8` request setup clears the same global before starting another
-parse. `0x00104768` is the only source-level reader found for this flag; when
-set, it calls `0x00103738`, updates through `0x00125D80` and `0x0011F9B0`,
-then calls `0x00116260`, `0x0011B6D8`, and `0x00125F20` before returning zero.
-No direct stage-entry call is visible in that body. No path from completion
-callback `0x00106ED0` or current callback `0x00121BC0` to `0x00104768` is
-proven; its caller or registration and the stage-entry handoff remain open.
+parse. Raw instructions show the flag consumer's callback path. At
+`0x00104674`, `0x00104650` sets `s1` to the fixed resident record at
+`0x0027C730`. It loads `a1` from `0x0026C2A8`, passes `0x00104508` in `a2`,
+and passes zero in `a3` to `0x00122980` at `0x001046C8`; the delay slot passes
+the record in `a0`. It then clears record `+0x44` at `0x001046D8` and `+0x40`
+at `0x001046E8`, before starting the separate `init_n` loader request through
+`0x00106F40` at `0x001046F8`. The loader request is allocated inside
+`0x00106F40` by `0x00122BD8(0x50, flags)` and registered separately. Its
+`+0x40` stores the parser handle; the fixed record's `+0x40` is a 32-bit poll
+state.
+
+The registered callback at `0x00104508` calls `0x00104470` at `0x00104518`,
+then reads fixed record `+0x40` at `0x00104520`. When that state is zero, the
+branch at `0x00104524` reaches `0x00104630`, which calls `0x00104768` with the
+record pointer in `a0`. If `0x00104768` returns nonzero, the branch at
+`0x00104638` returns to the retry path at `0x00104538`; the registered update
+callback polls again on a later scheduler pass through `0x00122F58`. If it
+returns zero, the delay slot at `0x00104648` stores 1 to fixed record `+0x40`
+before control returns to `0x00104534`.
+
+`0x00104768` returns 1 while `0x002C6B7C` is zero. Once the completion callback
+sets that global, it clears the flag and calls `0x00103738`, `0x00125D80`,
+`0x0011F9B0`, `0x00116260`, `0x0011B6D8`, and `0x00125F20`, then returns zero.
+`0x00125F20` parses from `0x00288CFC` into the `0x0023A4A8` data context. No
+stage worker or overlay entry call is visible in this consumer and parser path.
+The callback-to-flag-consumer path is now proven, but decoded overlay execution
+and any later handoff from the request state machine remain open.
 
 The queue operations and completion flag prove request management after the
 decoder poll. They do not prove decoded overlay execution. The completion-to-
 overlay handoff remains open.
 
 Sources: `src/disc2/mgs3_n_main/auto/stage_00100000.c` at
-`0x00104768`, `0x00106E78`, `0x00106EF8`, `0x00106F40`, `0x00121720`,
-`0x00122568`, `0x00122808`, `0x00122890`, `0x001228B0`, and `0x00122E00`;
-`src/disc2/mgs3_n_main/r5900/shimmed_00100000.c` at `0x00121BC0`; raw
-instructions in [`mgs3_n_main.elf`](../../../orig/disc2/net/mgs3_n_main.elf)
-at `0x00106ED0`; and `src/disc2/mgs3_n_main/r5900/shimmed_00100000.c` at
-`0x00102090` and `0x00122980`.
+`0x00104768`, `0x00106E78`, `0x00106EF8`, `0x00106F40`, `0x00104650`,
+`0x00121720`, `0x00122568`, `0x00122808`, `0x00122890`, `0x001228B0`,
+`0x00122E00`, `0x00122F58`, and `0x00125F20`;
+`src/disc2/mgs3_n_main/r5900/shimmed_00100000.c`
+at `0x00121BC0` and `0x00122980`; raw instructions in
+[`mgs3_n_main.elf`](../../../orig/disc2/net/mgs3_n_main.elf) at
+`0x00104518`-`0x001046F8` and `0x00106ED0`-`0x00106EF4`.
 
 ## `n001a` remains a later selection path
 

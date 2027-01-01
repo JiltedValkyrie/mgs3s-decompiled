@@ -6,8 +6,10 @@ This page records the outer frame handled by the Disc 2 resident code. It
 does not assign host, list, or join meaning to packet types or fields.
 
 Source: `src/disc2/mgs3_n_main/auto/stage_00180000.c`, functions
-`0x00189A80`, `0x00199210`, `0x00199548`, `0x00199708`, `0x001A3DD8`,
-`0x001A4810`, `0x001A5580`, `0x001A7C60`, `0x001BA4C0`, `0x001BCDF0`,
+`0x00189A80`, `0x00199210`, `0x00199548`, `0x00199708`, `0x001A24D0`,
+`0x001A2E18`, `0x001A2F08`, `0x001A2FD8`, `0x001A3160`, `0x001A3DD8`,
+`0x001A4810`, `0x001A4D08`, `0x001A5580`, `0x001A7C60`, `0x001BA4C0`,
+`0x001BCDF0`,
 `0x001BD070`, `0x001BD238`, `0x001BD500`, and `0x001BDEA8`;
 `src/disc2/mgs3_n_main/r5900/shimmed_00180000.c`, functions `0x0018E528`
 and `0x0018E9E8`; and `src/disc2/mgs3_n_main/auto/stage_001c0000.c`,
@@ -103,13 +105,30 @@ the value `0x001A3DD8` is formed at `0x001A482C`. The `0x001A7C60` callback
 store is at VA `0x001A7CE4`, file offset `0xA8CE4`; its value
 `0x001A7848` is formed at `0x001A7CC4`.
 
-`0x001BA4C0` selects an interface through route state (`iVar25` comes from
-`*(iVar24 + 0x48)` on one path and `*(iVar15 + 0x0C)` on another) before
-calling its `+0xC0` pointer. The selected object uses fields `+0x30` and
-`+0x40`, matching the first constructor's flags and MTU fields. No traced
-pointer assignment proves that either constructor's object is the object
-selected by `0x001BA4C0`. The route-pointer identity edge remains unresolved;
-neither callback is established as the selected transmit target.
+`0x001A24D0` registers a parent object and creates a node for its protocol
+record. The node stores the parent at `+0x0C`, and the parent stores the node
+at `+0x0C`. The raw instructions at `0x001A275C` and `0x001A2790` show those
+two stores (file offsets `0xA375C` and `0xA3790`). The first object is
+registered by `0x00189A80` before `0x001A4810` installs `0x001A3DD8` at its
+`+0xC0`; the second is allocated and registered by `0x001A5580` before
+`0x001A7C60` installs `0x001A7848`. A third registration call site is
+`0x001A4D08`.
+
+In `0x001BA4C0`, one route path calls `0x001A3160` and uses the returned
+node's `+0x0C` parent pointer. Raw instructions at `0x001BA6D0` and
+`0x001BA6E4` show the selector call and parent load (file offsets `0xBB6D0`
+and `0xBB6E4`). The other route path takes its parent from route state
+`+0x48` (raw instruction `0x001BA73C`, file offset `0xBB73C`). Both paths
+dispatch through the selected parent's `+0xC0` callback: raw instructions
+`0x001BAB70`–`0x001BAB74` and `0x001BAFE0`–`0x001BAFEC` show the callback
+load and indirect call (file offsets `0xBBB70`–`0xBBB74` and
+`0xBBFE0`–`0xBBFEC`).
+
+Both constructor objects are registered candidates for this route, and each
+has its `+0xC0` callback installed. The selector can also return the object
+registered through `0x001A4D08`. The checked path does not establish which
+registered object matches a particular MGO packet's endpoint, so the
+concrete packet-to-interface choice remains unresolved.
 
 The traced open path at `0x0018E528` opens provider type 2, mode 1 for the
 supplied remote IPv4 endpoint and reaches operation 4 at `0x001D77C8`. No
