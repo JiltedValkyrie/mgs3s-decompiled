@@ -430,6 +430,24 @@ different paths. The meaning of that result code and the actual path taken
 in a session remain open; the stage-selection facts above do not establish
 that this reset branch executes.
 
+### Alternative stage-array source and result query
+
+The wrappers `0x001977A0` and `0x001977B8` both select operation index `0x16`.
+The first calls `0x0018F510`, which checks the word at
+`handle + 0x1108 + 4 * operation_index` for value 2 before returning 1.
+The second calls `0x0018F558`, which reads the result word at
+`handle + 0x11AC + 4 * operation_index`. These offsets identify the queried
+state and result, without assigning a meaning to result -506.
+
+When that result is zero, the `ntmenu2` branch at `0x00360300` calls
+`0x00194488(handle)`. That helper returns `handle + 0x6F50` for a non-null
+handle. The caller copies `0x2B4` bytes from this address to actor offset
+`0x50`, then rejoins the validation path. The copy includes the arrays at
+actor offsets `0x284` and `0x294`; the first stage byte is therefore sourced
+from `handle + 0x7194` on this branch. It is not replaced with the conditional
+reset initializer's first stage byte. The upstream producer of the copied
+buffer and the actual operation result in a session remain open.
+
 ## Player model word selection
 
 In `n001a`, helper `0x0040BC38` reads option `-m`. If absent it clears actor
