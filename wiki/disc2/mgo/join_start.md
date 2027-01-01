@@ -3,9 +3,10 @@
 [Metal Gear Online index](../metal_gear_online.md)
 
 Resident source shows a conditional remote IPv4 endpoint setup path. Raw
-`ntmenu2.elf` bytes contain a statically mapped overlay stage-selection path.
-The initialised registry contains a static `(node key 2, record key 1)` match
-to callback `0x001E2790`. Runtime loading and execution of the overlay path,
+`ntmenu2.elf` bytes contain a statically mapped overlay stage-selection path
+and conditional scheduler registration for dispatcher `0x00360D78`. The
+initialised registry contains a static `(node key 2, record key 1)` match to
+callback `0x001E2790`. Runtime loading and activation of the overlay path,
 endpoint role, and whether the stage request starts a playable match remain
 unproven.
 
@@ -49,10 +50,12 @@ and `+0x2A` fields to `0x0018E7B0`. These edges do not establish which
 The generated source locations are `stage_00180000.c` functions
 `0x001911C8`, `0x001907C8`, and `0x00190290`, and
 `r5900/shimmed_00180000.c` function `0x0018F288`. In
-`orig/disc2/net/mgs3_n_main.elf`, the sole `PT_LOAD` maps `.text` from VA
-`0x00100000` at file offset `0x1000`; thus
+the extracted resident ELF `orig/disc2/net/mgs3_n_main.elf`, the sole
+`PT_LOAD` maps `.text` from VA `0x00100000` at file offset `0x1000`; thus
 `file offset = 0x1000 + (VA - 0x00100000)`. The corresponding raw file
 offsets are `0x921C8`, `0x917C8`, `0x91290`, and `0x90288`.
+All resident file offsets on this page refer to that extracted/decompressed
+ELF, not to offsets in the original compressed `MGS3_N.ELF` container.
 Raw JALs in this path are at VA `0x001902D4` (word `0x0C0641F2`, file
 offset `0x912D4`) to `0x001907C8` and VA `0x001902F0` (word `0x0C063CA2`,
 file offset `0x912F0`) to `0x0018F288`.
@@ -460,8 +463,52 @@ stage-selection trace and its conditional gates are in
 
 This establishes the response-to-array layout in the static image. The raw
 image also contains conditional callback paths through `0x4310`/`0x4311`,
-`0x4316`/`0x4317`, and the state-8 procedure call. It does not prove that the
-runtime dispatcher re-enters each state for the same actor.
+`0x4316`/`0x4317`, and the state-8 procedure call. It does not show that a
+live network response advances the dispatcher through those states.
+
+### Dispatcher registration and scheduler
+
+In `orig/disc2/net_stages/ntmenu2.elf`, the raw routine at header-declared
+overlay VA `0x00360F80` (file offset `0x85F80`, ELF `PT_LOAD` VA `0x002EBB80`)
+sets `s0` to dispatcher `0x00360D78` at file offsets `0x85F9C` and `0x85FA4`.
+It stores that pointer to resident global `0x0023A434` at file offset
+`0x85FC8`, stores `0x006117B8` to resident global `0x0023A430`, then calls
+resident allocator wrapper `0x00122BD8` at file offset `0x85FD0` with size
+`0x420` and flags `0x0E000001`. After allocation, it calls resident
+registration helper `0x00122980` at file offset `0x85FFC`, passing the object
+in `a0`, the flags in `a1`, dispatcher `0x00360D78` in `a2`, and
+`0x00360EC0` in `a3` (raw JAL word `0x0C048A60`).
+
+In `orig/disc2/net/mgs3_n_main.elf`, whose `.text` `PT_LOAD` maps file offset
+`0x1000` to VA `0x00100000`, `0x00122980` stores `a2` at object `+4`, `a3` at
+object `+0x14`, resident global `0x0023A430` at object `+0x38`, and flags at
+object `+0x0C`, then links the object into scheduler list 6 through
+`0x00122840`. The callback store is raw VA `0x00122984`, file offset
+`0x23984`. The scheduler at
+`0x00122F58` loads object `+4` at raw VA `0x001230A4`, file offset `0x240A4`,
+and calls the loaded pointer with the object as `a0` at raw VA `0x001230CC`,
+file offset `0x240CC`. Thus, if the factory call runs and the scheduler visits
+the registered object, it calls `0x00360D78` on that same object. Global
+`0x0023A434` is the scheduler's active callback slot: the scheduler saves it,
+loads the object's callback into it, calls through it, and restores it.
+
+The only aligned raw JAL to `0x00360F80` found in `ntmenu2.elf` is at
+`PT_LOAD` VA `0x002E40D0`, file offset `0x7E4D0` (header-declared overlay
+alias `0x003594D0`). Its delay-slot instruction at VA `0x002E40CC`, file
+offset `0x7E4CC`, sets `a0 = 1`. The lifted source places this call in
+`sub_002E3C78` (`vu0_lifted_002c0000.c`, range `0x002E3C78` through
+`0x002E4318`). The caller's live entry and its connection to lobby selection
+are not established. The native character-table entry at file offsets
+`0x10A8`/`0x10AC` maps hash `0x00CCBEFE` to `0x0034B138`; that target maps to
+file offset `0x70138` and registers a separate callback `0x0034A598`. The
+separate raw routine `0x00359A78` (file offset `0x7EA78`) materialises and
+registers callback `0x003597F8` (file offset `0x7E7F8`, ELF `PT_LOAD` VA
+`0x002E43F8`). Neither path has a proven route to `0x00360F80`.
+
+The static registration proves that the dispatcher is installed as an update
+callback when this factory executes. It does not prove that this factory or
+the containing caller runs during a live MGO selection, or that a live
+network response advances this object through the states below.
 
 ### Conditional `ntmenu2` state chain
 
@@ -497,10 +544,12 @@ state-index, thunk, and callback mapping is:
 | 10 | `0x00360E98` / `0x85E98` | `0x00360BD8` / `0x85BD8` |
 
 This proves the dispatcher-to-table-to-thunk-to-callback relation in the
-static image. The recovered loader source reads the stage header but does not
-show the copy or rebase call path that makes this overlay address space live.
-A same-actor runtime caller that re-enters the dispatcher after state writes
-is also unproven.
+static image. The factory and resident scheduler above prove the conditional
+registration and same-object callback call when that object is scheduled.
+The recovered loader source reads the stage header but does not show the copy
+or rebase call path that makes this overlay address space live. The live
+creator/selection path and state advancement after network replies remain
+unproven.
 
 The callback bodies contain these conditional state mechanics. File offsets
 and overlay VAs identify raw image bytes; they do not claim recovered C bodies
@@ -554,15 +603,18 @@ asynchronous `STGDEC` load. The exact MGO evidence and loader queue are in
 This stops at a conditional stage-request creation. No runtime path proves
 that a live `0x4311` completion supplies token `0x37C884`, that its handler
 runs before a later `0x001049D0` pass, or that the stage decoder completion
-activates the loaded overlay. The separate outer caller that re-enters
-dispatcher `0x00360D78` with the same actor after earlier state writes is also
-unproven. The state-3 callback reads actor `+0x304`, but no producer for that
-field has been established; no parent-actor writer is claimed here. The static
-state chain does not prove that a selected endpoint connected or that a
-playable match began.
+activates the loaded overlay. The factory-to-scheduler callback edge is
+statically proven, but the live caller path and state advancement through
+network replies remain open. The state-3 callback reads actor `+0x304`, but
+no producer for that field has been established; no parent-actor writer is
+claimed here. The static state chain does not prove that a selected endpoint
+connected or that a playable match began.
 
 ## Open edges
 
+- Dispatcher registration and same-object scheduler callback: the static
+  factory-to-registration-to-scheduler edge is proven; runtime factory
+  activation and state advancement on the live selection path remain open.
 - `0x2003` record to remote IPv4 endpoint setup: setup primitive proven;
   caller and record role remain open.
 - Same-actor state-dispatch re-entry after response copy and through states
