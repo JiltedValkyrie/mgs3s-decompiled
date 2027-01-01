@@ -95,8 +95,7 @@ Procedure 40 passes `(argument 1, 42, argument 2, argument 3)` to procedure
 maps this hash to `0x00382D80`. Procedure 41's `cmd_082BC9` at `0x12C73`
 carries hash `0x00367D64` with `-p=argument 3` (the main-supplied value 102);
 the table at file offset `0x100` maps this separate hash to `0x0040D860`.
-Neither callback's behaviour nor the meaning of `-p` is established. Passing
-102 through `-p` does not prove that procedure 102 is invoked. Procedure 41's
+The handler stores the callback number. Procedure 41's
 six explicit mode cases create actor hash `0xC8E303` with these callback
 options:
 
@@ -121,15 +120,13 @@ Procedure 102 is table entry `0x8C9E`; its conditional body contains `CALL 57`
 with arguments 1 through 8, literal 104, name hash `0x00487E52`, and
 argument 10. A scan of the `n001a` main block and all 108 procedure blocks,
 masking the call variant bit, found no `CALL 102`. Procedure 102 is the only
-direct static caller found for procedure 57. The callback at `0x0040D860`
-that receives `-p=102` has not been traced to that procedure call.
+direct static caller found for procedure 57. The indirect procedure 102
+call is at `0x0040D9C0` in the command used by procedure 62.
 
 Procedure 57 is table entry `0x63D2`. Its `cmd_6592A7` at GCX offset
 `0x14CB9` creates actor hash `0xE4B84A` with `-m=argument 2` and
-`-p=arguments 5, 6, 7`. The `-p` option's field meaning and the runtime values
-of those arguments are not established. They do not prove a spawn transform
-or player-start position; the model and draw limits are in
-[`player_model.md`](player_model.md).
+`-p=arguments 5, 6, 7`. See [player creation](player_model.md) for the
+locator arrays and the different local and remote Y offsets.
 
 Function `0x003F74C8` checks that the procedure number at actor offset `0x44`
 is nonnegative. It constructs a two-argument procedure call:
@@ -191,11 +188,8 @@ argument 1; and `p` receives argument 2. The `t` value is argument 1 in case
 The resource table begins at GCX offset `0x1CC`; its entries are offsets
 relative to the data block base at `0x203C`. Adding that base gives the GCX
 file offsets and spans listed above. The resources decode to arrays of
-32-bit values, not readable Japanese or English labels. Their value semantics
-and backing text remain unknown. This procedure 101-to-62 trace does not
-establish a stage load or match start. No retail manual lobby label is
-established by these procedure or
-resource records.
+32-bit locator hashes consumed by `0x0040D898`. See
+[procedure 62 placement](player_model.md#procedure-62-supplies-the-placement).
 
 ## FCA54F buffered dispatch into the resident provider path
 
@@ -241,18 +235,15 @@ identify the three bytes as host, list, join, staging, ready, or match-start
 data. The resident VM dispatcher at `src/disc2/mgs3_n_main/auto/stage_00100000.c`,
 address `0x001257F0`, looks up procedure 62's command hash `0x190342`, loads
 target `0x0040D898` from the matching registry pair, and calls it with the
-parsed argument-vector pointer in A0. Target `0x0040D898` is inside lifted
-function `sub_0040D4D0`, range `0x0040D4D0–0x0040DA10`, in
-`src/disc2_net_stages/n001a/r5900/vu0_lifted_00400000.c`. The preceding code
-at `0x0040D888–0x0040D894` sets `t1` to `0x2F6120` and clears `t2`; the
-registry target skips those instructions. At `0x0040D898`, the block reads
-through `t1`, uses A0 as a memory base, loads and swaps 128-bit vectors, loops
-four times, and returns at `0x0040D8D8`. Standalone call behaviour is
-unverified because the target enters after register setup. No network or
-match-start operation appears in this block. Separately, procedure 86 remains
-untraced at runtime: the constructor stores it at actor offset `+0x48`, while
-the located callback wrapper `0x003F74C8` reads `+0x44`; no
-`+0x48`-to-`0x00125968` invocation has been established.
+parsed argument-vector pointer in A0. Blob address `0x0040D898` is at
+`f8c687.bin` offset `0x131898`, ELF file offset `0x132898` and wrapper VA
+`0x00398498`. The vector loop in `vu0_lifted_00400000.c` at wrapper VA
+`0x0040D898` belongs to different bytes. The registry handler reads
+`-p` and invokes the selected procedure at `0x0040D9C0`.
+
+Procedure 86 has a separate caller. `0x003F6F28` calls `0x003F7540`,
+which reads `+0x48` and tail-calls `0x00125968` at `0x003F755C` when
+the procedure number is nonnegative. Live execution remains unverified.
 
 ## Callback state gates
 
@@ -278,18 +269,19 @@ invocation at `0x003F73DC`. The `0x0213` branch has separate flag tests and does
 not establish the same callback invocation.
 
 These two observed invocation paths both depend on bit 0 at `0x0028D50C`.
-The origin of that bit, initial member population, and the full member-state
-transition sequence remain open.
+The [session initialiser](stage_selection.md) supplies this bit on the
+host path. Member survival and the actual event sequence remain open.
 
 ## Transition into callback state 4
 
 State 3 dispatches to `0x003F6DC0`. When actor field `0x5C` equals 1, the
 handler requires bit `0x400` in actor field `0x64` before progressing. It
-resolves actor field `0x74`, copies its low byte to `0x00239530`, and tail-calls
-`0x003F65E0(actor, 4)` at `0x003F6E3C`. Helper `0x003F65E0` writes the new state
-to actor offset `0x58` and clears offsets `0x5C` and `0x60`. An alternate path
-for field `0x5C == 0` checks other source fields; its complete transition
-conditions remain to be cataloged.
+copies the low byte of `+0x74` to `0x00229530` when the word differs from
+`0xFF`. The signed displacement at `0x003F6E20` is `-0x6AD0` from `0x00230000`.
+The `0xFF` branch instead reads the selection through `0x003F7DF0`. Both
+can reach `0x003F65E0(actor, 4)` at `0x003F6E3C`. This helper writes the
+state to `+0x58` and clears `+0x5C` and `+0x60`. See
+[player creation](player_model.md) for the `+0x5C == 0` route.
 
 Function `0x003F7C40` is a producer of the `0x400` bit: it ORs that bit into
 actor field `0x64` and stores its third argument in field `0x74` when the

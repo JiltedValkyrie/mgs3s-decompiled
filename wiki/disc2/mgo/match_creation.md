@@ -123,6 +123,28 @@ via `0x0018EE50` and the result via `0x0018EE78`. These calls occur at
 for `0x4317`. The actor advances on later scheduled updates.
 The gameplay role of each packet remains open.
 
+## A zero-length `0x4317` reply
+
+A normal fresh receive clears the packet before reading its 24-byte header.
+Calls at `0x0018EB18` and `0x0018F090` invoke `0x00199920` unless already
+in receive state 5 or 6. The fresh path in `0x00199210` also zeroes `0x400`
+bytes starting at packet `+0x40` at `0x00199258` and `0x00199268`. A zero
+length at `0x001993DC–0x001993EC` skips the body read and reaches the
+receive-state 7 store at `0x001992EC` with return value zero. The enclosing
+receiver also checks sequence at `0x0018EC54` or `0x0018F0E0`.
+
+After dispatch, `0x00194EA4` calls `0x001999D8` to clear cursor `+0x454`.
+`0x00194EB0` calls `0x00199E38`. It reads four bytes at `+0x40` in big-endian
+order, checking the cursor against `0x3FD` without consulting the length
+at `+4`. The cleared buffer therefore produces zero even if the header
+declares no body. This does not establish a fixed wire length for `0x4317`.
+
+Operation `0x19` gets state 2 at handle `+0x116C` and the result at `+0x1210`.
+In `ntmenu2` state 7, the accumulator must remain below `0x1771`.
+`0x00360980` calls `0x00197988` to consume completion through `0x0018F510`.
+`0x00360990` calls `0x001979A0` to read the result through `0x0018F558`.
+A nonzero result branches to `0x00360B38`. Zero selects state 8 at `0x003609A4`.
+
 ## Session data and stage request
 
 After a zero `0x4311` result, `0x003607FC / 0x857FC` calls `0x0035FDB0`.

@@ -64,9 +64,9 @@ nonzero and `0x001979A0(actor field 0x40)` to return zero. The former tail-calls
 with the same second argument. These are raw resident instruction facts,
 not names for the operation or its state.
 
-The transition into dispatcher state 7 remains open. A local member-producing
-branch is present, but its existence does not establish an unconditional
-startup route. The later script dispatch is described below.
+The [state 6 handler](match_creation.md) sets state 7 at `0x003608C0`
+on a zero return from `0x001978E8`. Reaching the member-producing branch
+also depends on the operation result and subsequent stage selection.
 
 ### Operation `0x16` code path and stage selection
 
@@ -120,8 +120,8 @@ native table at file offset `0x328` maps `0x00BF051F` to `0x00382D80`.
 Procedure 41's `cmd_082BC9` at GCX offset `0x12C73` instead uses hash
 `0x00367D64` with `-p=argument 3`, which receives the main-supplied value
 102. The native table at file offset `0x100` maps `0x00367D64` to
-`0x0040D860`. Neither callback's behaviour nor the meaning of `-p` is
-established, so this value does not prove that procedure 102 runs.
+`0x0040D860`. It stores the callback number at `0x002F2BAC`. A separate
+command in procedure 62 passes 102 to the procedure executor.
 
 Procedure 41's six mode branches issue `cmd_6592A7` for actor hash `0xC8E303`
 at GCX offsets `0x12C93`, `0x12CCC`, `0x12D08`, `0x12D44`, `0x12D80`, and
@@ -132,14 +132,10 @@ through 8, literal 104, name hash `0x00487E52`, and argument 10. Procedure 57
 then issues `cmd_6592A7` for actor hash `0xE4B84A`, including `-m=argument 2`
 and `-p=arguments 5, 6, 7`. A scan of the GCX main block and all 108
 procedures found no `CALL 102`; procedure 102's `CALL 57` is its only direct
-static caller found for procedure 57. This is a script structure, not proof
-that the callback runs or that procedure 57 creates a live player.
-
-The `-p` values have no verified position or transform meaning, and their
-runtime values are unknown. No `n001a` spawn coordinate, model identity, or
-visible draw path is established. See
-[`member_callback.md`](member_callback.md) for the supervisor/member callback
-fields and [`player_model.md`](player_model.md) for the model-selection path.
+static caller found for procedure 57. The indirect call at `0x0040D9C0`
+supplies procedure 102 with the locator transform on a successful lookup.
+See [member callbacks](member_callback.md) and [player creation](player_model.md)
+for the conditions, actor fields and limits of the evidence.
 
 ### Session selection property producer
 
