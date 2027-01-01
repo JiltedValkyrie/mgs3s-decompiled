@@ -39,19 +39,16 @@ file offset `0x1494`). `gcl_find_cmd_entry` walks the linked nodes and their
 entries (`src/main/gcl_ops.c`).
 
 The title page's type-2 GCX span is `[0x195990, 0x1A80F0)` under key
-`0x02180720` (title page tag 46). GCX resource-table entry 88 spans
-`[0x2D5F, 0x12760)` (table offset `0x1CC`, data base `0x203C`). At
-GCX-relative offset `0x12483`, the resource contains this encoded GCL command.
-The callback hash occurs once in the full `0x12760`-byte GCX span, at
-`0x1248A`:
+`0x02180720` (title page tag 46). The extracted GCX is `0x12760` bytes and has
+72 procedure entries. Its main-offset word at file offset `0xB3B0` is
+`0x729F`, placing the main block at `0x12653`. Procedure 57 has table value
+`0x70C3` and starts at file offset `0x12477`. Its two `cmd_082BC9` commands
+are:
 
 | GCX offset | Bytes | Meaning |
 | ---: | --- | --- |
-| `0x12483` | `6D 0D` | Length-wrapped command block |
-| `0x12485` | `C9 2B 08` | Command hash `0x082BC9` |
-| `0x12488` | `05` | Five argument bytes |
-| `0x12489` | `06 D7 A1 E7` | Integer name hash `0x00E7A1D7` |
-| `0x1248D` | `C3` | One-byte integer value 2 |
+| `0x12479` | `69 C9 2B 08 04 06 1F 05 BF 00` | `cmd_082BC9`, name hash `0x00BF051F` |
+| `0x12483` | `6D 0D C9 2B 08 05 06 D7 A1 E7 C3 52 76 C2` | `cmd_082BC9`, name hash `0x00E7A1D7`, `Small(2)`, option `v=1` |
 
 `gcl_exec_command` reads the command hash and argument length
 (`src/main/gcl_helpers.c`, `0x001248D8`). `cmd_082bc9` reads the name hash,
@@ -62,13 +59,15 @@ with `(tag & 0xC0) == 0xC0` as `(tag & 0x3F) - 1`, advancing by one byte
 After `cmd_082bc9` consumes the name hash, `fcn_00382DF8` reads this next
 integer from the GCL cursor and passes it to `func_00100A90`
 (`src/disc2_stages/title_disc2/auto/stage_00380000.c`, `0x00382DF8`). If this
-resource block executes, the callback uses path-table index 2.
+procedure block executes, the callback uses path-table index 2. The title GCX
+main block and all 72 procedure blocks contain no static `CALL 57`, so the
+`ONLINE MODE` display row at `0x00276C94` is not yet connected to this command.
 
 Index 2 resolves to `cdrom0:\MGS\NET\MGS3_N.ELF;1`. Shared-main loader
 `0x00103C80` can reach `LoadExecPS2` at `0x001040F8` after its readiness,
 protocol, request, and synchronisation checks. The GCX encodes the callback
 and index argument, but no edge from the displayed `ONLINE MODE` row at
-`0x00276C94` to resource entry 88 has been established. The row-to-resource
+`0x00276C94` to procedure 57 has been established. The row-to-procedure
 selection edge remains open, as does runtime completion of the loader guards.
 
 Checked sources: raw
@@ -79,6 +78,29 @@ Checked sources: raw
 [`gcl_vm.c`](../../../src/main/gcl_vm.c),
 [`gcl_ops.c`](../../../src/main/gcl_ops.c), and
 [`stage_00380000.c`](../../../src/disc2_stages/title_disc2/auto/stage_00380000.c).
+
+## `n001a` script callback and player-start boundary
+
+The `n001a` GCX main block passes `(101, 102, 86)` to procedure 40. Procedure
+40 calls procedure 41 with `(argument 1, 42, argument 2, argument 3)`. Its
+`cmd_082BC9` at GCX offset `0x12C48` carries hash `0x00BF051F`; the `n001a`
+native table pair at `f8c687.bin+0x328` maps that hash to `0x00382D80`.
+Procedure 41's `cmd_082BC9` at `0x12C73` instead carries hash `0x00367D64`
+and `-p=argument 3` (value 102); the native table pair at `f8c687.bin+0x100`
+maps it to `0x0040D860`. These are separate callback targets. Their callback
+behaviour and the meaning of `-p` remain unknown.
+
+Procedure 41's six mode branches create actor hash `0xC8E303` with callback
+values `-s=30`, `-i=44`, `-e=42`, `-n=51`, `-m=101`, and `-j=86`. Procedure
+102 contains a conditional `CALL 57`, but no `CALL 102` appears in the GCX
+main block or any of its 108 procedures. Procedure 57 creates actor hash
+`0xE4B84A` with `-m=argument 2` and `-p=arguments 5, 6, 7`; these values do
+not establish a spawn position. The callback's reach to procedure 102,
+procedure 57's runtime activation, spawn transform, model identity, and draw
+path remain unproven. See
+[`stage_selection.md`](stage_selection.md) and
+[`member_callback.md`](member_callback.md) for the full script and actor
+traces.
 
 ## Later static `ntmenu2` route
 

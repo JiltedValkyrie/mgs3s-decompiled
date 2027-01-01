@@ -105,6 +105,42 @@ the next byte. Thus the `n001a` case requires a selected stage byte of 1;
 the runtime property values, complete callback branch execution, and state
 preservation across the actual stage load remain unverified.
 
+### `n001a` script bootstrap and actor-start boundary
+
+The `n001a` page's type-2 key `0x180720` contains 108 procedures. Its main
+block calls procedure 40 with `U16(101)`, `U16(102)`, and `U16(86)`. Procedure
+40 calls procedure 41 with `(argument 1, U16(42), argument 2, argument 3)`.
+The relevant table entries are procedure 40 at `0x436A`, procedure 41 at
+`0x4394`, procedure 57 at `0x63D2`, procedure 101 at `0x8C66`, and procedure
+102 at `0x8C9E`.
+
+Procedure 40 contains `cmd_082BC9` with name hash `0x00BF051F` at GCX offset
+`0x12C48`; the command has no `-p` option. The extracted `n001a/f8c687.bin`
+native table at file offset `0x328` maps `0x00BF051F` to `0x00382D80`.
+Procedure 41's `cmd_082BC9` at GCX offset `0x12C73` instead uses hash
+`0x00367D64` with `-p=argument 3`, which receives the main-supplied value
+102. The native table at file offset `0x100` maps `0x00367D64` to
+`0x0040D860`. Neither callback's behaviour nor the meaning of `-p` is
+established, so this value does not prove that procedure 102 runs.
+
+Procedure 41's six mode branches issue `cmd_6592A7` for actor hash `0xC8E303`
+at GCX offsets `0x12C93`, `0x12CCC`, `0x12D08`, `0x12D44`, `0x12D80`, and
+`0x12DBC`.
+Their callback options are `-s=30`, `-i=44`, `-e=42`, `-n=51`, `-m=101`, and
+`-j=86`. Procedure 102 contains a conditional `CALL 57` with arguments 1
+through 8, literal 104, name hash `0x00487E52`, and argument 10. Procedure 57
+then issues `cmd_6592A7` for actor hash `0xE4B84A`, including `-m=argument 2`
+and `-p=arguments 5, 6, 7`. A scan of the GCX main block and all 108
+procedures found no `CALL 102`; procedure 102's `CALL 57` is its only direct
+static caller found for procedure 57. This is a script structure, not proof
+that the callback runs or that procedure 57 creates a live player.
+
+The `-p` values have no verified position or transform meaning, and their
+runtime values are unknown. No `n001a` spawn coordinate, model identity, or
+visible draw path is established. See
+[`member_callback.md`](member_callback.md) for the supervisor/member callback
+fields and [`player_model.md`](player_model.md) for the model-selection path.
+
 ### Session selection property producer
 
 In `ntmenu2`, function `0x0035FDB0` obtains session 0 through
