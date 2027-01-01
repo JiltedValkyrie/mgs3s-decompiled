@@ -514,6 +514,29 @@ subcalls, indirect callbacks, and complete stage-load initialization still
 require their effects to be checked before asserting that a member survives
 the transition.
 
+### Stage-load procedure callback boundary
+
+The stage-load path has a procedure callback boundary after the cleanup
+call: `0x00104A4C` calls `0x00103668`, then the test at `0x00104A6C`
+checks bit `0x40` of word `0x002C6B78`. With that bit clear,
+`0x00104A80` calls `0x0011B4D0(0)`; with it set, `0x00104B5C` calls
+`0x0011B4D0(1)`. Later, bit `0x200` of the same word gates a call to
+`0x0011B4D0(3)` at `0x00104AE0`. The call at `0x00104AE8` then invokes
+`0x0011B460`, which clears twelve words in `[0x00285910, 0x00285940)`.
+
+Wrapper `0x0011B4D0` sets its second argument to zero and tail-jumps to
+`0x0011B490`. That helper loads the word at `0x00285910 + 4 * index`
+at `0x0011B4A8`. A nonpositive word returns without dispatch; a positive
+word becomes the first argument to `0x00103A98` through the tail jump at
+`0x0011B4B8`. Function `0x00103A98` in turn tail-jumps to GCX procedure
+executor `0x00125968` at `0x00103AA4`.
+
+These are conditional dispatch sites, not proof that any slot is populated
+during the `ntmenu2` transition. The active slot contents and any procedure
+effects remain to be established. They form an additional boundary that
+must be checked before treating the earlier cleanup sweep as proof of
+member-table or current-id persistence.
+
 ## Player model word selection
 
 In `n001a`, helper `0x0040BC38` reads option `-m`. If absent it clears actor
