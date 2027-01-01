@@ -3,51 +3,82 @@
 [Metal Gear Online index](../metal_gear_online.md)
 
 This page records the resident worker's boot-time stage request. It separates
-that request from the later `ntmenu2` route to `n001a`.
+that request from the later `ntmenu2` route to `n001a` and records the title
+GCX callback path. The final row-selection edge remains open.
 
-## Title-to-resident boundary
+## Title row text and callback registration
 
 The title page has the label `ONLINE MODE` at title ELF file offset `0x27B210`
 and VA `0x004E0E10`. Its display-table reference is at file offset `0x11094`
-and VA `0x00276C94`. Candidate callback `fcn_00382DF8` reads a GCL integer
-and uses it as the shared-main path-table index. Its adjacent hash/pointer
-words at title ELF file offsets `0x11E8`/`0x11EC` do not prove registration or
-execution. The menu-to-callback edge and argument value remain open; see
-[`title_launch.md`](title_launch.md).
+and VA `0x00276C94`.
 
-The raw title ELF has one occurrence of callback pointer `0x00382DF8`, at file
-offset `0x11EC` (VA `0x00266DEC`), beside candidate hash `0x00E7A1D7` at file
-offset `0x11E8` (VA `0x00266DE8`). The ELF `PT_LOAD` maps file offset `0x1000`
-to VA `0x00266C00`. `fcn_003B9A70` selects display-table base `0x00276C20`
-and walks its entries to render text; the `ONLINE MODE` reference at
-`0x00276C94` is in that display path. The pair does not show active GCL
-registration or connect row selection to the callback.
+The title ELF `PT_LOAD` maps file offset `0x1000` to VA `0x00266C00`. The stage
+header at file offset `0x100C` / VA `0x00266C0C` points to the character table
+at VA `0x00266C18` (file offset `0x1018`). It has 63 entries before the
+null-function sentinel at file offset `0x1210` / VA `0x00266E10`. Entry 58 at
+file offset `0x11E8` / VA `0x00266DE8` stores hash `0x00E7A1D7` and function
+pointer `0x00382DF8`.
+
+`stage_overlay_init` takes the table pointer from the stage header,
+`stage_chara_count` counts entries to the sentinel, and `stage_find_chara_fn`
+binary-searches the sorted hash/function pairs
+(`src/main/stage_loader.c`, `0x00104A40`–`0x00104AD0`). This proves title
+character-table registration of `fcn_00382DF8` under `0x00E7A1D7`.
+
+## GCL command and index argument
+
+The shared-main command table registers hash `0x082BC9` to `cmd_082bc9` at
+`0x0011A958`. In `orig/main_00100000.elf`, `PT_LOAD` maps file offset `0x1000`
+to VA `0x00100000`; the hash and function pointer are at file offsets
+`0xD76A8` / `0xD76AC` and VAs `0x001D66A8` / `0x001D66AC`. The command-list
+node at file offset `0xD76D8` / VA `0x001D66D8` has count 7 and points to the
+entries at `0x001D66A0`. `fcn_0011AB50` links the node into the list at
+`0x00219290`. Shared startup `fcn_00100390` calls `fcn_00104458`, which calls
+`fcn_0011AB50` (`src/main/auto/boot_00100000.c`; raw call at VA `0x00100494`,
+file offset `0x1494`). `gcl_find_cmd_entry` walks the linked nodes and their
+entries (`src/main/gcl_ops.c`).
 
 The title page's type-2 GCX span is `[0x195990, 0x1A80F0)` under key
-`0x02180720` (Disc 2 title page tag 46). Resource-table entry 88 spans
-`[0x2D5F, 0x12760)` within that GCX data (table offset `0x1CC`, data base
-`0x203C`). The only low-24 hash sequence match in the span is at GCX offset
-`0x1248A`, inside resource data; this is not a decoded command invocation. No
-decoded menu action or caller in the checked title data binds the `ONLINE MODE`
-row to the candidate hash/pointer pair or supplies integer argument `2`.
+`0x02180720` (title page tag 46). GCX resource-table entry 88 spans
+`[0x2D5F, 0x12760)` (table offset `0x1CC`, data base `0x203C`). At
+GCX-relative offset `0x12483`, the resource contains this encoded GCL command.
+The callback hash occurs once in the full `0x12760`-byte GCX span, at
+`0x1248A`:
+
+| GCX offset | Bytes | Meaning |
+| ---: | --- | --- |
+| `0x12483` | `6D 0D` | Length-wrapped command block |
+| `0x12485` | `C9 2B 08` | Command hash `0x082BC9` |
+| `0x12488` | `05` | Five argument bytes |
+| `0x12489` | `06 D7 A1 E7` | Integer name hash `0x00E7A1D7` |
+| `0x1248D` | `C3` | One-byte integer value 2 |
+
+`gcl_exec_command` reads the command hash and argument length
+(`src/main/gcl_helpers.c`, `0x001248D8`). `cmd_082bc9` reads the name hash,
+resolves its title character function, and calls it
+(`src/main/gcl_stage.c`, `0x0011A958`). `gcl_parse_value` interprets any tag
+with `(tag & 0xC0) == 0xC0` as `(tag & 0x3F) - 1`, advancing by one byte
+(`src/main/gcl_vm.c`, `0x00123FA0`). Thus `0xC3` itself encodes integer 2.
+After `cmd_082bc9` consumes the name hash, `fcn_00382DF8` reads this next
+integer from the GCL cursor and passes it to `func_00100A90`
+(`src/disc2_stages/title_disc2/auto/stage_00380000.c`, `0x00382DF8`). If this
+resource block executes, the callback uses path-table index 2.
+
+Index 2 resolves to `cdrom0:\MGS\NET\MGS3_N.ELF;1`. Shared-main loader
+`0x00103C80` can reach `LoadExecPS2` at `0x001040F8` after its readiness,
+protocol, request, and synchronisation checks. The GCX encodes the callback
+and index argument, but no edge from the displayed `ONLINE MODE` row at
+`0x00276C94` to resource entry 88 has been established. The row-to-resource
+selection edge remains open, as does runtime completion of the loader guards.
 
 Checked sources: raw
 [`title_disc2.elf`](../../../orig/disc2/stages/title_disc2.elf),
-[`fcn_003B9A70`](../../../decompiled/disc2_stages/title_disc2/sub_003B9A70_003b9a70.c),
-[`fcn_00382DF8`](../../../src/disc2_stages/title_disc2/auto/stage_00380000.c),
-shared-main GCL lookup and dispatch in
-[`stage_00100000.c`](../../../src/disc3/sles_820_50_main/auto/stage_00100000.c)
-and [`gcl_helpers.c`](../../../src/main/gcl_helpers.c), plus the title GCX
-resource table, as indexed in [`title_launch.md`](title_launch.md). The exact
-open edges are row selection to callback and callback integer argument to
-index `2`.
-
-If that callback receives index 2, shared-main function `0x00100A90` reads
-the pointer at `0x001C5F78 + 4 * index`, whose index-2 string is
-`cdrom0:\MGS\NET\MGS3_N.ELF;1`. The guarded loader `0x00103C80` can reach
-`LoadExecPS2` at `0x001040F8` after its readiness, protocol, request, and
-synchronisation checks. This is a candidate load path; it does not establish
-that `ONLINE MODE` selects index 2 or that the runtime guards pass.
+[`main_00100000.elf`](../../../orig/main_00100000.elf), title GCX tag
+`0x02180720`, [`stage_loader.c`](../../../src/main/stage_loader.c),
+[`gcl_stage.c`](../../../src/main/gcl_stage.c),
+[`gcl_vm.c`](../../../src/main/gcl_vm.c),
+[`gcl_ops.c`](../../../src/main/gcl_ops.c), and
+[`stage_00380000.c`](../../../src/disc2_stages/title_disc2/auto/stage_00380000.c).
 
 ## Later static `ntmenu2` route
 
