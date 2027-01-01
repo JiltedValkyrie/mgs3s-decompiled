@@ -12,5 +12,6 @@ for current per-binary extraction state.
 - [Member and callback flow](mgo/member_callback.md): player-start guard, member records, procedure 101, callback state, and cleanup boundaries.
 - [Session protocol](mgo/session_protocol.md): request `0x4304`, response `0x4305`, and result handling.
 - [Request and response pairs](mgo/request_response.md): resident handling for `0x4300`/`0x4301` and `0x4304`/`0x4305`; packet purpose remains unknown.
+- [Resident network frame](mgo/network_transport.md): outer header, digest, byte transform, and unresolved transport provider.
 - [Stage selection](mgo/stage_selection.md): `ntmenu2` initialization, operation `0x16`, stage arrays, and cleanup gates.
 - [Player model](mgo/player_model.md): model selector, actor setup, and conditional motion update.
