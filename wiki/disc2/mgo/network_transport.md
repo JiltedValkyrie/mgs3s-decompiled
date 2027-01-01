@@ -616,6 +616,76 @@ The menu can send a UPnP `M-SEARCH` to `239.255.255.250:1900`. See
 and the send at `0x005FD464`. This is router discovery. The static trace
 does not prove LAN match discovery or identify a live server variant.
 
+### Peer word exchange
+
+Each side sends a four-byte word on stream 0. The guest sends its word
+before the flag and guest key. The host sends its own word on approval.
+
+For types 4 and 5, `0x001709F8` copies the remote IPv4 bytes to peer `+0x14`
+and `+4`. The instructions at `0x00170B4C to 0x00170B8C` read EE timer 3
+COUNT (`0x10001800`), the little-endian IPv4 word at `+4`, then EE timer 2
+COUNT (`0x10001000`), in that order. The two additions wrap at 32 bits.
+
+```text
+local = (IPv4_word + T2_COUNT + (T3_COUNT << 16)) mod 2^32
+```
+
+The stores at `0x00170B88` and `0x00170B8C` put this value in `+0x0C`
+and `+4` respectively. The type-2 slot takes the branch at `0x00170B34`
+and clears both words at `0x00170CFC to 0x00170D04`.
+
+1. Guest type 4 reaches `0x00170320` via `0x00170BEC`. The helper queues
+   the local word from `+0x0C` without swapping it, followed by the five
+   bytes supplied at `0x0036E57C`. The call at `0x00170380` uses stream 0.
+2. The host reads the first four bytes at `0x00171D64`. After allocating
+   a type-5 peer with its own local word, `0x0016F6F4` calls `0x00171B58`
+   with the guest word. It writes that word at `+4` and its XOR with
+   `0x4B58DE69` at `+8`. The local word at `+0x0C` stays intact.
+3. After the [guest key check](guest_join.md#host-check-of-the-guest-key),
+   `0x00172078` calls `0x00170320` with no extra bytes. Approval queues
+   the host word alone. Rejection sets mask `0x400` at `+0x10`, selecting
+   a single zero byte at `0x00170374`.
+4. The guest read at `0x00171BB8` requires exactly four bytes. A different
+   count selects peer state 6 at `0x00171D20`. On success the guest sets
+   mask 2 at `+0x10` and calls `0x00171B58` at `0x00171C08` to install the
+   host word. State 8 requires both low bits at `0x00171C1C`.
+
+### How the words affect packet acceptance
+
+The two words supply inputs to both the payload transform and the ten-byte
+packet check. For peer states at least 8, the sender at `0x001707A0 to 0x001707D8`
+uses the following values. Offsets are relative to the peer record.
+
+| Input | Use |
+| --- | --- |
+| `[+4] XOR [+0x0C]` | Initial value for the payload transform at `0x0016FF10` |
+| `[+8] XOR [+0x0C]` | Four-byte input to the check at `0x00170060` |
+
+The check helper runs two MD5 passes at `0x00170088 to 0x00170108`. It
+includes the four-byte input in both passes and folds the final digest
+into ten bytes at `0x0017010C to 0x00170164`. The sender appends these bytes
+at `0x001707E0 to 0x001707FC` before calling `0x00170180`.
+
+On receive, `0x00170DA8` calls `0x00170228` first. For peer states at least 8,
+`0x00170E50` recomputes the check over the preceding bytes. `0x00170E6C`
+compares the result with the ten-byte trailer. A mismatch increments the
+halfword at `+2` and returns via `0x00170F5C`. A match allows the inverse
+payload transform at `0x00170F34` to use `[+4] XOR [+0x0C]`.
+
+Below state 8 the sender uses fixed inputs at `0x00170844 to 0x00170870`.
+The receiver first tests the fixed check at `0x0017179C to 0x001717C8`.
+If it fails, `0x001717E4 to 0x001717FC` tests the check using the peer
+words. A match on this second test sets mask 1 at `+0x10` at `0x00171818`,
+one of the two bits needed for state 8. Failure of both checks takes the
+same error path.
+
+The traced paths show no direct equality or uniqueness check on the exchanged
+words and no clock comparison. They establish no mapping to Dreamcast counters.
+
+The receiver checks for duplicate packet sequence numbers separately at
+`0x00170DC0 to 0x00170E18`. It uses the sequence at peer `+0x2A` and the
+bitmask at `+0x2C`. Type 2 skips this check at `0x00170DB8`.
+
 ## Logical receive slots
 
 All three receive slots use the same outer frame parser, but dispatch to
