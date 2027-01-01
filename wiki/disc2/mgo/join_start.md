@@ -522,7 +522,13 @@ resource checks, its direct call to `0x00359A78(0)` at `0x0034AFE4`
 | --- | --- | --- |
 | `0x0034AED4` | `0x0016F0B0` | Signed word at `0x0023BDA8` at least 5, excluding 7 |
 | `0x0034AEE4` | `0x0016F0D8` | `0x0018D9C0` with index 2 returns zero and writes 3 |
-| `0x0034AF84` | `0x001778A8` | Word at `*(0x0028DEC0) + 0x1070` equals zero |
+| `0x0034AF84` | `0x001778A8` | Signed word at `*(0x0028DEC0) + 0x1070` is non-negative |
+
+The load at `0x001778B0`, `nor` at `0x001778B4` and logical shift by 31
+at `0x001778BC` return 1 for zero and positive words. A negative word
+returns 0. In that case `0x0034AF8C` branches to `0x0034B00C` and the call
+at `0x0034B060` creates `NewOLMConnectServer(2)` on successful allocation.
+See the [service gates](service_auth.md#lobby-entry) for the signed tests.
 
 A second call at `0x00357F48` (file `0x7CF48`) comes from
 `NewOLMConnectServer` state 42 via `0x0061114C[42]` -> `0x003585F0` ->

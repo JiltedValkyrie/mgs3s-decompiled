@@ -247,6 +247,34 @@ State 5 polls for `0x4323` with the same `0x1771` limit. Its resident handler
 `0x00195168` reads one result word. Even a zero result reaches the error
 handler at `0x0036EB90`. This exchange belongs to failure recovery.
 
+### Group 0 property storage and decoded records
+
+| Group | Stored values | Descriptor flags | Presence mask | Field order |
+| --- | --- | --- | --- | --- |
+| 0 | 110-byte span | 10 bytes | 5 bytes | Ascending descriptor index |
+
+In the PAL resident image the group record at `0x0023C410` points to values
+at `0x0028DED8` and flags at `0x0028ED78`. The table at `0x0023BEB8` has
+40 ten-byte entries. The first three halfwords give offset, width and count.
+The last entry covers two bytes at `0x6C`. The span includes an uncovered
+byte at `0x23`. Registration at `0x001789D0` clears two flag bits per entry,
+which takes ten bytes for this group.
+
+The reader requests a one-byte group index at `0x00178A8C` and `0x00178AB4`.
+At `0x00178ADC` through `0x00178B14` it requests half the flag byte count
+rounded up. Group 0 has five mask bytes, each read least significant bit
+first. At `0x00178B28` through `0x00178B98`, bit `i % 8` of mask byte `i / 8`
+selects entry `i`, starting at zero. For each set bit the reader requests
+width times count bytes in table order. A complete record with all 40 bits
+set carries the maximum of 145 data bytes after the index and mask.
+Entries 20 and 21 both cover 20 bytes at `0x50`. When both runs arrive in
+full, the second overwrites the first via `0x001797A0`.
+
+At `0x00173148` through `0x0017315C` the reader limits the copy to the bytes
+left in the stream. At `0x00178B5C` through `0x00178B80` the caller ignores
+the returned byte count and still calls the group callback. The received
+flag at `0x00179810` therefore cannot establish that the full field arrived.
+
 ## Return to stage selection
 
 On the state-4 success path `0x0036EAD8` calls `0x00174968` and

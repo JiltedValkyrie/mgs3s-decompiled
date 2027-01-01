@@ -15,6 +15,8 @@ for current per-binary extraction state.
 - [Resident network frame](mgo/network_transport.md): outer header, digest, byte transform, and unresolved transport provider.
 - [Resident startup and stage entry](mgo/startup.md): worker startup, the
   boot-time `init_n` request, and the open overlay-dispatch edge.
+- [Service and lobby gates](mgo/service_auth.md) covers DNAS results, the PAL
+  policy path, account operations and both lobby calls.
 - [Join and start path](mgo/join_start.md): slot-0 endpoint records,
   remote endpoint setup, and conditional stage-selection flow.
 - [Match creation](mgo/match_creation.md) follows the child result, slot-2 replies,

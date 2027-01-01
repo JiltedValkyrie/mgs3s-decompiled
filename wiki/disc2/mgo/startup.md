@@ -292,6 +292,9 @@ any DNAS service keys, a successful policy download or a live slot 0 request.
 The [resident frame table](network_transport.md#xor-key-provenance) concerns
 MGO transport. Its contents do not identify DNAS authentication material.
 
+See [service and lobby gates](service_auth.md) for the resident state checks,
+policy suffixes and the connection actor slot changes.
+
 ## Worker startup
 
 The inner `mgs3_n_main.elf` image has entry address `0x00100008` in
