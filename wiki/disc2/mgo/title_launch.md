@@ -17,6 +17,14 @@ sequence:
    with `sprintf(iVar6, 0x004DEC28, uVar5, uVar1)` and passes it as the second
    argument.
 
+Procedure 57 supplies only option `v=1`; it supplies no `p` or `m` option.
+At title callback VAs `0x00382E84`–`0x00382EA4` in
+`decompiled/disc2_stages/title_disc2/sub_00382DF8_00382df8.c`, the absent
+string option defaults `s0` to `0x004DEC20`. Its first byte is NUL. The format at
+`0x004DEC28` is `%08X %s`, so these callback values format exactly as
+`00000001 `, including the trailing space. This is the optional title string
+passed in the third title pointer slot.
+
 `func_001246B8()` is `gcl_get_int_arg()` in `src/main/gcl_vm.c`. It reads the
 current GCL argument cursor through `gcl_get_next_arg()`, parses one typed
 value with `gcl_parse_value()`, advances the cursor, and returns the parsed
@@ -52,10 +60,11 @@ Shared-main `fcn_00103C80` formats four values from the object addressed by
 | `+0x0E` | `%04X` | Value read at this offset |
 
 The format widths and read order are proven. The field meanings and runtime
-values are not established. The literal at `0x004DEC28` and the meanings of
-the two values passed to it are also unresolved: the callback calls
-`sprintf(iVar6, 0x004DEC28, uVar5, uVar1)`. That output becomes the optional
-second argument to `fcn_00103C80`.
+values from `0x001D6818` are not established. The callback string is proven:
+procedure 57 supplies `v=1` with no `p` or `m`; the callback defaults `s0` to
+`0x004DEC20`, whose first byte is NUL; and the format at `0x004DEC28` is
+`%08X %s`. It therefore passes `00000001 `, including the trailing space, as
+the optional callback string to `fcn_00103C80`.
 
 Raw main code at `0x00100A90` returns the dword at
 `0x001C5F78 + 4 * index`. The table contents in
@@ -253,11 +262,10 @@ the title handoff maps as follows:
 This ABI mapping resolves the slot relationship. The MGO resident actor reads
 `argc` at `0x002C6B70` and the argument-vector pointer at `0x002C6B6C`, then
 reads vector entries 2 and 3 when `argc >= 4`. The title call's `argv[2]` is
-the four-value string, and `argv[3]` is the optional callback string. Their
-runtime field meanings and values remain unverified. The callback format at
-`0x004DEC28`, its input meanings, the four field meanings and values from the
-object at `0x001D6818`, and successful runtime completion of the loader guards
-remain unverified. See [the resident startup trace](startup.md#init_n-argument-handoff).
+the four-value string, and `argv[3]` is the optional callback string documented
+above. The four field meanings and runtime values from object `0x001D6818`, and
+successful runtime completion of the loader guards remain unverified. See
+[the resident startup trace](startup.md#init_n-argument-handoff).
 
 ## Sources checked
 

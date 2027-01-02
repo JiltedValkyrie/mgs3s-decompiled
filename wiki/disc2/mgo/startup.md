@@ -159,9 +159,12 @@ slots and passes their base to `LoadExecPS2` with count 3:
 The second string uses format `%08X %04X %04X %04X` with values read at
 object offsets `+0x08`, `+0x04`, `+0x0C`, and `+0x0E`, in that order. The
 field meanings and values are not established. The optional title string is
-formatted by `fcn_00382DF8` with the literal at `0x004DEC28` and inputs
-`uVar5` and `uVar1`; its resulting text and input meanings are also
-unresolved. See [the title launch trace](title_launch.md#title-callback-arguments).
+known: procedure 57 supplies only `v=1`, with no `p` or `m`; callback VAs
+`0x00382E84`–`0x00382EA4` in
+`decompiled/disc2_stages/title_disc2/sub_00382DF8_00382df8.c` default `s0` to
+`0x004DEC20`, whose first byte is NUL. The format at `0x004DEC28` is
+`%08X %s`, so it produces exactly `00000001 `, including the trailing space. See
+[the title launch trace](title_launch.md#title-callback-arguments).
 
 The EE `LoadExecPS2` syscall contract states that the filename becomes
 `argv[0]`, supplied arguments move to `argv[1..]`, and `argc` increases by one.
@@ -187,11 +190,10 @@ argument-vector pointer at `0x002C6B6C`. When the count is at least 4, it
 reads vector entries 2 and 3: entry 2 supplies four hexadecimal values, and
 entry 3 supplies one hexadecimal value. The ABI-proven title mapping places
 the four-value string at `argv[2]` and the optional callback string at
-`argv[3]`. Their runtime field meanings and values remain unverified.
+`argv[3]`. That callback string is exactly `00000001 ` as described above.
 
-The exact four field meanings and runtime values read from object `0x001D6818`,
-the callback format at `0x004DEC28` and its input meanings, and successful
-runtime completion of the loader guards remain unverified.
+The exact four field meanings and runtime values read from object `0x001D6818`
+and successful runtime completion of the loader guards remain unverified.
 
 Sources: the [EE `LoadExecPS2` syscall contract](https://github.com/mlafeldt/ps2rd/blob/master/Documentation/technical/ee-syscalls.txt#L1437-L1486), syscall `0x06`; and [PS2SDK `ee/kernel/src/exit.c`](https://ps2dev.github.io/ps2sdk/exit_8c_source.html#L69-L172), `SetArg` and `LoadExecPS2`.
 
