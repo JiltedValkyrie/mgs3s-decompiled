@@ -503,6 +503,24 @@ its handler at `0x00123788`. The low 24 bits of tag `0x02180720` match that ID,
 so `0x001269AC` calls `0x00125B98`. The following offsets are relative to the
 1,232-byte `init_n` script `180720.gcx`.
 
+### PAL init_n GCX layout
+
+The five little-endian words at `+0x04` through `+0x14` give offsets from the
+first block tag at `+0x38`. Each body ends just before the next tag or, for
+procedure 5, the main size word. The end offsets below are exclusive.
+
+| Procedure | Table value | Tag offset | Tag | Body start | Body end |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | `0x000` | `+0x038` | `0x8E` | `+0x03B` | `+0x24B` |
+| 2 | `0x213` | `+0x24B` | `0x8D` | `+0x24D` | `+0x29E` |
+| 3 | `0x266` | `+0x29E` | `0x8D` | `+0x2A0` | `+0x2FE` |
+| 4 | `0x2C6` | `+0x2FE` | `0x8D` | `+0x300` | `+0x333` |
+| 5 | `0x2FB` | `+0x333` | `0x81` | `+0x334` | `+0x335` |
+
+The unaligned little-endian word at `+0x335` is `0x18C`. It counts the
+three-byte header at `+0x339` and the `0x189`-byte main body at
+`[+0x33C, +0x4C5)`. The resident parser locates the block as follows.
+
 1. `0x001258A8` scans to the sentinel at `+0x18`. The base at `+0x1C` plus
    `0x18` gives `+0x34`. The word there gives the main cursor
    `+0x34 + 8 + 0x2FD = +0x339`, stored at `0x00288CFC` by `0x00125D6C`.

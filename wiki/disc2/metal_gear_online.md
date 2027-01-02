@@ -14,7 +14,8 @@ for current per-binary extraction state.
 - [Request and response pairs](mgo/request_response.md): resident handling for `0x4300`/`0x4301` and `0x4304`/`0x4305`; packet purpose remains unknown.
 - [Resident network frame](mgo/network_transport.md): outer header, digest, byte transform, and unresolved transport provider.
 - [Resident startup and stage entry](mgo/startup.md): worker startup, the
-  boot-time `init_n` request, and the open overlay-dispatch edge.
+  boot-time `init_n` request, the [PAL GCX layout](mgo/startup.md#pal-init_n-gcx-layout)
+  and the open overlay-dispatch edge.
 - [Service and lobby gates](mgo/service_auth.md) covers DNAS results, the PAL
   policy path, account operations and both lobby calls.
 - [Join and start path](mgo/join_start.md): slot-0 endpoint records,
