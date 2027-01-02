@@ -12,8 +12,16 @@
 | [Guest address choice][join-pair] | An exact text match can select the second address and port. |
 | [Guest peer slot][join-slot] | State 2 follows successful conversion even with a null slot. |
 | [Command 11, group 0][group] | Each field has a separate receipt flag. The menu consumes `0x36`. |
+| [Peer buffer][peer-buffer] | The send loop reuses one output buffer across 16 slots. |
+| [Peer lengths][peer-wire] | A 256-byte payload moves the serial one byte later. |
+| [Peer compression][peer-size] | Equal sizes leave the original body in place. |
+| [Peer retries][peer-retry] | A timer that reaches zero still skips that send pass. |
 | [UDP peer records][peer] | Reads stop at record ends. Ready checks can release stream 0. |
 
+[peer-buffer]: disc2/mgo/network_transport.md#send-buffer-and-queues
+[peer-wire]: disc2/mgo/network_transport.md#from-queued-record-to-wire-bytes
+[peer-size]: disc2/mgo/network_transport.md#outbound-packet-order
+[peer-retry]: disc2/mgo/network_transport.md#acknowledgements-and-retries
 [join-errors]: disc2/mgo/guest_join.md#join-errors-and-completion
 [join-pair]: disc2/mgo/guest_join.md#choosing-a-peer-address
 [join-slot]: disc2/mgo/guest_join.md#ipv4-conversion-and-peer-allocation

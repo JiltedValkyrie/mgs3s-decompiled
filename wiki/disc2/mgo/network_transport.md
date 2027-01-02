@@ -696,53 +696,22 @@ A body may contain several records. A stream write at `0x00172A68` queues
 one record via `0x00170D08`. The sender at `0x00170430` takes the sequence
 from slot `+0x28` and increments it at `0x00170828` before the socket send.
 
-The header exchange at `0x00170180` starts with the complete byte count.
-Each step multiplies by `0x5D588B65` and adds one modulo 2 to the power 32.
-The upper 16 bits select a byte by remainder. The first two steps select
-from byte 2 to the end and XOR those bytes into bytes 0 and 1 respectively.
-The next two select from the whole datagram and swap with bytes 0 and 1.
-The receiver at `0x00170228` undoes the swaps before the XORs.
+#### Send buffer and queues
 
-At `0x00170DC0` the receiver subtracts slot `+0x2A` from the sequence
-modulo 65536. Differences from `0x4000` through `0xBFFF` indicate compression.
-Toggling the top bit gives the ordinary difference. Values above 256 and
-duplicates in the low 32 positions are rejected. The ten-byte check covers
-the original sequence including any compression marking and the transformed
-body. Each MD5 input starts with the four little-endian check bytes. The
-first includes the packet up to the trailer, the second includes the first
-digest. Bytes 10 to 15 of the result are XORed into bytes 0 to 5. Below
-state 8 the initial check word is `0x4B58DE69` and the initial body word is
-`0xA7103C2F` (`0x00170844`, `0x00171778`). The fallback uses the slot words.
+The PAL resident loop at `0x0016F2E4 to 0x0016F370` requests one `0x4000`-byte
+buffer from `0x0016FC10` before visiting the 16 slots. Each call at
+`0x0016F304` receives the current slot and the same output pointer. Only a
+positive length reaches the socket call at `0x0016F348`. The loop releases
+the buffer through `0x0016FC90` after the last slot.
 
-In states 8 and above a matching check at `0x00170E74` also loads the stream
-handle at peer `+0x30` in the delay slot at `0x00170E78`. If non-negative,
-`0x0017175C` to `0x00171774` releases it through `0x001729E0` and stores
-`-1` at `+0x30`. A valid stream loses one reference and a zero count clears
-its flags at `0x001729F8` to `0x00172A0C`. This precedes window advancement
-and expansion. A caller that separates packet decoding from stream lifetime
-must handle the release even if expansion then fails.
+Each slot holds separate queue pointers. A write at `0x00172B34 to 0x00172B50`
+adds 12 bytes to the payload length for the internal record. The call at
+`0x00170D30` uses the queue at slot `+0x18`. The copy at `0x00172344 to 0x00172384`
+places the record header and data there. The builder at `0x00170430` skips
+states below 2. Type 2 clears its queue through `0x00172300` and returns zero.
+An empty queue also returns zero at `0x001704C0 to 0x001704D0`.
 
-On a match, `0x00170E94` removes the compression marking. The receive mask
-at `+0x2C` advances past contiguous received sequences. Differences of at
-least 32 first move the base to place the packet at bit 31
-(`0x00171694` to `0x0017171C`). The EE variable word shift takes the low
-five bits of its count. A type-2 listener skips this window and the
-compression test. At `0x0016FF10` and `0x0016FFB8` one multiply-add step
-on the low 15 sequence bits is XORed into the initial body word.
-Successive little-endian words are XORed with that value, then each plain
-word is added to it modulo 2 to the power 32. Only the remaining bytes
-of a partial last word belong to the body.
-
-The send path at `0x00170748` tests slot flag `0x200` for states at least
-8. It toggles sequence bit 15 only if compression shortens the body.
-The receiver at `0x00170F48` expands after the packet check and window
-update. The output limit at `0x0016FF04` is `0x800` bytes. The bit reader
-at `0x001824D0` takes the most significant bit first. At `0x00182C8C`
-a one introduces an eight-bit literal. A zero introduces a nine-bit
-dictionary index. Index zero ends the data. A nonzero index takes a
-four-bit count plus two. Copies can overlap. The circular dictionary
-has 512 entries and starts writing at index 1 with the zero seed length
-in the PAL image at `0x0023BE78`.
+#### From queued record to wire bytes
 
 The sender at `0x00172180` and iterator at `0x00172750` to `0x00172864`
 use the following fields. No alignment padding separates wire records.
@@ -753,6 +722,101 @@ use the following fields. No alignment padding separates wire records.
 | Payload length | 1 or 2 | Little-endian, two bytes when tag bit `0x2000` is set |
 | Serial | 0 or 1 | Present when tag bit `0x1000` is set |
 | Data | Payload length | Bytes of the current record only |
+
+At `0x001721A4 to 0x001721C4` the writer masks the stream word with
+`0xFFF` and subtracts 12 from the halfword at record `+6`. The flags at
+record `+9` control the tag at `0x001721C8 to 0x001721F4` and
+`0x00172290 to 0x001722A0`. Flag 1 adds `0x1000` and enables flag 2 to add `0x4000`.
+Flag `0x20` adds `0x8000` on either path.
+
+At `0x001721F8` the writer tests whether the length is below 256. The store
+at `0x00172200` in the delay slot of `0x001721FC` writes the low length byte
+at header offset 2 on both paths.
+For lengths below 256 the optional serial from `+0x0A` goes at offset 3.
+At 256 and above, the high length byte goes at offset 3, tag bit `0x2000`
+is set and the optional serial moves to offset 4. The copies at
+`0x00172230 to 0x00172250` place the payload from record `+0x0C` immediately
+after the header and return the sum of those two lengths. The loop at
+`0x001706F0 to 0x00170720` advances the output pointer by that exact count.
+
+#### Outbound packet order
+
+1. The builder writes the sequence at `0x001704D4 to 0x001704F8`. The call
+   at `0x00170730` sees the sequence and serialised records before compression.
+2. At `0x00170738 to 0x0017079C` only states 8 and above with mask
+   `0x200` at slot `+0x10` try compression.
+   The helper at `0x0016FE80 to 0x0016FEC4` passes the bytes
+   after the sequence to `0x001828F0`, with output at `0x70000800`
+   and a limit of `0x800` bytes. The unsigned comparison at
+   `0x00170768 to 0x00170770` requires a strictly smaller result to replace
+   the body and toggle sequence bit 15. Equal sizes keep the original bytes.
+   The exact dictionary match search and choice between equal-length matches
+   remain unverified.
+3. The sender selects the [body and check words](#how-the-words-affect-packet-acceptance)
+   at `0x001707A0 to 0x001707D8` or `0x00170844 to 0x00170870`. Below state 8
+   the body word is `0xA7103C2F` and the check word is `0x4B58DE69`.
+   The sender at `0x0016FF10` and receiver at `0x0016FFB8` multiply the
+   low 15 sequence bits by `0x5D588B65`, add one modulo 2 to the power 32
+   and XOR the result into the initial body word.
+   Successive little-endian words are XORed with that value, then each plain
+   word is added to it modulo 2 to the power 32. Only the remaining bytes
+   of a partial last word belong to the body.
+4. At `0x00170088 to 0x001700C4` the first MD5 input is the little-endian
+   check word, the sequence including bit 15 and the transformed body.
+   The second pass at `0x001700C8 to 0x00170108` takes the same four-byte
+   prefix and the 16 digest bytes. The loop at `0x0017010C to 0x00170164`
+   copies bytes 0 to 9 and XORs bytes 10 to 15 into bytes 0 to 5 respectively.
+   The stores at `0x001707F0 to 0x001707FC` append the ten bytes.
+5. The call at `0x00170804` includes the trailer in the byte count.
+   The header exchange at `0x00170180` starts with the complete byte count.
+   Each step multiplies by `0x5D588B65` and adds one modulo 2 to the power 32.
+   The upper 16 bits select a byte by remainder. The first two steps select
+   from byte 2 to the end and XOR those bytes into bytes 0 and 1 respectively.
+   The next two select from the whole datagram and swap with bytes 0 and 1.
+   For a count N the first two indices use the upper halfword modulo
+   `(N - 2)`, then add two. The last two use the upper halfword modulo N.
+   The receiver at `0x00170228` calculates the four indices in send order.
+   At `0x001702B4 to 0x00170310` the receiver reverses the swap for byte 1,
+   then the swap for byte 0, then applies the XORs to byte 1 and byte 0.
+
+#### Report requests and replies
+
+When the signed word at slot `+0x68` is positive, `0x00170588 to 0x001705BC`
+sets flag `0x20` on the first eligible unnumbered record. It clears the
+local request flag for the rest of this pass and decrements the word once.
+
+At `0x00170640 to 0x001706F0` a reply requires `(flags & 0x23) == 0x23`.
+The stream must match slot `+0x64` and the serial must match slot `+0x41`.
+A mismatch clears `0x20` at `0x00170874 to 0x00170880` before serialisation.
+On a match, the builder divides the elapsed time remainder at `sp+0x38`
+by 1000, caps the quotient at 255 and clears the pending stream to -1.
+It passes a local 13-byte record at `sp+0x10` to `0x00172180`. The single
+payload byte at `sp+0x1C` carries the capped value.
+
+#### Acknowledgements and retries
+
+The writer at `0x00172180` reads one record and its destination. The builder
+at `0x001705E0 to 0x001705F8` loads the retry timer from slot `+0x6C`
+and copies numbered data to the queue at slot `+0x1C`. At `0x0017080C`,
+`0x001725F8` compacts the outgoing queue, skipping records with the high bit set
+at record `+9`. This happens before the socket call.
+
+For an acknowledgement at `0x00171134 to 0x0017148C` the receiver searches
+both queues by stream and serial. A match marks the retry copy with `0x80` and the
+queued data with `0xC0`. The nearest remaining serial relative to stream `+0x0C`
+limits how far that byte advances. The store at `0x001713C8` advances the base and
+the store at `0x001713D0` reduces the span at `+0x0D` by the same amount.
+
+At `0x00170894 to 0x001708A0` the builder clears bit `0x40` on entry.
+The store at `0x001708A0` runs in the branch delay slot for both timer paths.
+At `0x00170910 to 0x00170938` a positive timer falls by the elapsed count
+from `0x0016FBA0`, stopping at zero. That pass
+skips the record even when the subtraction reaches zero. The zero-timer
+path tests the stream and flags before it can copy numbered data into
+the retry queue. At `0x00170554 to 0x00170574` a numbered record whose
+serial minus stream `+0x0C` modulo 256 is at least 24 gets the defer bit
+`0x40`. For a smaller difference the branch at `0x0017093C to 0x00170950`
+extends the span at `+0x0D` to cover that serial if needed.
 
 Tag bit `0x4000` selects an acknowledgement. With bit `0x8000` a matching
 one-byte acknowledgement can carry timing data (`0x0017117C`).
@@ -771,6 +835,38 @@ at stream `+0x0E` and advance it by one on selection. A read at
 `0x00173100` consumes at most the bytes left in this record. Successive
 reads can split one command, as in the listener at `0x00171D30`.
 They do not cross into another command.
+
+#### Receive window and expansion
+
+At `0x00170DC0` the receiver subtracts slot `+0x2A` from the sequence
+modulo 65536. Differences from `0x4000` through `0xBFFF` indicate compression.
+Toggling the top bit gives the ordinary difference. Values above 256 and
+duplicates in the low 32 positions are rejected. The check uses the marked sequence.
+Below state 8 the fallback uses the slot words.
+
+In states 8 and above a matching check at `0x00170E74` also loads the stream
+handle at peer `+0x30` in the delay slot at `0x00170E78`. If non-negative,
+`0x0017175C` to `0x00171774` releases it through `0x001729E0` and stores
+`-1` at `+0x30`. A valid stream loses one reference and a zero count clears
+its flags at `0x001729F8` to `0x00172A0C`. This precedes window advancement
+and expansion. A caller that separates packet decoding from stream lifetime
+must handle the release even if expansion then fails.
+
+On a match, `0x00170E94` removes the compression marking. The receive mask
+at `+0x2C` advances past contiguous received sequences. Differences of at
+least 32 first move the base to place the packet at bit 31
+(`0x00171694` to `0x0017171C`). The EE variable word shift takes the low
+five bits of its count. A type-2 listener skips this window and the
+compression test.
+
+The receiver at `0x00170F48` expands after the packet check and window
+update. The output limit at `0x0016FF04` is `0x800` bytes. The bit reader
+at `0x001824D0` takes the most significant bit first. At `0x00182C8C`
+a one introduces an eight-bit literal. A zero introduces a nine-bit
+dictionary index. Index zero ends the data. A nonzero index takes a
+four-bit count plus two. Copies can overlap. The circular dictionary
+has 512 entries and starts writing at index 1 with the zero seed length
+in the PAL image at `0x0023BE78`.
 
 ## Logical receive slots
 
