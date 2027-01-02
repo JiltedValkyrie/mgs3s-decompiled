@@ -35,6 +35,28 @@ The title actor reads the procedure ID from the selected controller row.
 This indirect call explains the absence of a static `CALL 57` in the main
 block and all 72 procedure blocks.
 
+The title callback calls shared-main `fcn_00103C80(uVar3, iVar6)` directly.
+Here `uVar3` is the selected path and `iVar6` is the callback's formatted
+stack string. A separate shared-main watchdog caller, `fcn_00104648`, calls
+`fcn_00103C80(0, 0)` only under its reset conditions; it is not the title
+callback path (`src/main/auto/boot_00100000.c`).
+
+Shared-main `fcn_00103C80` formats four values from the object addressed by
+`0x001D6818`, in this order:
+
+| Object offset | Format | Proven data |
+| ---: | --- | --- |
+| `+0x08` | `%08X` | Value read at this offset |
+| `+0x04` | `%04X` | Value read at this offset |
+| `+0x0C` | `%04X` | Value read at this offset |
+| `+0x0E` | `%04X` | Value read at this offset |
+
+The format widths and read order are proven. The field meanings and runtime
+values are not established. The literal at `0x004DEC28` and the meanings of
+the two values passed to it are also unresolved: the callback calls
+`sprintf(iVar6, 0x004DEC28, uVar5, uVar1)`. That output becomes the optional
+second argument to `fcn_00103C80`.
+
 Raw main code at `0x00100A90` returns the dword at
 `0x001C5F78 + 4 * index`. The table contents in
 `orig/main_00100000.elf` are:
@@ -205,6 +227,18 @@ The title stack string is copied into the resident argument buffer before this
 call. The static trace connects `ONLINE MODE` to index 2. A runtime trace
 would need to show the confirm event, completed waits and successful hand-off
 to `MGS3_N.ELF`.
+
+Shared-main `fcn_00103C80` prepares three pointer slots at
+`0x0020CF10`, `0x0020CF14`, and `0x0020CF18`. The first points to a copy of
+the string at `*0x0025196C`; the second points to the formatted four-value
+string above; the third points to the optional title callback string, or an
+empty string when the callback passed null. The title path reaches
+`LoadExecPS2` with count 3 and pointer-array address `0x0020CF10`.
+
+These three slots do not establish the arguments later read by `init_n`.
+The title text's format and values remain unresolved, and no inspected code
+shows how the `LoadExecPS2` pointer/count become the MGO resident argument
+count and vector. See [the resident startup trace](startup.md#unmapped-init_n-argument-handoff).
 
 ## Sources checked
 
