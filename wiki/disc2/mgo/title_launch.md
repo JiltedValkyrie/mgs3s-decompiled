@@ -15,7 +15,10 @@ sequence:
    path pointer becomes the first argument to `func_00103C80`.
 3. `iVar6` is a stack buffer at `sp - 0xA0`. The title callback formats it
    with `sprintf(iVar6, 0x004DEC28, uVar5, uVar1)` and passes it as the second
-   argument.
+   argument. The format at title VA `0x004DEC28` is `%08X %s` (title ELF
+   file offset `0x279028`). With procedure 57's `uVar5=2` and the index-2
+   path in `uVar1`, the formatted string is
+   `00000002 cdrom0:\MGS\NET\MGS3_N.ELF;1`.
 
 `func_001246B8()` is `gcl_get_int_arg()` in `src/main/gcl_vm.c`. It reads the
 current GCL argument cursor through `gcl_get_next_arg()`, parses one typed
@@ -199,12 +202,14 @@ On the index-2 `cdrom0:` lane, the `LoadExecPS2` call receives:
 | --- | --- | --- |
 | `a0` | `0x01FE0000` | Copy of the selected path |
 | `a1` | `3` | Counter set at `0x00103D54`; the `host0:`-only decrement loop is bypassed |
-| `a2` | `0x0020CF10` | Address of the resident argument pointer cell |
+| `a2` | `0x0020CF10` | Pointer to three runtime-filled cells. Stores in `orig/main_00100000.elf`: VA/file `0x00103CE0`/`0x4CE0`, `0x00103D08`/`0x4D08`, `0x00103D40`/`0x4D40` |
 
 The title stack string is copied into the resident argument buffer before this
 call. The static trace connects `ONLINE MODE` to index 2. A runtime trace
 would need to show the confirm event, completed waits and successful hand-off
 to `MGS3_N.ELF`.
+
+This outer count and pointer do not establish the resident MGO argc/argv values used by the first `init_n` SYSTEM actor. The checked startup trace follows the wrapper, inner `mgs3_n_main.elf`, worker `0x00100498`, `init_n` request and GCX dispatch (see `startup.md#worker-startup` and `startup.md#boot-time-init_n-request`), but it does not show a data-flow from the outer argv array into resident MGO argument fields before actor `0x92EB54` at GCX `+0x343` (`init_n.elf` handler `0x002FE598`). That bridge and the values visible to the actor remain unresolved.
 
 ## Sources checked
 
