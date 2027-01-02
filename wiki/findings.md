@@ -15,6 +15,9 @@
 | [UDP peer records][peer] | Reads stop at record ends. Ready checks can release stream 0. |
 | [Host settings and startup][host] | Static path sets stage/mode; setup returns are unchecked. |
 | [UDP outbound size][udp-size] | Maximum is unproven; `0x578` is receive-only. |
+| [Guest option flags][peer-options] | Options 2 and 3 both enable ready-state compression. |
+| [Auxiliary filter][aux-context] | The callback supplies zero context; bypass depends on a loaded word. |
+| [Peer compressor tree][peer-tree] | Ties use the last visited node; full keys replace old nodes. |
 
 [join-errors]: disc2/mgo/guest_join.md#join-errors-and-completion
 [join-pair]: disc2/mgo/guest_join.md#choosing-a-peer-address
@@ -27,6 +30,9 @@
 [group]: disc2/mgo/guest_join.md#waiting-for-the-selection-index
 [host]: disc2/mgo/host_lifecycle.md
 [udp-size]: disc2/mgo/network_transport.md#outbound-packet-length-and-compression
+[peer-options]: disc2/mgo/network_transport.md#guest-option-bits-and-ready-state-compression
+[aux-context]: disc2/mgo/network_transport.md#auxiliary-address-filter-context
+[peer-tree]: disc2/mgo/network_transport.md#compression-tree
 
 ## Service entry
 

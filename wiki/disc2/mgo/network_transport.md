@@ -624,6 +624,26 @@ address bytes. If mask `0x0004` is clear at slot `+0x10`, the branch at
 `0x0016F7EC` adopts the observed port if different and sets the mask.
 With the mask set, the port must match at `0x0016F630`.
 
+#### Auxiliary-address filter context
+
+The MGO receive callback `0x00173648` is registered by `0x00174170` at
+`0x001741E4 to 0x00174200`; the callback address is `0x00173648` and the
+registered context argument is zero. In the resident image, `0x001741D8`
+loads `0x0100000081204000` from `0x0026D6D8`; `0x001229BC` stores its signed
+low word `0x81204000` at callback record `+0x0C`, whose bit 0 is clear.
+Scheduler `0x00122B38` therefore takes its zero-context branch at
+`0x00122B58`, calling `0x001226E0` with `$a2=0`. Scheduler `0x001225E8`
+keeps that value in `$s4`, and the callback call at `0x00122624` forwards it
+as `$a2`.
+
+The callback calls receive pump `0x0016F450` at `0x001736B0` before it
+replaces `$s4` at `0x00173718`. At `0x0016F594`, the receive pump reads a word
+from address `0x00000060`. The source does not establish the value at that
+address. The branch at `0x0016F598` bypasses the auxiliary-address comparison
+only if the loaded word is zero. This finding applies to the registered MGO
+callback path and does not establish a general rule for other receive entry
+points.
+
 ### Host and guest slots
 
 On the host, `0x00360A50` calls `0x00173A38`. The call at `0x00173AE0`
@@ -640,6 +660,94 @@ The menu can send a UPnP `M-SEARCH` to `239.255.255.250:1900`. See
 `0x005FD100 to 0x005FD134`, the text at `0x0063F5F8` and `0x0063F668`,
 and the send at `0x005FD464`. This is router discovery. The static trace
 does not prove LAN match discovery or identify a live server variant.
+
+### Guest option bits and ready-state compression
+
+`ntmenu2` supplies an option byte followed by the four-byte guest key at
+`0x0036E57C to 0x0036E580`. The resident guest path copies that byte into
+peer flags at `0x00170A64` as `(option & 3) << 8`. Thus option 2 sets
+`0x200`; option 3 sets `0x300`. The host listener transfers both `0x100`
+and `0x200` to the incoming type-5 peer at `0x0016F6CC`. The meaning of
+bit `0x100` is not identified by this trace.
+
+The selected pair determines the option through child mask `+0x5C`.
+`0x0036E4D0 to 0x0036E528` sets mask 3 when the first address exactly
+matches root `+0x288`; otherwise it clears bit 0 and preserves bit 1.
+At `0x0036E540 to 0x0036E580`, bit 1 selects option 3 and a clear bit 1
+selects option 2. Therefore a first exact match selects pair 1 and option
+3; a first non-match selects pair 0 and option 2. After the exact-match
+retry, bit 1 remains set: the retry selects pair 0 but still uses option 3.
+The source does not name pair 0 or pair 1 as direct, relay, public or private.
+
+The option bits do not decide host admission. The host path first requires
+the open-session bit, a listener match, a valid greeting length, room under
+the member limit and a non-duplicate key at `0x00173228 to 0x00173344`.
+The keyed `0x4341` result then controls the peer decision at `0x00172078`.
+The copied `0x200` bit affects packet sending only after state 8.
+
+Bit `0x200` gates outbound compression once the peer reaches state 8.
+At `0x00170738 to 0x0017079C`, the sender passes the serialised body after
+the sequence to compressor `0x001828F0`, with output at `0x70000800` and
+limit `0x800`. It replaces the body only when the compressed length is
+strictly smaller, and then sets sequence bit 15. Equal or larger output
+keeps the original body, so compression is attempted but is not required
+for a valid uncompressed send.
+
+The helper at `0x0016FE80` supplies a `0x3000`-byte work area at
+`0x70001000`, input pointer plus two bytes, input length minus two, and the
+`0x800`-byte output area. The compressor requires at least `0xE2C` bytes of
+work area. Its work area holds a 512-position ring, a 512-entry tree with
+six bytes per entry, and the bit-writer context. The seed pointer and length
+come from globals `0x0023BE74` and `0x0023BE78`; both words are zero in the
+Disc 2 resident image. At the start of each compression call, the compressor clears work
+`+0x212` through `+0xE17`, but leaves ring bytes `+0` through `+0x211` intact.
+
+#### Compression tree
+
+The tree's node table starts at work `+0x212`. Each node stores little-endian
+parent, left-child and right-child halfwords; index 0 is null. Parent index
+512 is the tree-root sentinel. The work bytes at `+0xE12` through `+0xE15`
+are cleared before the root index at `+0xE16` is set to 1. When the seed count
+is nonzero, setup copies the first seed byte, clamps the remaining count to
+495, copies that many more bytes and inserts indices 1 through the resulting
+count. This allows up to 496 initial seed bytes. The resident image's seed
+count is zero, so this setup adds no seed bytes.
+
+At each search, the tree compares unsigned bytes in order, up to 17 bytes.
+An equal-length candidate replaces the current best, so a tie selects the
+last candidate visited on the search path. A full 17-byte key match promotes
+the current ring index into the old node's place. During steady-state input,
+the encoder removes ring index `(current + 17) & 0x1FF` before advancing. A
+match at distance 495 remains available for that search; distance 496 has
+expired. This limit describes the steady-state tree, not the initial seed.
+
+The 17 bytes at work `+0x200` through `+0x210` mirror ring bytes 0 through
+16. Setup copies them before searching, and each appended input byte updates
+the mirrored slot when the ring wraps (`0x00182A10 to 0x00182A34`).
+
+The encoder compares up to 17 bytes at each tree candidate. It emits a
+literal for a match shorter than two bytes, using one flag bit `1` and the
+literal's eight bits. A match uses flag bit `0`, a nine-bit ring position,
+and four bits for match length minus two. The writer and the matching
+decoder `0x001824D0` consume bits most-significant first. The terminator is
+a zero match flag followed by a nine-bit zero position: ten zero bits total,
+with no length field. The match length range is 2 through 17 bytes.
+
+The compressor returns `-1` when the work area is smaller than `0xE2C` or
+when its output guard sees the current output offset reach `capacity - 3`.
+The caller supplies capacity `0x800`. The guard runs after the token bits:
+after the flag and eight literal bits, or after the flag, nine position bits
+and four length bits. It reserves three bytes for the last token boundary;
+the final terminator follows without another guard check. The routine has no
+explicit source-pointer check or source-length upper bound. Its instructions
+are in `orig/disc2/net/mgs3_n_main.elf` at VA `0x001828F0`, file offset
+`0x928F0`; the setup wrapper is at VA `0x0016FE80`.
+
+On receive, `0x00170DC0` recognises the sequence marker. After the packet
+check and receive-window update, `0x00170F48` expands marked bodies. The
+bit reader at `0x001824D0` reads most-significant bit first; `0x00182C8C`
+handles literals and dictionary references. The expansion limit is `0x800`
+bytes.
 
 ### Peer word exchange
 
