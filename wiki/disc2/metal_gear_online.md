@@ -27,3 +27,21 @@ for current per-binary extraction state.
 - [Player model](mgo/player_model.md): model selector, actor setup, and conditional motion update.
 - [Title launch path](mgo/title_launch.md): selection-index path table, raw
   `LoadExecPS2` call, launch arguments, and open title-to-index edge.
+
+## PAL match calls
+
+The PAL resident code submits host CREATE `0x4310` as operation `0x17` at
+`0x001947EC`; reply `0x4311` is handled at `0x00194838`. It then submits
+CONFIRM `0x4316` as operation `0x19` at `0x00197948`; reply `0x4317` is
+handled at `0x00194E68`. The guest JOIN path submits `0x4320` as operation
+`0x1A` (`0x00194FCC`) and handles reply `0x4321` at `0x00195050`. These are
+PS2 resident message and operation IDs, not a provider protocol specification.
+
+Before creation, the host actor requests `0x4304` at overlay VA `0x00360190`.
+It copies the `0x4305` settings record into its local `+0x50` record on result
+zero; result `-506` instead calls the script-mask initialiser at
+`0x0035F8B0`.
+
+See [match creation](mgo/match_creation.md) for the host actor, settings
+source, and submit and reply sites, and [guest join](mgo/guest_join.md) for
+the join body, reply fields and later endpoint handling.
