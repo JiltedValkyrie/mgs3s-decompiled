@@ -389,9 +389,16 @@ callback polls again on a later scheduler pass through `0x00122F58`. If it
 returns zero, the delay slot at `0x00104648` stores 1 to fixed record `+0x40`
 before control returns to `0x00104534`.
 
-`0x00104768` returns 1 while `0x002C6B7C` is zero. Once the completion callback
-sets that global, it clears the flag and calls `0x00103738`, `0x00125D80`,
-`0x0011F9B0`, `0x00116260`, `0x0011B6D8`, and `0x00125F20`, then returns zero.
+In `orig/disc2/net/mgs3_n_main.elf`, subtract `0xFF000` from each resident
+address for its file offset. At `0x00104784` the poll sets `s0` to the flags
+at `0x002C6B78`. The load at `0x00104788` reads the completion word at
+`s0 + 4` (`0x002C6B7C`). The poll at `0x00104768` returns 1 while that word
+is zero. Request setup at `0x00106EF8` clears completion at `0x00106F18`.
+
+Once the completion callback sets the word, the poll clears the flags at
+`0x002C6B78`. Both stores at `0x001047A0` and `0x001047AC` have instruction
+word `0xAE406B78`. The poll calls `0x00103738`, `0x00125D80`, `0x0011F9B0`,
+`0x00116260`, `0x0011B6D8` and `0x00125F20`, then returns zero.
 `0x00125F20` parses from `0x00288CFC` into the `0x0023A4A8` data context. Its
 direct call at `0x00125F40` is raw word `0x0C0497A4` at ELF file offset
 `0x26F40`, targeting `0x00125E90`. For tokens in its `0x60` class,
