@@ -16,8 +16,9 @@ Source: `src/disc2/mgs3_n_main/auto/stage_00180000.c`, functions
 `0x001A3160`, `0x001A3DD8`, `0x001A4810`, `0x001A4D08`, `0x001A5580`,
 `0x001A7C60`, `0x001BA4C0`, `0x001BC7B0`, `0x001BCC80`, `0x001BCDF0`,
 `0x001BD070`, `0x001BD238`, `0x001BD500`, and `0x001BDEA8`;
-`src/disc2/mgs3_n_main/auto/stage_00140000.c`, functions `0x00174170` and
-`0x00177898`;
+`src/disc2/mgs3_n_main/auto/stage_00140000.c`, functions `0x0016F218`,
+`0x0016FC10`, `0x0016FC90`, `0x0016FE80`, `0x00170060`, `0x00170430`,
+`0x00174170`, and `0x00177898`;
 `src/disc2_net_stages/ntmenu2/auto/stage_00580000.c`, functions
 `0x0058A0A8`, `0x0058A6C8`, and `0x0058A818`;
 `src/disc2/mgs3_n_main/r5900/shimmed_00180000.c`, functions `0x0018E9E8`,
@@ -584,11 +585,35 @@ Operation 9 uses the supplied destination at `0x001E3EF0` and calls
 `0x001E3A90` at `0x001E3F20`. The builder writes protocol byte `0x11` at
 `0x001E3B94` and the UDP ports at packet offsets `0x14` and `0x16`.
 
-In `0x0016F450` the `recvfrom` call at `0x0016F550` requests at most
+### Outbound packet length and compression
+
+The PAL send loop requests `0x4000` bytes from `0x0016FC10` at
+`0x0016F2E4 / 0x702E4`. It passes the resulting output pointer and each current
+context pointer to `0x00170430` at `0x0016F304 / 0x70304`. The builder at
+`0x00170430 / 0x71430` returns its serialised byte count; it has no capacity
+argument. The caller passes a positive returned count unchanged as the send
+length at `0x0016F348 / 0x70348`.
+
+The builder starts with the two-byte sequence and adds serialised records. It
+uses `0x00170060` to build ten final bytes, then appends those bytes as a
+trailer before returning. For state 8 and above with context flag `0x200`, it
+calls `0x0016FE80 / 0x70E80`. That wrapper skips the sequence and passes
+`total length - 2` as the compressor input length. The compressor output
+capacity is `0x800` bytes. The builder replaces the body only when the
+returned compressed length is strictly smaller than the input body; otherwise
+it keeps the original bytes and count.
+
+The `0x4000` value is the requested staging workspace size. The builder has
+no capacity argument or size check against that workspace, so the maximum
+serialised datagram size is not proven by this path. The `0x578` request below
+belongs to `recvfrom` and does not bound outbound `sendto` data.
+
+In `0x0016F450` the `recvfrom` call at `0x0016F550 / 0x70550` requests at most
 `0x578` bytes with flags `0x80`. `0x001BD2E8` calls `0x001BD500` and endpoint
-method `+0xC8` reaches `0x001D23F8`. With an empty queue, either the endpoint bit or the
-call flag `0x80` selects non-blocking behaviour at `0x001D26BC to 0x001D26D0`.
-The internal error is 11. A non-positive receive count ends this pass.
+method `+0xC8` reaches `0x001D23F8`. With an empty queue, either the endpoint
+bit or the call flag `0x80` selects non-blocking behaviour at
+`0x001D26BC to 0x001D26D0`. The internal error is 11. A non-positive receive
+count ends this pass.
 
 `0x0016F58C` converts the source port to native order. The check at
 `0x0016F594` skips packets from the auxiliary IPv4 address when configured.
