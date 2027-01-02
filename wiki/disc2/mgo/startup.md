@@ -158,7 +158,17 @@ slots and passes their base to `LoadExecPS2` with count 3:
 
 The second string uses format `%08X %04X %04X %04X` with values read at
 object offsets `+0x08`, `+0x04`, `+0x0C`, and `+0x0E`, in that order. The
-field meanings and values are not established. The optional title string is
+pointer at main VA `0x001D6818` (file offset `0x000D7818`) is
+`0x00252600`. The main ELF `PT_LOAD` maps file offset `0x1000` to VA
+`0x00100000`; `0x00252600` lies in its zero-filled BSS. Startup function
+`fcn_00100390` calls `fcn_00104458` at `0x00100494` before the steady loop.
+That routine sets object `+0x08` to `0x8000`; offsets `+0x04`, `+0x0C`, and
+`+0x0E` remain zero on the traced title path. The title ELF reads BSS-zero
+byte `0x002519E0`; no store xref exists on this path, so conditional
+`0x08000000` is skipped. Therefore the four-value string is expected to be
+exactly `00008000 0000 0000 0000`. This is a static/init-derived expected
+input, not a memory capture; the four field meanings remain unverified. The
+optional title string is
 known: procedure 57 supplies only `v=1`, with no `p` or `m`; callback VAs
 `0x00382E84`–`0x00382EA4` in
 `decompiled/disc2_stages/title_disc2/sub_00382DF8_00382df8.c` default `s0` to
@@ -190,10 +200,17 @@ argument-vector pointer at `0x002C6B6C`. When the count is at least 4, it
 reads vector entries 2 and 3: entry 2 supplies four hexadecimal values, and
 entry 3 supplies one hexadecimal value. The ABI-proven title mapping places
 the four-value string at `argv[2]` and the optional callback string at
-`argv[3]`. That callback string is exactly `00000001 ` as described above.
+`argv[3]`. The expected inputs are `argv[2] = "00008000 0000 0000 0000"` and
+`argv[3] = "00000001 "` (trailing space). These values are static/init-derived,
+not a memory capture. Live `init_n` dispatch and the `ntmenu2` handoff remain
+open.
 
-The exact four field meanings and runtime values read from object `0x001D6818`
-and successful runtime completion of the loader guards remain unverified.
+Successful runtime completion of the loader guards remains unverified.
+
+Retail inputs checked: `orig/main_00100000.elf` (`PT_LOAD`, VA `0x001D6818`,
+file offset `0x000D7818`, and call at `0x00100494`),
+`src/main/auto/boot_00100000.c` (`fcn_00100390`, `fcn_00104458`), and
+`orig/disc2/stages/title_disc2.elf` (read at `0x002519E0`).
 
 Sources: the [EE `LoadExecPS2` syscall contract](https://github.com/mlafeldt/ps2rd/blob/master/Documentation/technical/ee-syscalls.txt#L1437-L1486), syscall `0x06`; and [PS2SDK `ee/kernel/src/exit.c`](https://ps2dev.github.io/ps2sdk/exit_8c_source.html#L69-L172), `SetArg` and `LoadExecPS2`.
 

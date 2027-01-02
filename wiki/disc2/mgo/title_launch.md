@@ -49,18 +49,26 @@ stack string. A separate shared-main watchdog caller, `fcn_00104648`, calls
 `fcn_00103C80(0, 0)` only under its reset conditions; it is not the title
 callback path (`src/main/auto/boot_00100000.c`).
 
-Shared-main `fcn_00103C80` formats four values from the object addressed by
-`0x001D6818`, in this order:
+Shared-main `fcn_00103C80` formats four values from the object pointer stored
+at VA `0x001D6818` (file offset `0x000D7818` in `orig/main_00100000.elf`).
+The main ELF `PT_LOAD` maps file offset `0x1000` to VA `0x00100000`. The
+pointer is `0x00252600`, in the load segment's zero-filled BSS. The values are
+read in this order:
 
 | Object offset | Format | Proven data |
 | ---: | --- | --- |
-| `+0x08` | `%08X` | Value read at this offset |
-| `+0x04` | `%04X` | Value read at this offset |
-| `+0x0C` | `%04X` | Value read at this offset |
-| `+0x0E` | `%04X` | Value read at this offset |
+| `+0x08` | `%08X` | `0x00008000`, set by `fcn_00104458` during startup |
+| `+0x04` | `%04X` | `0x0000`, zero-filled and not written on the traced title path |
+| `+0x0C` | `%04X` | `0x0000`, zero-filled and not written on the traced title path |
+| `+0x0E` | `%04X` | `0x0000`, zero-filled and not written on the traced title path |
 
-The format widths and read order are proven. The field meanings and runtime
-values from `0x001D6818` are not established. The callback string is proven:
+`fcn_00100390` calls `fcn_00104458` at `0x00100494` before its steady loop;
+that routine sets object `+0x08` to `0x8000`. The title ELF reads the
+BSS-zero byte at `0x002519E0`; no store xref exists on the traced path, so its
+conditional `0x08000000` is skipped. These values are a static/init-derived
+expected input, not a memory capture; the four fields' meanings remain
+unverified. The resulting expected `argv[2]` text is
+`00008000 0000 0000 0000`. The callback string is proven:
 procedure 57 supplies `v=1` with no `p` or `m`; the callback defaults `s0` to
 `0x004DEC20`, whose first byte is NUL; and the format at `0x004DEC28` is
 `%08X %s`. It therefore passes `00000001 `, including the trailing space, as
@@ -263,14 +271,17 @@ This ABI mapping resolves the slot relationship. The MGO resident actor reads
 `argc` at `0x002C6B70` and the argument-vector pointer at `0x002C6B6C`, then
 reads vector entries 2 and 3 when `argc >= 4`. The title call's `argv[2]` is
 the four-value string, and `argv[3]` is the optional callback string documented
-above. The four field meanings and runtime values from object `0x001D6818`, and
-successful runtime completion of the loader guards remain unverified. See
+above. The expected `argv[2]` and `argv[3]` strings are static/init-derived
+inputs, not a memory capture. Successful runtime completion of the loader
+guards, live `init_n` dispatch, and the `ntmenu2` handoff remain unverified. See
 [the resident startup trace](startup.md#init_n-argument-handoff).
 
 ## Sources checked
 
-- `orig/main_00100000.elf`, raw instructions at `0x00100A90`,
-  `0x00103C80-0x00104100`, and table `0x001C5F78`.
+- `orig/main_00100000.elf`, `PT_LOAD` mapping, raw startup call at
+  `0x00100494`, object pointer at VA `0x001D6818` / file offset `0x000D7818`,
+  loader instructions at `0x00103C80-0x00104100`, and table `0x001C5F78`.
+- `src/main/auto/boot_00100000.c` (`fcn_00100390` and `fcn_00104458`).
 - `decompiled/main/sub_00103C80_00103c80.c`.
 - `decompiled/main/LoadExecPS2_00199f48.c`.
 - `decompiled/main/sub_0018ADD8_0018add8.c` (`strstr`).
@@ -280,7 +291,8 @@ successful runtime completion of the loader guards remain unverified. See
 - `src/main/gcl_vm.c` (`gcl_get_next_arg`, `gcl_get_int_arg`, and
   `gcl_parse_value`).
 - `decompiled/disc3/sles_820_50_main/sub_001246B8_001246b8.c`.
-- `orig/disc2/stages/title_disc2.elf`.
+- `orig/disc2/stages/title_disc2.elf`, including the BSS-zero read at
+  `0x002519E0` and callback range `0x00382E84-0x00382EA4`.
 - Disc 2 title page extracts `324d2e.la2` and `180720.gcx`.
 - `src/main/actor_list.c` (`actor_destroy` at `0x00121A08`).
 - `decompiled/disc2_stages/title_disc2/sub_003B9A70_003b9a70.c`.
