@@ -144,7 +144,7 @@ are the selected path at `0x01FE0000`, count 3 and pointer array at
 `0x0020CF10`. The following addresses describe what the executable does
 if that handoff succeeds.
 
-### Unmapped `init_n` argument handoff
+### `init_n` argument handoff
 
 The title callback `fcn_00382DF8` calls shared-main `fcn_00103C80` with the
 selected path and a formatted stack string. The helper prepares three pointer
@@ -163,20 +163,37 @@ formatted by `fcn_00382DF8` with the literal at `0x004DEC28` and inputs
 `uVar5` and `uVar1`; its resulting text and input meanings are also
 unresolved. See [the title launch trace](title_launch.md#title-callback-arguments).
 
+The EE `LoadExecPS2` syscall contract states that the filename becomes
+`argv[0]`, supplied arguments move to `argv[1..]`, and `argc` increases by one.
+PS2SDK `ee/kernel/src/exit.c` confirms this in `SetArg`: `_kExecArg[0]` points
+to the filename and `_kExecArg[1+i]` points to supplied argument `i`; its
+`LoadExecPS2` wrapper passes the argument vector beginning at
+`&_kExecArg[1]`. Thus the title call with count 3 and pointer array
+`0x0020CF10`, if successful, gives the new executable `argc=4` and this ABI-
+proven mapping:
+
+| Resident vector entry | Title source |
+| --- | --- |
+| `argv[0]` | Filename at `0x01FE0000`, `cdrom0:\MGS\NET\MGS3_N.ELF;1` |
+| `argv[1]` | Pointer in `0x0020CF10`, copied from `*0x0025196C` |
+| `argv[2]` | Pointer in `0x0020CF14`, formatted from object `0x001D6818` |
+| `argv[3]` | Pointer in `0x0020CF18`, optional callback text or empty string |
+
 The first `init_n` main expression at GCX `[+0x33C, +0x350)` calls actor
 `0x92EB54` at `+0x343`. The `init_n.elf` actor table maps that hash to
 `0x002FE598` (overlay file offset `0x23598`). At that overlay function, the
 actor reads the MGO resident argument count at `0x002C6B70` and the
 argument-vector pointer at `0x002C6B6C`. When the count is at least 4, it
 reads vector entries 2 and 3: entry 2 supplies four hexadecimal values, and
-entry 3 supplies one hexadecimal value. This is distinct from the title's
-three pointer slots.
+entry 3 supplies one hexadecimal value. The ABI-proven title mapping places
+the four-value string at `argv[2]` and the optional callback string at
+`argv[3]`. Their runtime field meanings and values remain unverified.
 
-No inspected code shows a transfer or transformation from the title's
-`0x0020CF10` pointer array and count 3 to resident fields `0x002C6B70` and
-`0x002C6B6C`. The exact relationship, including any pointer rebasing or count
-change, is unverified. The static title path therefore does not establish
-that `init_n` receives the values its first expression requires.
+The exact four field meanings and runtime values read from object `0x001D6818`,
+the callback format at `0x004DEC28` and its input meanings, and successful
+runtime completion of the loader guards remain unverified.
+
+Sources: the [EE `LoadExecPS2` syscall contract](https://github.com/mlafeldt/ps2rd/blob/master/Documentation/technical/ee-syscalls.txt#L1437-L1486), syscall `0x06`; and [PS2SDK `ee/kernel/src/exit.c`](https://ps2dev.github.io/ps2sdk/exit_8c_source.html#L69-L172), `SetArg` and `LoadExecPS2`.
 
 The Disc 2 file `MGS/NET/MGS3_N.ELF` matches `orig/disc2/net/MGS3_N.ELF`.
 Its entry at `0x00886358` calls `0x00886368`. The loader reads the destination

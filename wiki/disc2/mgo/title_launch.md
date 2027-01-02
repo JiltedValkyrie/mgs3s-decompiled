@@ -235,10 +235,29 @@ string above; the third points to the optional title callback string, or an
 empty string when the callback passed null. The title path reaches
 `LoadExecPS2` with count 3 and pointer-array address `0x0020CF10`.
 
-These three slots do not establish the arguments later read by `init_n`.
-The title text's format and values remain unresolved, and no inspected code
-shows how the `LoadExecPS2` pointer/count become the MGO resident argument
-count and vector. See [the resident startup trace](startup.md#unmapped-init_n-argument-handoff).
+The `LoadExecPS2` ABI defines `argv[0]` as the filename and shifts the supplied
+arguments to `argv[1..]`, with `argc` increased by one. The PS2SDK `SetArg`
+implementation stores the filename pointer in `_kExecArg[0]` and supplied
+argument pointers in `_kExecArg[1+i]`; `LoadExecPS2` passes the incremented
+argument vector to the new executable. Therefore, if the guarded call succeeds,
+the title handoff maps as follows:
+
+| New executable input | Value |
+| --- | --- |
+| `argc` | `4` |
+| `argv[0]` | Filename at `0x01FE0000`, `cdrom0:\MGS\NET\MGS3_N.ELF;1` |
+| `argv[1]` | Pointer stored in title slot `0x0020CF10` |
+| `argv[2]` | Pointer stored in title slot `0x0020CF14` |
+| `argv[3]` | Pointer stored in title slot `0x0020CF18` |
+
+This ABI mapping resolves the slot relationship. The MGO resident actor reads
+`argc` at `0x002C6B70` and the argument-vector pointer at `0x002C6B6C`, then
+reads vector entries 2 and 3 when `argc >= 4`. The title call's `argv[2]` is
+the four-value string, and `argv[3]` is the optional callback string. Their
+runtime field meanings and values remain unverified. The callback format at
+`0x004DEC28`, its input meanings, the four field meanings and values from the
+object at `0x001D6818`, and successful runtime completion of the loader guards
+remain unverified. See [the resident startup trace](startup.md#init_n-argument-handoff).
 
 ## Sources checked
 
@@ -265,3 +284,5 @@ count and vector. See [the resident startup trace](startup.md#unmapped-init_n-ar
 - `include/mgs3_gcl.h` (`g_gcl_cmd_list_head` at `0x00219290`).
 - `src/main/gcl_helpers.c` (`gcl_exec_command`).
 - `symbols/main_symbols.txt` (`LoadExecPS2` at `0x00199F48`).
+- [EE `LoadExecPS2` syscall contract](https://github.com/mlafeldt/ps2rd/blob/master/Documentation/technical/ee-syscalls.txt#L1437-L1486), syscall `0x06`.
+- [PS2SDK `ee/kernel/src/exit.c`](https://ps2dev.github.io/ps2sdk/exit_8c_source.html#L69-L172), `SetArg` and `LoadExecPS2`.
