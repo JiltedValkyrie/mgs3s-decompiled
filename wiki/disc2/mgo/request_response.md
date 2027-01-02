@@ -171,13 +171,25 @@ against `0x1771` at `0x00360218`. Only values below this limit reach
 the completion poll at `0x00360258`.
 
 - Result zero copies the response to actor `+0x50` at `0x00360300`.
-- Result `-506` calls `0x0035F8B0`. It clears the same region and
-  calls `0x001794A0` for actor `+0x54` before filling the stage pairs.
-  The stores from `0x0035F98C` through `0x0035FA68` also set defaults.
+- Result `-506` calls the local initializer at overlay VA `0x0035F8B0`,
+  file offset `0x848B0` in `orig/disc2/net_stages/ntmenu2.elf`. The
+  initializer passes actor `+0x50`, zero, and `0x2B4` to `0x001EDBB8`,
+  then writes local defaults and script-mask-derived values into the settings
+  block. It also calls `0x001794A0` for actor `+0x54` before filling the
+  stage pairs. The stores from `0x0035F98C` through `0x0035FA68` set
+  additional defaults.
 - Other results reach `0x00374F50` and `0x0035F828` via `0x00360348`.
 
+The resident parser is `0x00194090` / file offset `0x94090` in
+`orig/disc2/net/mgs3_n_main.elf`. Its recovered source is
+`out/main/sub_00193FB8_0x193fb8.cpp`.
+The local defaults are source-backed, but the traced menu selects them only
+for result `-506`. The successful reply path parses the response payload;
+this trace proves no field to be server-only.
+
 Both zero and `-506` continue at `0x00360294` with a call to
-`0x0035FA78`. That routine can refill an empty field at actor `+0x54`.
+`0x0035FA78`, which normalises the settings block. That routine can refill
+an empty field at actor `+0x54`.
 Its loop at `0x0035FAC0` through `0x0035FAFC` clears modes above 4
 and stages above the value from `0x0034A440` for all 16 pairs.
 The caller writes menu state 2 at `0x003602A4`. The raw response
