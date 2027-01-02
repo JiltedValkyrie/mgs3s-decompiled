@@ -19,6 +19,8 @@ for current per-binary extraction state.
   policy path, account operations and both lobby calls.
 - [Join and start path](mgo/join_start.md): slot-0 endpoint records,
   remote endpoint setup, and conditional stage-selection flow.
+- [Host settings and startup](mgo/host_lifecycle.md): stage/mode properties,
+  session setup, and the open readiness boundary.
 - [Match creation](mgo/match_creation.md) follows the child result, slot-2 replies,
   session setup and conditional stage request.
 - [Endpoint script search](mgo/endpoint_script_search.md): bounded scan of all 35 `STAGE_N.DAT` pages.

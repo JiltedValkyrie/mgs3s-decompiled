@@ -13,6 +13,7 @@
 | [Guest peer slot][join-slot] | State 2 follows successful conversion even with a null slot. |
 | [Command 11, group 0][group] | Each field has a separate receipt flag. The menu consumes `0x36`. |
 | [UDP peer records][peer] | Reads stop at record ends. Ready checks can release stream 0. |
+| [Host settings and startup][host] | Static path sets stage/mode; setup returns are unchecked. |
 
 [join-errors]: disc2/mgo/guest_join.md#join-errors-and-completion
 [join-pair]: disc2/mgo/guest_join.md#choosing-a-peer-address
@@ -23,6 +24,7 @@
 [peer]: disc2/mgo/network_transport.md#peer-datagram-records
 [service]: disc2/mgo/service_auth.md
 [group]: disc2/mgo/guest_join.md#waiting-for-the-selection-index
+[host]: disc2/mgo/host_lifecycle.md
 
 ## Service entry
 
