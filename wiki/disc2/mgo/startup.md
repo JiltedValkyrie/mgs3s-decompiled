@@ -521,6 +521,12 @@ The unaligned little-endian word at `+0x335` is `0x18C`. It counts the
 three-byte header at `+0x339` and the `0x189`-byte main body at
 `[+0x33C, +0x4C5)`. The resident parser locates the block as follows.
 
+The first main expression spans `[+0x33C, +0x350)`. Its destination operand
+at `+0x33E` is `0x19100010`. The nested command at `+0x343` spans ten bytes.
+Tag `0x69` precedes command hash `0x082BC9` (`C9 2B 08` at `+0x344`). The
+actor hash is `0x92EB54` (`54 EB 92` at `+0x349`). Assignment `B6` at `+0x34E`
+precedes the expression terminator at `+0x34F`. The next command starts at `+0x350`.
+
 1. `0x001258A8` scans to the sentinel at `+0x18`. The base at `+0x1C` plus
    `0x18` gives `+0x34`. The word there gives the main cursor
    `+0x34 + 8 + 0x2FD = +0x339`, stored at `0x00288CFC` by `0x00125D6C`.

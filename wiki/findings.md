@@ -4,6 +4,7 @@
 
 | Topic | Verified client behaviour |
 | --- | --- |
+| [First init_n expression][boot] | The assignment to `0x19100010` contains actor hash `0x92EB54`. |
 | [DNAS and service entry][service] | The root lobby path requires a non-negative session word. |
 | [Lobby image][profile] | Page 1 of `0x4104` completes operation 16. |
 | [Port check reply][port] | State 33 polls operation 40 separately from its signed result. |
@@ -18,6 +19,7 @@
 | [Peer retries][peer-retry] | A timer that reaches zero still skips that send pass. |
 | [UDP peer records][peer] | Reads stop at record ends. Ready checks can release stream 0. |
 
+[boot]: disc2/mgo/startup.md#pal-init_n-gcx-layout
 [peer-buffer]: disc2/mgo/network_transport.md#send-buffer-and-queues
 [peer-wire]: disc2/mgo/network_transport.md#from-queued-record-to-wire-bytes
 [peer-size]: disc2/mgo/network_transport.md#outbound-packet-order
