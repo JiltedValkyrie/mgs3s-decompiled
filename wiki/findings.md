@@ -8,9 +8,15 @@
 | [Lobby image][profile] | Page 1 of `0x4104` completes operation 16. |
 | [Port check reply][port] | State 33 polls operation 40 separately from its signed result. |
 | [Slot 2 room list][rooms] | Each 45-byte record supplies a 52-byte row for selection. |
+| [Guest join errors][join-errors] | Submission failure and timeout select distinct messages. |
+| [Guest address choice][join-pair] | An exact text match can select the second address and port. |
+| [Guest peer slot][join-slot] | State 2 follows successful conversion even with a null slot. |
 | [Command 11, group 0][group] | Each field has a separate receipt flag. The menu consumes `0x36`. |
 | [UDP peer records][peer] | Reads stop at record ends. Ready checks can release stream 0. |
 
+[join-errors]: disc2/mgo/guest_join.md#join-errors-and-completion
+[join-pair]: disc2/mgo/guest_join.md#choosing-a-peer-address
+[join-slot]: disc2/mgo/guest_join.md#ipv4-conversion-and-peer-allocation
 [profile]: disc2/mgo/match_creation.md#lobby-image-and-pages
 [port]: disc2/mgo/service_auth.md#port-check-reply
 [rooms]: disc2/mgo/request_response.md#room-list-responses

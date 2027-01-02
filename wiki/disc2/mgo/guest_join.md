@@ -121,19 +121,104 @@ store 16 bytes, a halfword, 16 bytes and a halfword at H + `0x6F28`,
 A nonzero result skips both pairs. Completion and result stores are at
 `0x00195138` and `0x00195148`.
 
-State 1 requires updated `+0x64 < 0x1771` at `0x0036E754` before polling
-`0x001979B8` and querying `0x001979D0`. Nonzero results include separate
-branches for -503 and -540 at `0x0036E7D4–0x0036E808`. Zero reaches
-`0x0036E4B0`. On the first attempt, if the first address matches the root
-actor string at `+0x288`, it tries the second pair with timer `0x5DC`
-and sets mask 3 in child `+0x5C`. Otherwise it takes the first pair with
-timer `0x1194` and clears bit 0. A successful address conversion at
-`0x0036E530` leads to `0x0016F800(address, port, 4, data, 5)` at
-`0x0036E57C`. The five bytes are 3 if mask 2 is set or 2 otherwise,
-then four bytes from H + `0x6840`. The returned peer pointer goes to `+0x44`.
+### Join errors and completion
 
-This call allocates a slot on the [peer UDP socket](network_transport.md#peer-udp-socket).
-The port from `0x4321` supplies the initial destination. The receive path can
+A zero return at `0x0036E698` clears child `+0x64` and enters state 1.
+A nonzero return goes to `0x00374F50` at `0x0036E6BC`. This stores the
+raw error at `0x00643208` and writes byte 1 at `0x0064320C`. The message
+selector at `0x0036E428` looks up a pair of words by key, sets state 6
+and passes the message ID to `0x00374D50`.
+
+The one entry at `ntmenu2.elf` address `0x006121D0` (file `0x3371D0`)
+covers submission. The five entries at `0x006121D8` (file `0x3371D8`)
+cover the wait and address conversion at `0x0036E730 to 0x0036E818`.
+The loop at `0x0036E464 to 0x0036E49C` compares the first word of each
+entry with the key. Here each key equals its row number starting at zero.
+
+| Event | Table key | Message ID |
+| --- | --- | --- |
+| Submission fails | 0 | `0x41A` |
+| Wait expires before polling | 0 | `0x41B` |
+| Other nonzero result | 1 | `0x41C` |
+| Result -503 | 2 | `0x41D` |
+| Result -540 | 3 | `0x41E` |
+| Invalid address after result zero | 4 | `0x41F` |
+
+State 1 adds the word at `0x23A414` to child `+0x64` modulo 2^32.
+The unsigned comparison at `0x0036E754` permits a poll only when the
+wrapped sum is below `0x1771`. A timeout skips the poll. A nonzero
+operation result goes to `0x00374F50` at `0x0036E7CC` before message
+selection. A timeout and a bad address skip this error store.
+
+In the PAL resident image, a successful send of `0x4320` sets operation
+`0x1A` to 1 at `0x00195014 to 0x00195028`. The `0x4321` handler sets
+state 2 and stores the result at `0x00195130 to 0x0019514C`. The poll
+at `0x0036E788` calls `0x001979B8`. At `0x0018F510` only state 2 at
+H + `0x1170` causes a reset to 0 and a return of 1. A zero poll leaves
+the actor waiting. The subsequent call at `0x0036E798` uses `0x001979D0`
+and `0x0018F558` to read the separate result at H + `0x1214`.
+On a zero result, `0x0036E7A8` calls `0x0036E4B0` to choose a peer.
+
+### Choosing a peer address
+
+At `0x0036E4D0 to 0x0036E528`, a clear bit 0 at child `+0x5C` allows
+a string comparison via `0x001EEEA4`. It compares the first address at
+H + `0x6F28` with the root actor string at `+0x288` through the terminating
+zero. Only an exact text match selects the second pair. Different spellings
+of the same IPv4 address can take different paths.
+
+| Path | Address and unsigned port getters | Timer at `+0x54` | Flags at `+0x5C` |
+| --- | --- | --- | --- |
+| Equal strings | `0x00197A10`, `0x00197A20` | `0x5DC` | Set mask 3 |
+| Unequal or bit 0 set | `0x001979E8`, `0x001979F8` | `0x1194` | Clear bit 0 only |
+
+The first pair path at `0x0036E5B4 to 0x0036E5D0` preserves bit 1.
+The port follows the selected address. The comparison precedes conversion.
+
+### IPv4 conversion and peer allocation
+
+At `0x0036E530` the menu calls `0x001C3B50`. Its call to `0x001C3858`
+clears the third argument in the delay slot at `0x001C3B5C`. The parser
+returns 1 on success and 0 on failure. The digit loop at
+`0x001C38B0 to 0x001C39A0` requires a digit at the start of each part.
+A leading zero followed by 0 to 8 selects octal, but the loop rejects
+8 as an octal digit. A 9 immediately after the leading zero keeps decimal.
+After `0x` or `0X` the loop allows hexadecimal digits and can stop with
+no further digits, leaving zero. Arithmetic wraps to 32 bits before the
+range checks. A zero byte or whitespace ends the final part. The class
+table at `0x002777B8` marks bytes 9 to 13 and 32 as whitespace. The check at
+`0x001C39C4 to 0x001C39E0` ignores any text after that whitespace.
+
+The table at `0x00273510` selects a branch by the number of parts.
+The first part occupies the high end of the word.
+
+| Parts | Branch target | Bits per part in order |
+| --- | --- | --- |
+| 1 | `0x001C3AD4` | 32 |
+| 2 | `0x001C3A28` | 8, 24 |
+| 3 | `0x001C3A58` | 8, 8, 16 |
+| 4 | `0x001C3A94` | 8, 8, 8, 8 |
+
+At `0x001C3ADC`, `0x0019CF00` reverses the word's bytes and returns the
+word. The separate call to `0x001A02F0` at `0x001C3AF0` copies the address
+in network order to the caller. Its delay slot at `0x001C3AF4` sets the
+length to four bytes.
+
+On failure, `0x0036E538 to 0x0036E53C` clears child `+0x44` and
+`0x0036E5AC` returns zero. The initial caller selects message `0x41F`.
+On success, `0x0036E540 to 0x0036E580` calls
+`0x0016F800(address, port, 4, data, 5)`. The five bytes are 3 if mask 2
+is set or 2 otherwise, then four bytes from H + `0x6840`. The stores at
+`0x0036E584 to 0x0036E58C` save the returned pointer at `+0x44` and enter
+state 2 even if the pointer is null. The helper returns 1 in either case.
+
+The allocator returns null outside network state 6 or when all 16 slots
+are in use (`0x0016F820 to 0x0016F868`). A free slot belongs to the
+[peer UDP socket](network_transport.md#peer-udp-socket).
+The reader at `0x00199DF8` reads each port from `0x4321` in big-endian
+order. At `0x00170B54` the selected port stays in host order at peer
+`+0x12`. The stores at `0x00170B3C to 0x00170B48` copy the IPv4 bytes
+in network order to peer `+0x14`. The receive path can
 learn a different source port for the same IPv4 address.
 
 ## Host check of the guest key
@@ -180,11 +265,18 @@ checks the stream and the low two bits at peer `+0x10`. The branch at
 
 State 2 at `0x0036E820` requires `0x00172008(peer) == 8`. This getter reads
 the first peer byte. The allocator at `0x0016F800` needs network state 6
-and a free slot. No null check is visible before the getter.
+and a free slot. At `0x0036E850` the actor passes child `+0x44` directly to `0x00172008`.
+The getter loads byte zero from that pointer without a null check.
 The timer at `+0x54` decreases by `*(0x0023A414)` while waiting.
 When it goes negative, bit 0 at `+0x5C` permits a retry. Peer state 6 extends
 the timer to `0x1194` and clears bit 0. Other states release the peer and
-retry the first address. Expiry with bit 0 clear enters the failure path.
+retry the first address. At `0x0036E9E0 to 0x0036EA0C` the retry clears
+`+0x44` before calling `0x0036E4B0`. A conversion failure here uses message
+`0x420` from `0x00612200`. Expiry with bit 0 clear calls `0x0036E5D8` at
+`0x0036EA18`. It releases the peer via `0x0016F8B0` and clears `+0x44`
+before submitting `0x4322`. A zero return starts state 5 with `+0x64`
+clear. A nonzero return goes to `0x00374F50` and selects the entry at
+`0x006121C8` via `0x0036E638 to 0x0036E650` for message `0x421`.
 
 With peer state 8, `0x0036E88C` calls `0x0016F938(1,peer)` and saves its
 result at `+0x48`. A nonnegative result reaches `0x00172A68` at
